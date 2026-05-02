@@ -7,7 +7,14 @@ import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { readCatalogCollections, readCatalogSales } from "@/lib/catalog-store";
 import type { SiteCollection, SiteSale } from "@/lib/site-data";
 
-const primaryNav = ["New In", "Men", "Ethnic", "Formal", "Active Wear", "Accessories"];
+const primaryNav = [
+  { label: "New Arrivals", href: "/shop?cat=new" },
+  { label: "Eastern", href: "/shop?cat=shalwar-kameez" },
+  { label: "Formal", href: "/shop?cat=sherwanis" },
+  { label: "Unstitched", href: "/shop?cat=unstitched" },
+  { label: "Footwear", href: "/shop?cat=footwear" },
+  { label: "Accessories", href: "/shop?collection=formal-core" },
+];
 const categoryLinks = [
   { label: "Polo Shirts", href: "/shop?collection=polo-shirts" },
   { label: "Shirts", href: "/shop?collection=shirts" },
@@ -53,10 +60,7 @@ export function SiteHeader() {
     [sales],
   );
 
-  const departmentLinks = primaryNav.map((item) => ({
-    label: item,
-    href: item === "Men" ? "/shop" : `/shop?collection=${item.toLowerCase().replaceAll(" ", "-")}`,
-  }));
+  const departmentLinks = primaryNav;
 
   const toggleSection = (section: MobileSectionKey) => {
     setExpanded((current) => ({ ...current, [section]: !current[section] }));

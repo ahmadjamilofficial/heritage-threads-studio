@@ -45,6 +45,9 @@ function Home() {
     { label: "Bags", href: "/shop?collection=formal-core" },
   ];
   const trendTabs = ["Ready To Wear", "Unstitched", "Bags"];
+  const heroHeadline = "Summer 25 Collection";
+  const heroSubtext = "Premium unstitched and tailored menswear crafted for modern eastern wardrobes.";
+  const heroBrandLine = "Refined Pakistani menswear for contemporary wardrobes.";
   const splitFeature = [
     {
       title: "Co-ords",
@@ -96,17 +99,28 @@ function Home() {
               <div className="max-w-[460px]">
                 <div className="text-[10px] uppercase tracking-[0.22em] text-white/70">Seasonal Campaign</div>
                 <h1 className="mt-4 max-w-[440px] font-display text-3xl font-semibold uppercase leading-[0.92] tracking-[0.02em] md:text-6xl">
-                  {leadSale?.title ?? "Current Collection"}
+                  {heroHeadline}
                 </h1>
                 <div className="mt-3 flex items-end gap-2">
                   <span className="text-4xl font-light leading-none md:text-7xl">{leadSale?.discountPercent ?? 25}%</span>
                   <span className="pb-1 text-[13px] uppercase tracking-[0.18em] text-white/80 md:text-[18px]">Off</span>
                 </div>
                 <p className="mt-3 max-w-[420px] text-[13px] leading-5 text-white/78 md:text-sm">
-                  {leadSale?.description ?? "Tailored dressing, formal layers, and lighter wardrobe essentials in a denser storefront rhythm."}
+                  {heroSubtext}
+                </p>
+                <p className="mt-3 max-w-[420px] text-[11px] uppercase tracking-[0.14em] text-white/68">
+                  {heroBrandLine}
                 </p>
                 <div className="mt-4 inline-flex border border-white/40 bg-black/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
                   {leadSale ? `${leadSale.startDate} - ${leadSale.endDate}` : "Available now"}
+                </div>
+                <div className="mt-4">
+                  <a
+                    href={leadSale?.ctaHref || "/shop?collection=summer-light"}
+                    className="inline-flex border border-white bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink hover:bg-transparent hover:text-white"
+                  >
+                    {leadSale?.ctaLabel || "Shop Collection"}
+                  </a>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 pt-5">
@@ -195,9 +209,15 @@ function Home() {
                   <div className="min-h-[34px] text-[9px] font-semibold uppercase leading-4 tracking-[0.08em] text-ink">
                     {product.name}
                   </div>
+                  <div className="mt-1 text-[9px] uppercase tracking-[0.08em] text-stone">
+                    {product.fabric}
+                  </div>
                   <div className="mt-1.5 text-[10px] text-stone">
                     <span className="font-semibold text-ink">{formatPKR(product.salePrice ?? product.price)}</span>
                     {product.salePrice ? <span className="ml-2 line-through">{formatPKR(product.price)}</span> : null}
+                  </div>
+                  <div className="mt-1 text-[9px] uppercase tracking-[0.12em] text-ink">
+                    View Details
                   </div>
                 </div>
               </Link>
