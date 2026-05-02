@@ -7,12 +7,14 @@ import {
   Boxes,
   FolderKanban,
   LayoutGrid,
+  Menu,
+  PanelLeftClose,
   Package,
   ReceiptText,
+  X,
   Tags,
   UserCircle2,
 } from "lucide-react";
-import { BrandLogo } from "@/components/brand/BrandLogo";
 import { readCatalogArticles, readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
 import { adminModules } from "@/lib/site-data";
 import { readStoredOrders } from "@/lib/order-store";
@@ -40,6 +42,7 @@ export function AdminFrame({
     sales: 0,
     articles: 0,
   });
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
     setCounts({
@@ -49,6 +52,10 @@ export function AdminFrame({
       sales: readCatalogSales().length,
       articles: readCatalogArticles().length,
     });
+  }, [pathname]);
+
+  useEffect(() => {
+    setMobileNavOpen(false);
   }, [pathname]);
 
   const initials = useMemo(() => {
@@ -69,46 +76,55 @@ export function AdminFrame({
     { label: "Journal", href: "/admin/articles", icon: BookOpen, count: counts.articles },
   ];
 
+  const navContent = (
+    <>
+      <div className="px-5 pb-2 pt-2 text-[9px] font-medium uppercase tracking-[0.18em] text-white/30">Overview</div>
+      {navItems.map((item) => {
+        const Icon = item.icon;
+        const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
+        return (
+          <Link
+            key={item.label}
+            to={item.href}
+            className={`flex items-center gap-3 border-l-2 px-5 py-2.5 text-[12.5px] transition ${
+              active
+                ? "border-l-[#b08a5a] bg-[#2d2521] text-[#d4a96a]"
+                : "border-l-transparent text-white/60 hover:bg-[#2d2521] hover:text-white"
+            }`}
+          >
+            <Icon size={15} strokeWidth={1.5} className="shrink-0" />
+            <span>{item.label}</span>
+            {item.count !== undefined ? (
+              <span className="ml-auto rounded-full bg-[#b08a5a] px-1.5 py-0.5 text-[9px] font-semibold text-white">
+                {item.count}
+              </span>
+            ) : null}
+          </Link>
+        );
+      })}
+
+      <div className="px-5 pb-2 pt-5 text-[9px] font-medium uppercase tracking-[0.18em] text-white/30">Modules</div>
+      {adminModules.map((module) => (
+        <div key={module.label} className="px-5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/32">
+          {module.label}
+        </div>
+      ))}
+    </>
+  );
+
   return (
-    <div className="flex min-h-[100dvh] bg-[#f8f5f0] text-[#1a1614]">
-      <aside className="hidden w-[220px] shrink-0 flex-col bg-[#1a1614] md:flex">
+    <div className="min-h-[100dvh] bg-[#f8f5f0] text-[#1a1614] md:overflow-hidden">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[220px] flex-col bg-[#1a1614] md:flex">
         <div className="border-b border-white/8 px-5 py-5">
-          <BrandLogo compact className="brightness-[2.3] contrast-[0.92]" />
+          <Link to="/" className="inline-block text-[#f4e8d4] transition hover:text-white">
+            <div className="font-display text-[1.65rem] font-semibold leading-none tracking-[0.03em]">Janjua Tailors</div>
+            <div className="mt-1 text-[0.58rem] uppercase tracking-[0.44em] text-[#b08a5a]">Atelier Ledger</div>
+          </Link>
           <div className="mt-2 text-[10px] uppercase tracking-[0.18em] text-white/35">Admin Console</div>
         </div>
 
         <nav className="flex-1 overflow-y-auto py-3">
-          <div className="px-5 pb-2 pt-2 text-[9px] font-medium uppercase tracking-[0.18em] text-white/30">Overview</div>
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.label}
-                to={item.href}
-                className={`flex items-center gap-3 border-l-2 px-5 py-2.5 text-[12.5px] transition ${
-                  active
-                    ? "border-l-[#b08a5a] bg-[#2d2521] text-[#d4a96a]"
-                    : "border-l-transparent text-white/60 hover:bg-[#2d2521] hover:text-white"
-                }`}
-              >
-                <Icon size={15} strokeWidth={1.5} className="shrink-0" />
-                <span>{item.label}</span>
-                {item.count !== undefined ? (
-                  <span className="ml-auto rounded-full bg-[#b08a5a] px-1.5 py-0.5 text-[9px] font-semibold text-white">
-                    {item.count}
-                  </span>
-                ) : null}
-              </Link>
-            );
-          })}
-
-          <div className="px-5 pb-2 pt-5 text-[9px] font-medium uppercase tracking-[0.18em] text-white/30">Modules</div>
-          {adminModules.map((module) => (
-            <div key={module.label} className="px-5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/32">
-              {module.label}
-            </div>
-          ))}
+          {navContent}
         </nav>
 
         <div className="border-t border-white/8 px-5 py-4">
@@ -124,30 +140,66 @@ export function AdminFrame({
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-[54px] shrink-0 items-center gap-3 border-b border-[#e8e2d9] bg-white px-5 md:px-6">
+      <div className="flex min-h-[100dvh] min-w-0 flex-1 flex-col md:ml-[220px] md:h-[100dvh]">
+        <header className="sticky top-0 z-20 flex min-h-[54px] shrink-0 flex-wrap items-center gap-3 border-b border-[#e8e2d9] bg-white px-4 py-3 md:px-6 md:py-0">
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen((open) => !open)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#e8e2d9] text-[#1a1614] transition hover:bg-[#f8f5f0] md:hidden"
+            aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileNavOpen}
+          >
+            {mobileNavOpen ? <X size={17} strokeWidth={1.7} /> : <Menu size={17} strokeWidth={1.7} />}
+          </button>
           <div className="min-w-0">
             <div className="font-display text-[17px] font-semibold">{title}</div>
             <div className="text-[11px] text-[#6b6560]">{copy}</div>
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex w-full items-center gap-2 sm:w-auto">
             {actions}
             <div className="hidden items-center gap-2 rounded-md border border-[#e8e2d9] px-3 py-1.5 text-[11px] text-[#6b6560] md:flex">
               <Bell size={14} strokeWidth={1.5} />
               Notifications
             </div>
+            <div className="hidden items-center gap-2 rounded-md border border-[#e8e2d9] px-3 py-1.5 text-[11px] text-[#6b6560] lg:flex">
+              <PanelLeftClose size={14} strokeWidth={1.5} />
+              Fixed Sidebar
+            </div>
             {onSignOut ? (
               <button
                 onClick={onSignOut}
-                className="inline-flex items-center rounded-md border border-[#e8e2d9] px-3 py-1.5 text-[11px] font-medium text-[#1a1614] transition hover:bg-[#f8f5f0]"
+                className="ml-auto inline-flex items-center rounded-md border border-[#e8e2d9] px-3 py-1.5 text-[11px] font-medium text-[#1a1614] transition hover:bg-[#f8f5f0] sm:ml-0"
               >
                 Sign out
               </button>
             ) : null}
           </div>
+
+          {mobileNavOpen ? (
+            <div className="w-full overflow-hidden rounded-[14px] border border-[#e8e2d9] bg-[#1a1614] pb-3 pt-4 shadow-[0_18px_40px_rgba(26,22,20,0.14)] md:hidden">
+              <div className="border-b border-white/8 px-5 pb-4">
+                <Link to="/" className="inline-block text-[#f4e8d4]">
+                  <div className="font-display text-[1.45rem] font-semibold leading-none tracking-[0.03em]">Janjua Tailors</div>
+                  <div className="mt-1 text-[0.55rem] uppercase tracking-[0.42em] text-[#b08a5a]">Atelier Ledger</div>
+                </Link>
+              </div>
+              <nav className="max-h-[50dvh] overflow-y-auto pt-3">{navContent}</nav>
+              <div className="mt-3 border-t border-white/8 px-5 pt-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#b08a5a] text-[11px] font-semibold text-white">
+                    {initials}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-[12px] font-medium text-white">{userEmail ?? "Admin"}</div>
+                    <div className="text-[10px] text-white/38">Super Admin</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : null}
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto px-5 py-5 md:px-6">
+        <main className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
           {children}
         </main>
       </div>
