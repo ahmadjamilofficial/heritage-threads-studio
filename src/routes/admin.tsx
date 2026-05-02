@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { adminModules } from "@/lib/site-data";
 
@@ -11,15 +11,16 @@ export const Route = createFileRoute("/admin")({
 
 function Admin() {
   const { user, isAdmin, loading, signOut } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
     if (!loading && !user) nav({ to: "/auth" });
-    if (!loading && user && !isAdmin) nav({ to: "/" });
-  }, [user, isAdmin, loading, nav]);
+    if (!loading && user && !effectiveAdmin) nav({ to: "/" });
+  }, [user, effectiveAdmin, loading, nav]);
 
-  if (loading || !user || !isAdmin) {
+  if (loading || !user || !effectiveAdmin) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-parchment">
         <div className="italic text-stone">Loading atelier...</div>

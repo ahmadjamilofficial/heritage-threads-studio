@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { accountHighlights } from "@/lib/site-data";
 import { readBrowserAccessKey, readOrdersForCustomer, type StoredOrder } from "@/lib/order-store";
 import { formatPKR } from "@/lib/constants";
@@ -13,12 +13,13 @@ export const Route = createFileRoute("/account")({
 
 function AccountPage() {
   const { user, loading, signOut, isAdmin } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
 
   useEffect(() => {
     if (!loading && !user) nav({ to: "/auth" });
-    if (!loading && user && isAdmin) nav({ to: "/admin" });
-  }, [isAdmin, loading, nav, user]);
+    if (!loading && user && effectiveAdmin) nav({ to: "/admin" });
+  }, [effectiveAdmin, loading, nav, user]);
 
   const [orders, setOrders] = useState<StoredOrder[]>([]);
 
@@ -36,7 +37,7 @@ function AccountPage() {
     );
   }, [user?.email]);
 
-  if (loading || !user || isAdmin) {
+  if (loading || !user || effectiveAdmin) {
     return <div className="flex min-h-screen items-center justify-center bg-parchment text-stone">Loading account...</div>;
   }
 

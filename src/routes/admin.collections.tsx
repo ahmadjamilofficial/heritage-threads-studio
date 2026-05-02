@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AdminFrame } from "@/components/site/AdminFrame";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { makeId, readCatalogCollections, readCatalogProducts, writeCatalogCollections } from "@/lib/catalog-store";
 import type { SiteCollection } from "@/lib/site-data";
 
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/admin/collections")({
 
 function AdminCollectionsPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
   const [items, setItems] = useState<SiteCollection[]>([]);
   const [productOptions, setProductOptions] = useState<{ slug: string; name: string }[]>([]);
@@ -28,8 +29,8 @@ function AdminCollectionsPage() {
 
   useEffect(() => {
     if (!loading && !user) nav({ to: "/auth" });
-    if (!loading && user && !isAdmin) nav({ to: "/" });
-  }, [isAdmin, loading, nav, user]);
+    if (!loading && user && !effectiveAdmin) nav({ to: "/" });
+  }, [effectiveAdmin, loading, nav, user]);
 
   useEffect(() => {
     setItems(readCatalogCollections());
@@ -38,7 +39,7 @@ function AdminCollectionsPage() {
 
   const buttonLabel = useMemo(() => (editingId ? "Update collection" : "Add collection"), [editingId]);
 
-  if (loading || !user || !isAdmin) return null;
+  if (loading || !user || !effectiveAdmin) return null;
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();

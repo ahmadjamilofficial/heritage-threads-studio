@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { CITIES, formatPKR } from "@/lib/constants";
 import {
   appendStoredOrder,
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/checkout")({
 function CheckoutPage() {
   const { items, subtotal, clear } = useCart();
   const { user, isAdmin, loading: authLoading } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
   const shipping = items.length ? 450 : 0;
   const total = subtotal + shipping;
@@ -40,8 +41,8 @@ function CheckoutPage() {
   });
 
   useEffect(() => {
-    if (!authLoading && isAdmin) nav({ to: "/admin" });
-  }, [authLoading, isAdmin, nav]);
+    if (!authLoading && effectiveAdmin) nav({ to: "/admin" });
+  }, [authLoading, effectiveAdmin, nav]);
 
   useEffect(() => {
     const profile = readStoredCustomerProfile();
@@ -62,7 +63,7 @@ function CheckoutPage() {
 
   const placeOrder = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (isAdmin) {
+    if (effectiveAdmin) {
       toast.error("Admin accounts cannot place storefront orders.");
       nav({ to: "/admin" });
       return;
@@ -134,7 +135,7 @@ function CheckoutPage() {
     }
   };
 
-  if (!authLoading && isAdmin) return null;
+  if (!authLoading && effectiveAdmin) return null;
 
   return (
     <PageShell>

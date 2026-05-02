@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
@@ -10,6 +10,7 @@ export const Route = createFileRoute("/auth")({
 
 function Auth() {
   const { signIn, signUp, user, isAdmin, loading: authLoading } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
@@ -18,8 +19,8 @@ function Auth() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!authLoading && user) nav({ to: isAdmin ? "/admin" : "/account" });
-  }, [authLoading, user, isAdmin, nav]);
+    if (!authLoading && user) nav({ to: effectiveAdmin ? "/admin" : "/account" });
+  }, [authLoading, user, effectiveAdmin, nav]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

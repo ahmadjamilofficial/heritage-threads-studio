@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AdminFrame } from "@/components/site/AdminFrame";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { deleteStoredOrder, readStoredOrders, updateStoredOrder, type StoredOrder } from "@/lib/order-store";
 import { formatPKR } from "@/lib/constants";
 
@@ -12,19 +12,20 @@ export const Route = createFileRoute("/admin/orders")({
 
 function AdminOrdersPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
   const [orders, setOrders] = useState<StoredOrder[]>([]);
 
   useEffect(() => {
     if (!loading && !user) nav({ to: "/auth" });
-    if (!loading && user && !isAdmin) nav({ to: "/" });
-  }, [isAdmin, loading, nav, user]);
+    if (!loading && user && !effectiveAdmin) nav({ to: "/" });
+  }, [effectiveAdmin, loading, nav, user]);
 
   useEffect(() => {
     setOrders(readStoredOrders());
   }, []);
 
-  if (loading || !user || !isAdmin) return null;
+  if (loading || !user || !effectiveAdmin) return null;
 
   return (
     <AdminFrame title="Order board" copy="Review, update, and remove locally stored orders while testing the full storefront workflow." userEmail={user.email} onSignOut={signOut}>

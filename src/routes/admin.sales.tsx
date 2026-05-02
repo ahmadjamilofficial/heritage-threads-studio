@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { AdminFrame } from "@/components/site/AdminFrame";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { makeId, readCatalogSales, writeCatalogSales } from "@/lib/catalog-store";
 import type { SiteSale } from "@/lib/site-data";
 
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/admin/sales")({
 
 function AdminSalesPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
   const [items, setItems] = useState<SiteSale[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -28,8 +29,8 @@ function AdminSalesPage() {
 
   useEffect(() => {
     if (!loading && !user) nav({ to: "/auth" });
-    if (!loading && user && !isAdmin) nav({ to: "/" });
-  }, [isAdmin, loading, nav, user]);
+    if (!loading && user && !effectiveAdmin) nav({ to: "/" });
+  }, [effectiveAdmin, loading, nav, user]);
 
   useEffect(() => {
     setItems(readCatalogSales());
@@ -37,7 +38,7 @@ function AdminSalesPage() {
 
   const buttonLabel = useMemo(() => (editingId ? "Update sale" : "Add sale"), [editingId]);
 
-  if (loading || !user || !isAdmin) return null;
+  if (loading || !user || !effectiveAdmin) return null;
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();

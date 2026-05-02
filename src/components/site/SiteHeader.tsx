@@ -3,7 +3,7 @@ import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCart } from "@/contexts/CartContext";
-import { useAuth } from "@/contexts/AuthContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { readCatalogCollections, readCatalogSales } from "@/lib/catalog-store";
 import type { SiteCollection, SiteSale } from "@/lib/site-data";
 
@@ -23,7 +23,8 @@ type MobileSectionKey = "departments" | "featured" | "collections" | "support";
 
 export function SiteHeader() {
   const { count } = useCart();
-  const { isAdmin } = useAuth();
+  const { isAdmin, user } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const [open, setOpen] = useState(false);
   const [collections, setCollections] = useState<SiteCollection[]>([]);
   const [sales, setSales] = useState<SiteSale[]>([]);
@@ -40,8 +41,7 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -84,23 +84,27 @@ export function SiteHeader() {
       </div>
 
       <div className="border-b border-[#ececec] px-4 py-4 md:px-8">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3">
-          <div className="w-[96px] md:hidden">
-            <button type="button" onClick={() => setOpen((value) => !value)} className="flex w-full items-center justify-start gap-3 text-[#3a3835]">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[108px_minmax(0,1fr)_108px] items-center gap-2 md:flex md:justify-between md:gap-3">
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
+            className="relative z-20 flex items-center gap-3 text-[#3a3835] md:hidden"
+          >
             {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
             <span className="text-[11px] uppercase tracking-[0.16em]">Menu</span>
-            </button>
-          </div>
+          </button>
 
           <div className="hidden md:block md:w-[220px]" />
 
-          <div className="flex-1 px-2 text-center">
+          <div className="min-w-0 px-2 text-center">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <div className="flex w-[96px] items-center justify-end gap-3 text-[#3a3835] md:w-[220px] md:gap-4">
+          <div className="flex items-center justify-end gap-3 text-[#3a3835] md:w-[220px] md:gap-4">
             <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
-            <Link to={isAdmin ? "/admin" : "/account"} aria-label="Account"><User size={18} strokeWidth={1.5} /></Link>
+            <Link to={effectiveAdmin ? "/admin" : "/account"} aria-label="Account"><User size={18} strokeWidth={1.5} /></Link>
             <Link to="/cart" className="relative" aria-label="Bag">
               <ShoppingBag size={18} strokeWidth={1.5} />
               <span className="absolute -right-3 -top-2 text-[10px] font-bold">{count}</span>
@@ -139,50 +143,61 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-b border-[#ececec] bg-white md:hidden">
-          <div className="mx-auto max-h-[calc(100dvh-7.5rem)] max-w-[1200px] overflow-y-auto px-4 py-4">
-            <MobileMenuSection title="Departments" open={expanded.departments} onToggle={() => toggleSection("departments")}>
-              {departmentLinks.map((item) => (
-                <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
-                  {item.label}
-                </a>
-              ))}
-            </MobileMenuSection>
+        <>
+          <button
+            type="button"
+            aria-label="Close menu overlay"
+            className="fixed inset-0 z-40 bg-black/25 md:hidden"
+            onClick={closeMenu}
+          />
+          <div
+            id="mobile-nav-drawer"
+            className="fixed inset-x-0 top-[98px] z-50 max-h-[calc(100dvh-98px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] md:hidden"
+          >
+            <div className="mx-auto max-w-[1200px] px-4 py-4">
+              <MobileMenuSection title="Departments" open={expanded.departments} onToggle={() => toggleSection("departments")}>
+                {departmentLinks.map((item) => (
+                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                    {item.label}
+                  </a>
+                ))}
+              </MobileMenuSection>
 
-            <MobileMenuSection title="Featured" open={expanded.featured} onToggle={() => toggleSection("featured")}>
-              {categoryLinks.map((item, index) => (
-                <a key={item.label} href={index === 0 ? "/shop?cat=new" : item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
-                  {item.label}
-                </a>
-              ))}
-            </MobileMenuSection>
+              <MobileMenuSection title="Featured" open={expanded.featured} onToggle={() => toggleSection("featured")}>
+                {categoryLinks.map((item, index) => (
+                  <a key={item.label} href={index === 0 ? "/shop?cat=new" : item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                    {item.label}
+                  </a>
+                ))}
+              </MobileMenuSection>
 
-            <MobileMenuSection title="Collections" open={expanded.collections} onToggle={() => toggleSection("collections")}>
-              {collections.length ? collections.map((item) => (
-                <a key={item.id} href={`/shop?collection=${item.slug}`} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
-                  {item.name}
-                </a>
-              )) : <p className="py-3 text-sm text-[#6b665f]">No active collections yet.</p>}
-            </MobileMenuSection>
+              <MobileMenuSection title="Collections" open={expanded.collections} onToggle={() => toggleSection("collections")}>
+                {collections.length ? collections.map((item) => (
+                  <a key={item.id} href={`/shop?collection=${item.slug}`} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                    {item.name}
+                  </a>
+                )) : <p className="py-3 text-sm text-[#6b665f]">No active collections yet.</p>}
+              </MobileMenuSection>
 
-            <MobileMenuSection title="Support" open={expanded.support} onToggle={() => toggleSection("support")}>
-              {[
-                { label: "Track Order", href: "/track" },
-                { label: "Shipping", href: "/shipping" },
-                { label: "Store Information", href: "/stores" },
-                { label: isAdmin ? "Admin Panel" : "Sign In", href: isAdmin ? "/admin" : "/auth" },
-              ].map((item) => (
-                <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
-                  {item.label}
-                </a>
-              ))}
-              <div className="pt-3 text-[11px] uppercase tracking-[0.12em] text-[#6b665f]">
-                <div>+92 322 3213800</div>
-                <div className="mt-2">Rawalpindi, Pakistan</div>
-              </div>
-            </MobileMenuSection>
+              <MobileMenuSection title="Support" open={expanded.support} onToggle={() => toggleSection("support")}>
+                {[
+                  { label: "Track Order", href: "/track" },
+                  { label: "Shipping", href: "/shipping" },
+                  { label: "Store Information", href: "/stores" },
+                  { label: effectiveAdmin ? "Admin Panel" : "Sign In", href: effectiveAdmin ? "/admin" : "/auth" },
+                ].map((item) => (
+                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                    {item.label}
+                  </a>
+                ))}
+                <div className="pt-3 text-[11px] uppercase tracking-[0.12em] text-[#6b665f]">
+                  <div>+92 322 3213800</div>
+                  <div className="mt-2">Rawalpindi, Pakistan</div>
+                </div>
+              </MobileMenuSection>
+            </div>
           </div>
-        </div>
+        </>
       ) : null}
     </header>
   );

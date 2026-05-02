@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { clearRememberedCustomer } from "@/lib/order-store";
 import type { User, Session } from "@supabase/supabase-js";
 
 interface AuthCtx {
@@ -16,17 +17,22 @@ const Ctx = createContext<AuthCtx | undefined>(undefined);
 const ADMIN_EMAILS = ["umairfiaz@janjuatailors.com"];
 const ADMIN_EMAIL_DOMAINS = ["janjuatailors.com"];
 
+export function isPrivilegedAdminEmail(email?: string | null) {
+  const normalized = email?.trim().toLowerCase() ?? "";
+  if (!normalized) return false;
+  const emailDomain = normalized.split("@")[1] ?? "";
+  return ADMIN_EMAILS.includes(normalized) || ADMIN_EMAIL_DOMAINS.includes(emailDomain);
+}
+
 async function resolveAdminStatus(user: User | null) {
   if (!user) return false;
   const email = user.email?.trim().toLowerCase() ?? "";
-  const emailDomain = email.split("@")[1] ?? "";
 
   const metadataRole = user.app_metadata?.role ?? user.user_metadata?.role;
   const metadataRoles = user.app_metadata?.roles ?? user.user_metadata?.roles;
   if (metadataRole === "admin") return true;
   if (Array.isArray(metadataRoles) && metadataRoles.includes("admin")) return true;
-  if (ADMIN_EMAILS.includes(email)) return true;
-  if (ADMIN_EMAIL_DOMAINS.includes(emailDomain)) return true;
+  if (isPrivilegedAdminEmail(email)) return true;
 
   const { data, error } = await supabase
     .from("user_roles")
@@ -50,13 +56,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(true);
       setSession(sess);
       setUser(sess?.user ?? null);
-      setIsAdmin(await resolveAdminStatus(sess?.user ?? null));
+      const nextIsAdmin = await resolveAdminStatus(sess?.user ?? null);
+      setIsAdmin(nextIsAdmin);
+      if (nextIsAdmin) {
+        clearRememberedCustomer();
+      }
       setLoading(false);
     });
     supabase.auth.getSession().then(async ({ data: { session: s } }) => {
       setSession(s);
       setUser(s?.user ?? null);
-      setIsAdmin(await resolveAdminStatus(s?.user ?? null));
+      const nextIsAdmin = await resolveAdminStatus(s?.user ?? null);
+      setIsAdmin(nextIsAdmin);
+      if (nextIsAdmin) {
+        clearRememberedCustomer();
+      }
       setLoading(false);
     });
     return () => subscription.unsubscribe();
