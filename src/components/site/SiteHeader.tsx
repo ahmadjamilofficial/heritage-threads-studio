@@ -66,14 +66,14 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="border-b border-[#ececec] px-4 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5f5f5f] md:px-8">
+      <div className="border-b border-[#ececec] px-4 py-1 text-[9px] uppercase tracking-[0.12em] text-[#5f5f5f] md:px-8">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
           <div className="hidden gap-5 md:flex">
             <a href={accountHref} className="hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
             <a href="/track" className="hover:text-[#111]">Tracking Info</a>
             <a href="/shipping" className="hover:text-[#111]">All Pakistan Delivery</a>
           </div>
-          <div className="flex-1 text-center text-[11px] tracking-[0.04em] text-[#333]">
+          <div className="flex-1 text-center text-[10px] tracking-[0.04em] text-[#333]">
             {latestSale ? `${latestSale.title} ${latestSale.discountPercent}% Off ` : "Step Into the Season with Our Latest Arrivals "}
             <a href={latestSale ? "/shop?sale=1" : "/shop"} className="font-bold text-[#b38a47]">Shop Now</a>
           </div>
@@ -84,53 +84,53 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-[#ececec] px-4 py-2.5 md:px-8 md:py-3">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-[108px_minmax(0,1fr)_108px] items-center gap-2 md:flex md:justify-between md:gap-3">
+      <div className="border-b border-[#ececec] px-4 py-2 md:px-8 md:py-2">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[92px_minmax(0,1fr)_92px] items-center gap-2 md:flex md:justify-between md:gap-3">
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-nav-drawer"
-            className="relative z-20 flex items-center gap-3 text-[#3a3835] md:hidden"
+            className="relative z-20 flex items-center gap-2 text-[#3a3835] md:hidden"
           >
-            {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
-            <span className="text-[11px] uppercase tracking-[0.16em]">Menu</span>
+            {open ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
+            <span className="text-[10px] uppercase tracking-[0.16em]">Menu</span>
           </button>
 
-          <div className="hidden md:block md:w-[220px]" />
+          <div className="hidden md:block md:w-[190px]" />
 
           <div className="min-w-0 px-2 text-center">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <div className="flex items-center justify-end gap-3 text-[#3a3835] md:w-[220px] md:gap-4">
-            <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
-            <Link to={accountHref} aria-label="Account"><User size={18} strokeWidth={1.5} /></Link>
+          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] md:w-[190px] md:gap-3">
+            <Link to="/shop" aria-label="Search"><Search size={16} strokeWidth={1.5} /></Link>
+            <Link to={accountHref} aria-label="Account"><User size={16} strokeWidth={1.5} /></Link>
             <Link to="/cart" className="relative" aria-label="Bag">
-              <ShoppingBag size={18} strokeWidth={1.5} />
-              <span className="absolute -right-3 -top-2 text-[10px] font-bold">{count}</span>
+              <ShoppingBag size={16} strokeWidth={1.5} />
+              <span className="absolute -right-2.5 -top-1.5 text-[9px] font-bold">{count}</span>
             </Link>
           </div>
         </div>
       </div>
 
       <div className="hidden border-b border-[#ececec] px-4 md:block md:px-8">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 overflow-x-auto py-2">
-          <div className="flex gap-6">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 overflow-x-auto py-1.5">
+          <div className="flex gap-5">
             {departmentLinks.map((item) => (
-              <a key={item.label} href={item.href} className="whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
+              <a key={item.label} href={item.href} className="whitespace-nowrap text-[10px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
                 {item.label}
               </a>
             ))}
           </div>
-          <span className="text-[10px] uppercase tracking-[0.12em] text-[#777]">PKR</span>
+          <span className="text-[9px] uppercase tracking-[0.12em] text-[#777]">PKR</span>
         </div>
-        <div className="mx-auto flex max-w-[1200px] gap-6 overflow-x-auto py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#726d66]">
+        <div className="mx-auto flex max-w-[1200px] gap-5 overflow-x-auto py-1 text-[9px] uppercase tracking-[0.12em] text-[#726d66]">
           {categoryLinks.map((item, index) => (
             <a
               key={item.label}
               href={index === 0 ? "/shop?cat=new" : item.href}
-              className={`whitespace-nowrap pb-2 ${index === 0 ? "border-b border-[#111] font-bold text-[#111]" : "hover:text-[#111]"}`}
+              className={`whitespace-nowrap pb-1.5 ${index === 0 ? "border-b border-[#111] font-bold text-[#111]" : "hover:text-[#111]"}`}
             >
               {item.label}
             </a>
@@ -153,12 +153,12 @@ export function SiteHeader() {
           />
           <div
             id="mobile-nav-drawer"
-            className="fixed inset-x-0 top-[82px] z-50 max-h-[calc(100dvh-82px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] md:hidden"
+            className="fixed inset-x-0 top-[68px] z-50 max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] md:hidden"
           >
-            <div className="mx-auto max-w-[1200px] px-4 py-4">
+            <div className="mx-auto max-w-[1200px] px-4 py-3">
               <MobileMenuSection title="Departments" open={expanded.departments} onToggle={() => toggleSection("departments")}>
                 {departmentLinks.map((item) => (
-                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
                   </a>
                 ))}
@@ -166,7 +166,7 @@ export function SiteHeader() {
 
               <MobileMenuSection title="Featured" open={expanded.featured} onToggle={() => toggleSection("featured")}>
                 {categoryLinks.map((item, index) => (
-                  <a key={item.label} href={index === 0 ? "/shop?cat=new" : item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  <a key={item.label} href={index === 0 ? "/shop?cat=new" : item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
                   </a>
                 ))}
@@ -174,7 +174,7 @@ export function SiteHeader() {
 
               <MobileMenuSection title="Collections" open={expanded.collections} onToggle={() => toggleSection("collections")}>
                 {collections.length ? collections.map((item) => (
-                  <a key={item.id} href={`/shop?collection=${item.slug}`} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  <a key={item.id} href={`/shop?collection=${item.slug}`} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.name}
                   </a>
                 )) : <p className="py-3 text-sm text-[#6b665f]">No active collections yet.</p>}
@@ -187,11 +187,11 @@ export function SiteHeader() {
                   { label: "Store Information", href: "/stores" },
                   ...(!effectiveAdmin ? [{ label: user ? "Account" : "Sign In", href: accountHref }] : []),
                 ].map((item) => (
-                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
                   </a>
                 ))}
-                <div className="pt-3 text-[11px] uppercase tracking-[0.12em] text-[#6b665f]">
+                <div className="pt-3 text-[10px] uppercase tracking-[0.12em] text-[#6b665f]">
                   <div>+92 322 3213800</div>
                   <div className="mt-2">GT Road, Gujranwala</div>
                 </div>
@@ -217,9 +217,9 @@ function MobileMenuSection({
 }) {
   return (
     <section className="border-b border-[#ececec] py-0.5">
-      <button type="button" onClick={onToggle} className="flex w-full items-center justify-between py-2.5 text-left text-[11px] uppercase tracking-[0.18em] text-[#1f1d1a]">
+      <button type="button" onClick={onToggle} className="flex w-full items-center justify-between py-2 text-left text-[10px] uppercase tracking-[0.18em] text-[#1f1d1a]">
         <span>{title}</span>
-        <ChevronDown size={16} strokeWidth={1.5} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown size={14} strokeWidth={1.5} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open ? <div className="pb-2">{children}</div> : null}
     </section>
