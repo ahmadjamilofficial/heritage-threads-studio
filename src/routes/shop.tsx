@@ -39,7 +39,7 @@ function ShopPage() {
   return (
     <PageShell>
       <div className="mx-auto max-w-[1200px] bg-white px-5 py-8">
-        <section className="border border-[#e6e0d8] bg-[#f6f1ea] px-6 py-10">
+        <section className="border border-[#ececec] bg-white px-6 py-10">
           <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8b6f42]">Shop Menswear</div>
           <h1 className="mt-3 font-display text-4xl font-semibold uppercase text-[#1f1d1a] md:text-6xl">
             {collection
@@ -52,7 +52,7 @@ function ShopPage() {
             Browse Janjua Tailors menswear with flexible color, shade, size, and customization options. Products can be assigned to collections from the admin panel and surface here automatically.
           </p>
           {latestSale ? (
-            <div className="mt-6 inline-flex items-center gap-3 border border-[#d8cfbe] bg-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-[#1f1d1a]">
+            <div className="mt-6 inline-flex items-center gap-3 border border-[#e5e5e5] bg-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-[#1f1d1a]">
               <span className="font-bold text-[#b38a47]">{latestSale.title}</span>
               <span>{latestSale.discountPercent}% off</span>
             </div>
@@ -83,7 +83,7 @@ function ShopPage() {
               <a
                 key={item.id}
                 href={`/shop?collection=${item.slug}`}
-                className="border border-[#eadfce] bg-[#faf8f4] px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#6b665f] hover:border-[#b38a47] hover:text-[#1f1d1a]"
+                className="border border-[#e5e5e5] bg-white px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#6b665f] hover:border-[#b38a47] hover:text-[#1f1d1a]"
               >
                 {item.name}
               </a>

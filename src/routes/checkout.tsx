@@ -189,7 +189,7 @@ function CheckoutPage() {
         <SectionCard title={confirmation ? "Order placed" : "Summary"}>
           <div className="space-y-4">
             {confirmation ? (
-              <div className="rounded-[1.5rem] border border-[#decba7] bg-[#f7efe0] p-5 text-sm text-[#3f372d]">
+              <div className="rounded-[1.5rem] border border-[#e5e5e5] bg-white p-5 text-sm text-[#3f372d]">
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#8b6f42]">Keep these details</p>
                 <div className="mt-3 space-y-3">
                   <CopyRow label="Order ID" value={confirmation.orderNumber} onCopy={() => copyValue(confirmation.orderNumber, "Order ID")} />
@@ -256,12 +256,12 @@ function CopyRow({
   onCopy: () => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.2rem] border border-[#e0d3bb] bg-white/70 px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.2rem] border border-[#e5e5e5] bg-white px-4 py-3">
       <div>
         <p className="text-[10px] uppercase tracking-[0.2em] text-[#8b6f42]">{label}</p>
         <p className="mt-1 font-medium tracking-[0.08em] text-ink">{value}</p>
       </div>
-      <button type="button" onClick={onCopy} className="rounded-full border border-[#d1bea0] px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink hover:border-clay hover:text-clay">
+      <button type="button" onClick={onCopy} className="rounded-full border border-[#d9d9d9] px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink hover:border-clay hover:text-clay">
         Copy
       </button>
     </div>

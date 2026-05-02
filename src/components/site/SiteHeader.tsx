@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCart } from "@/contexts/CartContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -19,27 +19,53 @@ const categoryLinks = [
   { label: "Relaxed Fit", href: "/shop?collection=relaxed-fit" },
 ];
 
+type MobileSectionKey = "departments" | "featured" | "collections" | "support";
+
 export function SiteHeader() {
   const { count } = useCart();
   const { isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const [collections, setCollections] = useState<SiteCollection[]>([]);
   const [sales, setSales] = useState<SiteSale[]>([]);
+  const [expanded, setExpanded] = useState<Record<MobileSectionKey, boolean>>({
+    departments: true,
+    featured: true,
+    collections: true,
+    support: true,
+  });
 
   useEffect(() => {
     setCollections(readCatalogCollections().filter((item) => item.active));
     setSales(readCatalogSales().filter((item) => item.active));
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   const latestSale = useMemo(
-    () =>
-      [...sales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
+    () => [...sales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
     [sales],
   );
 
+  const departmentLinks = primaryNav.map((item) => ({
+    label: item,
+    href: item === "Men" ? "/shop" : `/shop?collection=${item.toLowerCase().replaceAll(" ", "-")}`,
+  }));
+
+  const toggleSection = (section: MobileSectionKey) => {
+    setExpanded((current) => ({ ...current, [section]: !current[section] }));
+  };
+
+  const closeMenu = () => setOpen(false);
+
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="border-b border-[#e6e0d8] px-4 py-2 text-[10px] uppercase tracking-[0.12em] text-[#67625a] md:px-8">
+      <div className="border-b border-[#ececec] px-4 py-2 text-[10px] uppercase tracking-[0.12em] text-[#5f5f5f] md:px-8">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
           <div className="hidden gap-5 md:flex">
             <a href="/auth" className="hover:text-[#111]">Sign In</a>
@@ -57,18 +83,20 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-[#e6e0d8] px-4 py-4 md:px-8">
+      <div className="border-b border-[#ececec] px-4 py-4 md:px-8">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
-          <button type="button" onClick={() => setOpen((value) => !value)} className="flex items-center gap-3 text-[#3a3835]">
+          <button type="button" onClick={() => setOpen((value) => !value)} className="flex items-center gap-3 text-[#3a3835] md:hidden">
             {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
             <span className="text-[11px] uppercase tracking-[0.16em]">Menu</span>
           </button>
+
+          <div className="hidden md:block md:w-[220px]" />
 
           <div className="flex-1 text-center">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <div className="flex items-center gap-4 text-[#3a3835]">
+          <div className="flex items-center justify-end gap-4 text-[#3a3835] md:w-[220px]">
             <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
             <Link to={isAdmin ? "/admin" : "/account"} aria-label="Account"><User size={18} strokeWidth={1.5} /></Link>
             <Link to="/cart" className="relative" aria-label="Bag">
@@ -79,16 +107,16 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-[#e6e0d8] px-4 md:px-8">
+      <div className="hidden border-b border-[#ececec] px-4 md:block md:px-8">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 overflow-x-auto py-3">
           <div className="flex gap-6">
-            {primaryNav.map((item) => (
-              <a key={item} href={item === "Men" ? "/shop" : `/shop?collection=${item.toLowerCase().replaceAll(" ", "-")}`} className="whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
-                {item}
+            {departmentLinks.map((item) => (
+              <a key={item.label} href={item.href} className="whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
+                {item.label}
               </a>
             ))}
           </div>
-          <span className="hidden text-[10px] uppercase tracking-[0.12em] text-[#777] md:block">PKR</span>
+          <span className="text-[10px] uppercase tracking-[0.12em] text-[#777]">PKR</span>
         </div>
         <div className="mx-auto flex max-w-[1200px] gap-6 overflow-x-auto py-2 text-[10px] uppercase tracking-[0.12em] text-[#726d66]">
           {categoryLinks.map((item, index) => (
@@ -101,11 +129,7 @@ export function SiteHeader() {
             </a>
           ))}
           {collections.map((item) => (
-            <a
-              key={item.id}
-              href={`/shop?collection=${item.slug}`}
-              className="whitespace-nowrap pb-2 hover:text-[#111]"
-            >
+            <a key={item.id} href={`/shop?collection=${item.slug}`} className="whitespace-nowrap pb-2 hover:text-[#111]">
               {item.name}
             </a>
           ))}
@@ -113,25 +137,73 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-b border-[#e6e0d8] bg-[#faf8f4] px-4 py-4 md:hidden">
-          <div className="mx-auto max-w-[1200px] space-y-4">
-            <div className="grid gap-3">
-              {[...primaryNav.map((item) => ({ label: item, href: item === "Men" ? "/shop" : `/shop?collection=${item.toLowerCase().replaceAll(" ", "-")}` })), ...categoryLinks, ...collections.map((item) => ({ label: item.name, href: `/shop?collection=${item.slug}` }))].map((item) => (
-                <a key={`${item.label}-${item.href}`} href={item.href} onClick={() => setOpen(false)} className="border-b border-[#e6e0d8] pb-3 text-[11px] uppercase tracking-[0.14em] text-[#3b3732]">
+        <div className="border-b border-[#ececec] bg-white md:hidden">
+          <div className="mx-auto max-h-[calc(100dvh-7.5rem)] max-w-[1200px] overflow-y-auto px-4 py-4">
+            <MobileMenuSection title="Departments" open={expanded.departments} onToggle={() => toggleSection("departments")}>
+              {departmentLinks.map((item) => (
+                <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                   {item.label}
                 </a>
               ))}
-            </div>
-            <div className="grid gap-2 text-[11px] uppercase tracking-[0.12em] text-[#6b665f]">
-              <a href="/track">Track Order</a>
-              <a href="/shipping">Shipping</a>
-              <a href="/stores">Store Information</a>
-              <a href="/auth">Sign In</a>
-              <span>+92 322 3213800</span>
-            </div>
+            </MobileMenuSection>
+
+            <MobileMenuSection title="Featured" open={expanded.featured} onToggle={() => toggleSection("featured")}>
+              {categoryLinks.map((item, index) => (
+                <a key={item.label} href={index === 0 ? "/shop?cat=new" : item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  {item.label}
+                </a>
+              ))}
+            </MobileMenuSection>
+
+            <MobileMenuSection title="Collections" open={expanded.collections} onToggle={() => toggleSection("collections")}>
+              {collections.length ? collections.map((item) => (
+                <a key={item.id} href={`/shop?collection=${item.slug}`} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  {item.name}
+                </a>
+              )) : <p className="py-3 text-sm text-[#6b665f]">No active collections yet.</p>}
+            </MobileMenuSection>
+
+            <MobileMenuSection title="Support" open={expanded.support} onToggle={() => toggleSection("support")}>
+              {[
+                { label: "Track Order", href: "/track" },
+                { label: "Shipping", href: "/shipping" },
+                { label: "Store Information", href: "/stores" },
+                { label: isAdmin ? "Admin Panel" : "Sign In", href: isAdmin ? "/admin" : "/auth" },
+              ].map((item) => (
+                <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  {item.label}
+                </a>
+              ))}
+              <div className="pt-3 text-[11px] uppercase tracking-[0.12em] text-[#6b665f]">
+                <div>+92 322 3213800</div>
+                <div className="mt-2">Rawalpindi, Pakistan</div>
+              </div>
+            </MobileMenuSection>
           </div>
         </div>
       ) : null}
     </header>
+  );
+}
+
+function MobileMenuSection({
+  title,
+  open,
+  onToggle,
+  children,
+}: {
+  title: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <section className="border-b border-[#ececec] py-1">
+      <button type="button" onClick={onToggle} className="flex w-full items-center justify-between py-3 text-left text-[11px] uppercase tracking-[0.18em] text-[#1f1d1a]">
+        <span>{title}</span>
+        <ChevronDown size={16} strokeWidth={1.5} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open ? <div className="pb-2">{children}</div> : null}
+    </section>
   );
 }

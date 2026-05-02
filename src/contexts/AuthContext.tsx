@@ -14,6 +14,25 @@ interface AuthCtx {
 
 const Ctx = createContext<AuthCtx | undefined>(undefined);
 
+async function resolveAdminStatus(user: User | null) {
+  if (!user) return false;
+
+  const metadataRole = user.app_metadata?.role ?? user.user_metadata?.role;
+  const metadataRoles = user.app_metadata?.roles ?? user.user_metadata?.roles;
+  if (metadataRole === "admin") return true;
+  if (Array.isArray(metadataRoles) && metadataRoles.includes("admin")) return true;
+
+  const { data, error } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .eq("role", "admin")
+    .maybeSingle();
+
+  if (error) return false;
+  return !!data;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -21,24 +40,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, sess) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, sess) => {
+      setLoading(true);
       setSession(sess);
       setUser(sess?.user ?? null);
-      if (sess?.user) {
-        setTimeout(() => {
-          supabase.from("user_roles").select("role").eq("user_id", sess.user.id).eq("role", "admin").maybeSingle()
-            .then(({ data }) => setIsAdmin(!!data));
-        }, 0);
-      } else {
-        setIsAdmin(false);
-      }
+      setIsAdmin(await resolveAdminStatus(sess?.user ?? null));
+      setLoading(false);
     });
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
-      setSession(s); setUser(s?.user ?? null);
-      if (s?.user) {
-        supabase.from("user_roles").select("role").eq("user_id", s.user.id).eq("role", "admin").maybeSingle()
-          .then(({ data }) => setIsAdmin(!!data));
-      }
+    supabase.auth.getSession().then(async ({ data: { session: s } }) => {
+      setSession(s);
+      setUser(s?.user ?? null);
+      setIsAdmin(await resolveAdminStatus(s?.user ?? null));
       setLoading(false);
     });
     return () => subscription.unsubscribe();

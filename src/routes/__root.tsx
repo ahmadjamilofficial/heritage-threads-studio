@@ -8,7 +8,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-parchment px-4">
+    <div className="flex min-h-screen items-center justify-center bg-white px-4">
       <div className="text-center">
         <div className="font-display text-7xl text-ink">404</div>
         <p className="mt-2 italic text-stone">This page is not in our atelier.</p>

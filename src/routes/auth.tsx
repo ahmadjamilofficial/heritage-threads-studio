@@ -9,7 +9,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 function Auth() {
-  const { signIn, signUp, user, isAdmin } = useAuth();
+  const { signIn, signUp, user, isAdmin, loading: authLoading } = useAuth();
   const nav = useNavigate();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
@@ -18,8 +18,8 @@ function Auth() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user) nav({ to: isAdmin ? "/admin" : "/account" });
-  }, [user, isAdmin, nav]);
+    if (!authLoading && user) nav({ to: isAdmin ? "/admin" : "/account" });
+  }, [authLoading, user, isAdmin, nav]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +31,7 @@ function Auth() {
   };
 
   return (
-    <main className="grid min-h-[100dvh] bg-[#f6f1ea] lg:grid-cols-2">
+    <main className="grid min-h-[100dvh] bg-white lg:grid-cols-2">
       <div className="hidden flex-col justify-between bg-[#1f1d1a] p-12 text-white lg:flex">
         <Link to="/" className="text-3xl font-medium">Janjua</Link>
         <div>
@@ -41,27 +41,27 @@ function Auth() {
             Track every garment from cutting table to your door. Save measurements. Repeat orders with a single click.
           </p>
         </div>
-        <div className="text-[10px] uppercase tracking-[0.16em] text-white/35">Est. 1978 · Rawalpindi</div>
+        <div className="text-[10px] uppercase tracking-[0.16em] text-white/35">Est. 1978 / Rawalpindi</div>
       </div>
 
       <div className="flex items-center justify-center p-8 md:p-16">
-        <form onSubmit={submit} className="w-full max-w-md border border-[#e6e0d8] bg-white p-8">
+        <form onSubmit={submit} className="w-full max-w-md border border-[#ececec] bg-white p-8">
           <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8b6f42]">{mode === "in" ? "Welcome" : "Create"}</div>
           <h2 className="mb-8 font-display text-4xl font-semibold uppercase text-[#1f1d1a]">{mode === "in" ? "Sign in" : "Open an account"}</h2>
 
           {mode === "up" && (
             <label className="mb-5 block">
               <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a665f]">Full name</span>
-              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full border-b border-[#d9d2c8] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
+              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full border-b border-[#d9d9d9] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
             </label>
           )}
           <label className="mb-5 block">
             <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a665f]">Email</span>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border-b border-[#d9d2c8] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border-b border-[#d9d9d9] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
           </label>
           <label className="mb-8 block">
             <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a665f]">Password</span>
-            <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border-b border-[#d9d2c8] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
+            <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border-b border-[#d9d9d9] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
           </label>
 
           <button disabled={loading} className="w-full bg-[#1f1d1a] py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white btn-press hover:bg-[#b38a47] disabled:opacity-50">

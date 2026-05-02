@@ -24,7 +24,7 @@ export function PageHero({
   actions?: ReactNode;
 }) {
   return (
-    <section className="border-b border-[#e6e0d8] bg-[#f6f1ea]">
+    <section className="border-b border-[#ececec] bg-white">
       <div className="mx-auto grid min-h-[280px] max-w-[1200px] gap-10 px-5 py-14 md:px-8 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="flex flex-col justify-end">
           <div className="mb-5 inline-flex items-center gap-3">

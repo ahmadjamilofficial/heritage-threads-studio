@@ -6,7 +6,7 @@
 
 /*
  * JANJUA TAILORS DESIGN SYSTEM
- * Palette: off-black, parchment, and the house clay taken from the supplied logo.
+ * Palette: white surfaces, off-black text, and the house clay taken from the supplied logo.
  * Typography: Outfit for UI discipline, Cormorant Garamond for editorial lift.
  */
 
@@ -54,15 +54,15 @@
 :root {
   --radius: 0.25rem;
   --ink: oklch(0.16 0.012 60);
-  --parchment: oklch(0.965 0.012 85);
-  --ivory: oklch(0.985 0.008 85);
+  --parchment: oklch(0.992 0.002 85);
+  --ivory: oklch(1 0 0);
   --gold: oklch(0.68 0.13 67);
   --gold-soft: oklch(0.8 0.09 70);
   --clay: oklch(0.71 0.18 55);
   --bronze: oklch(0.45 0.08 55);
   --stone: oklch(0.52 0.015 60);
 
-  --background: var(--parchment);
+  --background: var(--ivory);
   --foreground: var(--ink);
   --card: var(--ivory);
   --card-foreground: var(--ink);
@@ -70,16 +70,16 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--ivory);
-  --secondary: oklch(0.92 0.01 85);
+  --secondary: oklch(0.975 0.004 85);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.93 0.008 85);
+  --muted: oklch(0.97 0.004 85);
   --muted-foreground: var(--stone);
   --accent: var(--clay);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.5 0.18 25);
   --destructive-foreground: var(--ivory);
-  --border: oklch(0.86 0.012 80);
-  --input: oklch(0.88 0.01 80);
+  --border: oklch(0.9 0.004 80);
+  --input: oklch(0.96 0.004 80);
   --ring: var(--clay);
   --sidebar: var(--ivory);
   --sidebar-foreground: var(--ink);
@@ -142,7 +142,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-parchment);
+    background: #f4f4f4;
   }
 
   ::-webkit-scrollbar-thumb {

@@ -62,7 +62,7 @@ function ProductDetailPage() {
     <PageShell>
       <section className="mx-auto grid max-w-[1240px] gap-10 px-5 py-10 md:px-8 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="space-y-4">
-          <div className="overflow-hidden border border-[#ddd6cc] bg-[#f4efe8]">
+          <div className="overflow-hidden border border-[#ececec] bg-white">
             <img src={selectedImage} alt={product.name} className="aspect-[4/5] w-full object-cover" />
           </div>
           <div className="grid grid-cols-4 gap-3">
@@ -107,7 +107,7 @@ function ProductDetailPage() {
                 value={customSize}
                 onChange={(e) => setCustomSize(e.target.value)}
                 placeholder="Or type any custom size or measurement set"
-                className="mt-3 w-full border border-[#d8d1c8] bg-[#faf8f4] px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                className="mt-3 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
               />
             </div>
 
@@ -130,7 +130,7 @@ function ProductDetailPage() {
                   value={customColor}
                   onChange={(e) => setCustomColor(e.target.value)}
                   placeholder="Or type any color"
-                  className="mt-3 w-full border border-[#d8d1c8] bg-[#faf8f4] px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                  className="mt-3 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
                 />
               </div>
               <div>
@@ -139,7 +139,7 @@ function ProductDetailPage() {
                   value={shade}
                   onChange={(e) => setShade(e.target.value)}
                   placeholder="Light beige, deep navy, warm ivory, etc."
-                  className="w-full border border-[#d8d1c8] bg-[#faf8f4] px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                  className="w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
                 />
               </div>
             </div>
@@ -151,7 +151,7 @@ function ProductDetailPage() {
                 min={1}
                 value={quantity}
                 onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full max-w-[180px] border border-[#d8d1c8] bg-[#faf8f4] px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                className="w-full max-w-[180px] border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
               />
             </div>
 
@@ -163,11 +163,11 @@ function ProductDetailPage() {
                 value={customization}
                 onChange={(e) => setCustomization(e.target.value)}
                 placeholder="Collar, cuff, sleeve, fit note, event date, lining, embroidery, monogram, or any stitching modification"
-                className="min-h-32 w-full border border-[#d8d1c8] bg-[#faf8f4] px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                className="min-h-32 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
               />
             </div>
 
-            <div className="border border-[#ddd6cc] bg-[#faf8f4] p-5">
+            <div className="border border-[#ececec] bg-white p-5">
               <div className="flex items-center gap-3 text-[#1f1d1a]">
                 <Truck size={18} strokeWidth={1.5} />
                 <span className="text-sm font-semibold uppercase tracking-[0.08em]">All over Pakistan delivery available</span>
