@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Janjua Tailors | Menswear, Customized Stitching, Formal and Ethnic Wear" },
-      { name: "description", content: "Janjua Tailors menswear storefront with polos, shirts, ethnic wear, active wear, formal tailoring, and customized stitching across Pakistan." },
+      { name: "description", content: "Janjua Tailors menswear storefront with suits, dress shirts, dress pants, unstitched cloth, eastern wear, and customized tailoring across Pakistan." },
     ],
   }),
   component: Home,
@@ -39,24 +39,24 @@ function Home() {
   const categoryTiles = categories.slice(0, 6);
   const categoryLinks = [
     { label: "Unstitched", href: "/shop?cat=unstitched" },
-    { label: "Ready To Wear", href: "/shop?collection=summer-light" },
-    { label: "Fragrances", href: "/journal" },
-    { label: "Footwear", href: "/shop?cat=footwear" },
-    { label: "Bags", href: "/shop?collection=formal-core" },
+    { label: "Complete Suits", href: "/shop?cat=suits" },
+    { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
+    { label: "Dress Pants", href: "/shop?cat=dress-pants" },
+    { label: "Bespoke", href: "/bespoke" },
   ];
-  const trendTabs = ["Ready To Wear", "Unstitched", "Bags"];
+  const trendTabs = ["Complete Suits", "Unstitched", "Dress Shirts"];
   const heroHeadline = "Summer 25 Collection";
   const heroSubtext = "Premium unstitched and tailored menswear crafted for modern eastern wardrobes.";
   const heroBrandLine = "Refined Pakistani menswear for contemporary wardrobes.";
   const splitFeature = [
     {
-      title: "Co-ords",
+      title: "Complete Suits",
       eyebrow: "Summer Collection",
       image: liveProducts[1]?.image ?? products[1].image,
-      href: "/shop?collection=summer-light",
+      href: "/shop?cat=suits",
     },
     {
-      title: "Lawn 3 Piece",
+      title: "Unstitched",
       eyebrow: "Unstitched",
       image: liveProducts[4]?.image ?? products[4].image,
       href: "/shop?cat=unstitched",
@@ -70,15 +70,15 @@ function Home() {
       span: "md:col-span-1",
     },
     {
-      title: "Kurta",
+      title: "Dress Shirts",
       image: liveProducts[2]?.image ?? products[2].image,
-      href: "/shop?cat=kurta",
+      href: "/shop?cat=dress-shirts",
       span: "md:col-span-1",
     },
     {
-      title: "Bags",
-      image: liveCollections[2]?.image ?? liveProducts[5]?.image ?? products[5].image,
-      href: "/shop?collection=formal-core",
+      title: "Kurtas",
+      image: liveProducts[5]?.image ?? products[5].image,
+      href: "/shop?cat=kurta",
       span: "md:col-span-1",
     },
   ];
@@ -116,7 +116,7 @@ function Home() {
                 </div>
                 <div className="mt-4">
                   <a
-                    href={leadSale?.ctaHref || "/shop?collection=summer-light"}
+                    href={leadSale?.ctaHref || "/shop?cat=suits"}
                     className="inline-flex border border-white bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink hover:bg-transparent hover:text-white"
                   >
                     {leadSale?.ctaLabel || "Shop Collection"}
@@ -167,7 +167,7 @@ function Home() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(31,29,26,0.58)_0%,rgba(31,29,26,0.16)_58%,rgba(31,29,26,0.08)_100%)]" />
             <div className="absolute bottom-0 left-0 right-0 p-4 text-white md:left-5 md:bottom-5 md:right-auto md:max-w-[300px] md:p-0">
-              <div className="text-4xl font-light leading-none md:text-5xl">{liveCollections[1]?.name ?? "Ready To Wear"}</div>
+              <div className="text-4xl font-light leading-none md:text-5xl">{liveCollections[1]?.name ?? "Complete Suits"}</div>
               <div className="mt-2 text-[10px] uppercase tracking-[0.16em] text-white/78">Summer Collection</div>
               <span className="mt-4 inline-flex border border-white px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em]">
                 Shop Now

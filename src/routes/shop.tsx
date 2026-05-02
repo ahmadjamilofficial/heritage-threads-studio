@@ -25,9 +25,14 @@ function ShopPage() {
   const cat = params.get("cat");
   const saleOnly = params.get("sale") === "1";
   const collection = params.get("collection");
+  const collectionRecord = collection ? allCollections.find((item) => item.slug === collection) : null;
   const visible = allProducts.filter((product) => {
     if (saleOnly && !product.salePrice) return false;
-    if (collection && !product.collectionSlugs?.includes(collection)) return false;
+    if (collection) {
+      const linkedByProduct = product.collectionSlugs?.includes(collection) ?? false;
+      const linkedByCollection = collectionRecord?.productSlugs.includes(product.slug) ?? false;
+      if (!linkedByProduct && !linkedByCollection) return false;
+    }
     if (!cat || cat === "new") return true;
     return product.category === cat;
   });
@@ -49,7 +54,7 @@ function ShopPage() {
                 : "Current Collection"}
           </h1>
           <p className="mt-4 max-w-[70ch] text-sm leading-7 text-[#5b5853]">
-            Browse Janjua Tailors menswear with flexible color, shade, size, and customization options. Products can be assigned to collections from the admin panel and surface here automatically.
+            Browse complete menswear, tailoring, and garment lines for men. Active collections created in the admin panel surface here automatically and also drive the main navbar.
           </p>
           {latestSale ? (
             <div className="mt-6 inline-flex items-center gap-3 border border-[#e5e5e5] bg-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-[#1f1d1a]">

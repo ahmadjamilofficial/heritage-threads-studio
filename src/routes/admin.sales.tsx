@@ -1,6 +1,19 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { AdminFrame } from "@/components/site/AdminFrame";
+import { useEffect, useMemo, useState } from "react";
+import {
+  AdminBadge,
+  AdminDangerButton,
+  AdminField,
+  AdminFrame,
+  AdminImageCell,
+  AdminInput,
+  AdminPanel,
+  AdminPrimaryButton,
+  AdminSecondaryButton,
+  AdminSectionHeader,
+  AdminSelect,
+  AdminTextarea,
+} from "@/components/site/AdminFrame";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { makeId, readCatalogSales, writeCatalogSales } from "@/lib/catalog-store";
 import type { SiteSale } from "@/lib/site-data";
@@ -40,7 +53,7 @@ function AdminSalesPage() {
     setItems(readCatalogSales());
   }, []);
 
-  const buttonLabel = useMemo(() => (editingId ? "Update sale" : "Add sale"), [editingId]);
+  const buttonLabel = useMemo(() => (editingId ? "Update Campaign" : "Add Campaign"), [editingId]);
 
   if (loading || !user || !effectiveAdmin) return null;
 
@@ -72,96 +85,149 @@ function AdminSalesPage() {
   };
 
   return (
-    <AdminFrame title="Sales campaigns" copy="Add, edit, and remove campaign entries that power storefront promotions and discount messaging." userEmail={user.email} onSignOut={signOut}>
-      <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <form onSubmit={submit} className="rounded-[2rem] border border-border bg-card p-6">
-          <h2 className="text-2xl font-medium text-ink">{buttonLabel}</h2>
-          <div className="mt-6 space-y-4">
+    <AdminFrame
+      title="Sales Campaigns"
+      copy="Control banner campaigns, sale windows, and homepage promotional messaging from one view."
+      userEmail={user.email}
+      onSignOut={signOut}
+    >
+      <div className="grid gap-5 xl:grid-cols-[0.92fr_1.08fr]">
+        <AdminPanel title={buttonLabel}>
+          <form onSubmit={submit} className="grid gap-4 px-4 py-4">
             <AdminField label="Title">
-              <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminInput value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
             </AdminField>
             <AdminField label="Description">
-              <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="min-h-24 w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminTextarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </AdminField>
             <div className="grid gap-4 md:grid-cols-2">
-              <AdminField label="Discount percent">
-                <input type="number" value={form.discountPercent} onChange={(e) => setForm({ ...form, discountPercent: Number(e.target.value) })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminField label="Discount Percent">
+                <AdminInput
+                  type="number"
+                  value={form.discountPercent}
+                  onChange={(e) => setForm({ ...form, discountPercent: Number(e.target.value) })}
+                />
               </AdminField>
-              <AdminField label="Banner image URL">
-                <input value={form.bannerImage} onChange={(e) => setForm({ ...form, bannerImage: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-              </AdminField>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <AdminField label="Button label">
-                <input value={form.ctaLabel} onChange={(e) => setForm({ ...form, ctaLabel: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-              </AdminField>
-              <AdminField label="Button link">
-                <input value={form.ctaHref} onChange={(e) => setForm({ ...form, ctaHref: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminField label="Banner Image URL">
+                <AdminInput value={form.bannerImage} onChange={(e) => setForm({ ...form, bannerImage: e.target.value })} />
               </AdminField>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
-              <AdminField label="Start date">
-                <input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminField label="Button Label">
+                <AdminInput value={form.ctaLabel} onChange={(e) => setForm({ ...form, ctaLabel: e.target.value })} />
               </AdminField>
-              <AdminField label="End date">
-                <input type="date" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminField label="Button Link">
+                <AdminInput value={form.ctaHref} onChange={(e) => setForm({ ...form, ctaHref: e.target.value })} />
               </AdminField>
             </div>
-            <AdminField label="Banner tone">
-              <select value={form.bannerTone} onChange={(e) => setForm({ ...form, bannerTone: e.target.value as SiteSale["bannerTone"] })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay">
+            <div className="grid gap-4 md:grid-cols-2">
+              <AdminField label="Start Date">
+                <AdminInput type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
+              </AdminField>
+              <AdminField label="End Date">
+                <AdminInput type="date" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
+              </AdminField>
+            </div>
+            <AdminField label="Banner Tone">
+              <AdminSelect
+                value={form.bannerTone}
+                onChange={(e) => setForm({ ...form, bannerTone: e.target.value as SiteSale["bannerTone"] })}
+              >
                 <option value="dark">Dark overlay</option>
                 <option value="light">Light overlay</option>
-              </select>
+              </AdminSelect>
             </AdminField>
-            <label className="flex items-center gap-3 text-sm text-ink">
+            <label className="flex items-center gap-3 text-[12.5px] text-[#1a1614]">
               <input type="checkbox" checked={form.showOnHomepage} onChange={(e) => setForm({ ...form, showOnHomepage: e.target.checked })} />
-              Show on homepage banners
+              <span>Show on homepage</span>
             </label>
-            <label className="flex items-center gap-3 text-sm text-ink">
+            <label className="flex items-center gap-3 text-[12.5px] text-[#1a1614]">
               <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} />
-              Active
+              <span>Campaign active</span>
             </label>
-            <div className="flex gap-3">
-              <button className="rounded-full bg-ink px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-ivory hover:bg-clay hover:text-ink">
-                {buttonLabel}
-              </button>
-              {editingId ? <button type="button" onClick={resetForm} className="rounded-full border border-border px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-ink">Cancel</button> : null}
+            <div className="flex flex-wrap gap-2 pt-2">
+              <AdminPrimaryButton>{buttonLabel}</AdminPrimaryButton>
+              {editingId ? (
+                <AdminSecondaryButton type="button" onClick={resetForm}>
+                  Cancel
+                </AdminSecondaryButton>
+              ) : null}
             </div>
-          </div>
-        </form>
+          </form>
+        </AdminPanel>
 
-        <div className="grid gap-4">
-          {items.map((item) => (
-            <div key={item.id} className="rounded-[1.8rem] border border-border bg-card p-6">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-clay">
-                {item.startDate} to {item.endDate}
-              </p>
-              <h2 className="mt-3 text-2xl font-medium tracking-tight text-ink">{item.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-stone">{item.description}</p>
-              <p className="mt-3 text-sm text-stone">{item.discountPercent}% off</p>
-              <p className="mt-2 text-sm text-stone">CTA: {item.ctaLabel} {"->"} {item.ctaHref}</p>
-              <p className="mt-2 text-sm text-stone">Homepage banner: {item.showOnHomepage ? "Shown" : "Hidden"} | Tone: {item.bannerTone}</p>
-              <div className="mt-5 flex gap-3">
-                <button type="button" onClick={() => { setEditingId(item.id); setForm(item); }} className="rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink">
-                  Edit
-                </button>
-                <button type="button" onClick={() => { const next = items.filter((entry) => entry.id !== item.id); setItems(next); writeCatalogSales(next); if (editingId === item.id) resetForm(); }} className="rounded-full border border-destructive/30 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-destructive">
-                  Delete
-                </button>
-              </div>
+        <div className="space-y-4">
+          <AdminSectionHeader title="Campaign List" />
+          <AdminPanel>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr className="bg-[#f8f5f0] text-left text-[10px] uppercase tracking-[0.1em] text-[#6b6560]">
+                    <th className="border-b border-[#e8e2d9] px-4 py-3"></th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Campaign</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Discount</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Schedule</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Status</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((item) => (
+                    <tr key={item.id} className="align-top text-[12.5px] text-[#1a1614]">
+                      <td className="border-b border-[#e8e2d9] px-4 py-3">
+                        <AdminImageCell src={item.bannerImage} alt={item.title} />
+                      </td>
+                      <td className="border-b border-[#e8e2d9] px-4 py-3">
+                        <div className="font-medium">{item.title}</div>
+                        <div className="mt-1 text-[11px] text-[#6b6560]">{item.description}</div>
+                        <div className="mt-2 text-[11px] text-[#6b6560]">
+                          CTA: {item.ctaLabel} to {item.ctaHref}
+                        </div>
+                      </td>
+                      <td className="border-b border-[#e8e2d9] px-4 py-3">{item.discountPercent}%</td>
+                      <td className="border-b border-[#e8e2d9] px-4 py-3 text-[11px] text-[#6b6560]">
+                        {item.startDate} to {item.endDate}
+                      </td>
+                      <td className="border-b border-[#e8e2d9] px-4 py-3">
+                        <div className="flex flex-col gap-2">
+                          <AdminBadge tone={item.active ? "success" : "muted"}>{item.active ? "Active" : "Inactive"}</AdminBadge>
+                          <AdminBadge tone={item.showOnHomepage ? "info" : "muted"}>
+                            {item.showOnHomepage ? "Homepage" : "Hidden"}
+                          </AdminBadge>
+                        </div>
+                      </td>
+                      <td className="border-b border-[#e8e2d9] px-4 py-3">
+                        <div className="flex flex-wrap gap-2">
+                          <AdminSecondaryButton
+                            type="button"
+                            onClick={() => {
+                              setEditingId(item.id);
+                              setForm(item);
+                            }}
+                          >
+                            Edit
+                          </AdminSecondaryButton>
+                          <AdminDangerButton
+                            type="button"
+                            onClick={() => {
+                              const next = items.filter((entry) => entry.id !== item.id);
+                              setItems(next);
+                              writeCatalogSales(next);
+                              if (editingId === item.id) resetForm();
+                            }}
+                          >
+                            Delete
+                          </AdminDangerButton>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          ))}
+          </AdminPanel>
         </div>
       </div>
     </AdminFrame>
-  );
-}
-
-function AdminField({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-2 block text-[11px] uppercase tracking-[0.22em] text-stone">{label}</span>
-      {children}
-    </label>
   );
 }

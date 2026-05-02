@@ -7,23 +7,15 @@ import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { readCatalogCollections, readCatalogSales } from "@/lib/catalog-store";
 import type { SiteCollection, SiteSale } from "@/lib/site-data";
 
-const primaryNav = [
-  { label: "New Arrivals", href: "/shop?cat=new" },
-  { label: "Eastern", href: "/shop?cat=shalwar-kameez" },
-  { label: "Formal", href: "/shop?cat=sherwanis" },
-  { label: "Unstitched", href: "/shop?cat=unstitched" },
-  { label: "Footwear", href: "/shop?cat=footwear" },
-  { label: "Accessories", href: "/shop?collection=formal-core" },
-];
 const categoryLinks = [
-  { label: "Polo Shirts", href: "/shop?collection=polo-shirts" },
-  { label: "Shirts", href: "/shop?collection=shirts" },
+  { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
+  { label: "Dress Pants", href: "/shop?cat=dress-pants" },
+  { label: "Suits", href: "/shop?cat=suits" },
   { label: "Kurta", href: "/shop?cat=kurta" },
   { label: "Shalwar Kameez", href: "/shop?cat=shalwar-kameez" },
   { label: "Sherwanis", href: "/shop?cat=sherwanis" },
-  { label: "Customized Stitching", href: "/bespoke" },
-  { label: "Gurkha Pants", href: "/shop?collection=gurkha-pants" },
-  { label: "Relaxed Fit", href: "/shop?collection=relaxed-fit" },
+  { label: "Unstitched", href: "/shop?cat=unstitched" },
+  { label: "Bespoke", href: "/bespoke" },
 ];
 
 type MobileSectionKey = "departments" | "featured" | "collections" | "support";
@@ -60,7 +52,10 @@ export function SiteHeader() {
     [sales],
   );
 
-  const departmentLinks = primaryNav;
+  const departmentLinks = collections.map((item) => ({
+    label: item.name,
+    href: `/shop?collection=${item.slug}`,
+  }));
 
   const toggleSection = (section: MobileSectionKey) => {
     setExpanded((current) => ({ ...current, [section]: !current[section] }));
@@ -160,7 +155,7 @@ export function SiteHeader() {
             className="fixed inset-x-0 top-[68px] z-50 max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] md:hidden"
           >
             <div className="mx-auto max-w-[1200px] px-4 py-3">
-              <MobileMenuSection title="Departments" open={expanded.departments} onToggle={() => toggleSection("departments")}>
+              <MobileMenuSection title="Collections" open={expanded.departments} onToggle={() => toggleSection("departments")}>
                 {departmentLinks.map((item) => (
                   <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
@@ -168,15 +163,15 @@ export function SiteHeader() {
                 ))}
               </MobileMenuSection>
 
-              <MobileMenuSection title="Featured" open={expanded.featured} onToggle={() => toggleSection("featured")}>
+              <MobileMenuSection title="Garments" open={expanded.featured} onToggle={() => toggleSection("featured")}>
                 {categoryLinks.map((item, index) => (
-                  <a key={item.label} href={index === 0 ? "/shop?cat=new" : item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
                   </a>
                 ))}
               </MobileMenuSection>
 
-              <MobileMenuSection title="Collections" open={expanded.collections} onToggle={() => toggleSection("collections")}>
+              <MobileMenuSection title="Editions" open={expanded.collections} onToggle={() => toggleSection("collections")}>
                 {collections.length ? collections.map((item) => (
                   <a key={item.id} href={`/shop?collection=${item.slug}`} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.name}

@@ -1,6 +1,19 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { AdminFrame } from "@/components/site/AdminFrame";
+import { useEffect, useMemo, useState } from "react";
+import {
+  AdminBadge,
+  AdminDangerButton,
+  AdminField,
+  AdminFrame,
+  AdminImageCell,
+  AdminInput,
+  AdminPanel,
+  AdminPrimaryButton,
+  AdminSecondaryButton,
+  AdminSectionHeader,
+  AdminSelect,
+  AdminTextarea,
+} from "@/components/site/AdminFrame";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import {
   makeId,
@@ -23,6 +36,7 @@ function AdminProductsPage() {
   const [items, setItems] = useState<SiteProduct[]>([]);
   const [collectionOptions, setCollectionOptions] = useState<{ slug: string; name: string }[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
   const [form, setForm] = useState<SiteProduct>({
     id: "",
     slug: "",
@@ -51,7 +65,17 @@ function AdminProductsPage() {
     setCollectionOptions(readCatalogCollections().map((item) => ({ slug: item.slug, name: item.name })));
   }, []);
 
-  const buttonLabel = useMemo(() => (editingId ? "Update product" : "Add product"), [editingId]);
+  const buttonLabel = useMemo(() => (editingId ? "Update Product" : "Add Product"), [editingId]);
+
+  const filteredItems = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    if (!normalized) return items;
+    return items.filter((item) =>
+      [item.name, item.slug, item.category, item.fabric, item.badge ?? ""].some((value) =>
+        value.toLowerCase().includes(normalized),
+      ),
+    );
+  }, [items, query]);
 
   if (loading || !user || !effectiveAdmin) return null;
 
@@ -97,63 +121,127 @@ function AdminProductsPage() {
   };
 
   return (
-    <AdminFrame title="Product catalog" copy="Create, edit, and delete products with image uploads, pricing, category assignment, size and color options, and customization prompts." userEmail={user.email} onSignOut={signOut}>
-      <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-        <form onSubmit={submit} className="rounded-[2rem] border border-border bg-card p-6">
-          <h2 className="text-2xl font-medium text-ink">{buttonLabel}</h2>
-          <div className="mt-6 space-y-4">
-            <AdminField label="Product name">
-              <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: form.slug || e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+    <AdminFrame
+      title="Products"
+      copy="Create, edit, and manage the catalog with real product imagery, pricing, tailoring details, and collection assignment."
+      userEmail={user.email}
+      onSignOut={signOut}
+      actions={
+        <AdminPrimaryButton type="button" onClick={resetForm}>
+          {editingId ? "New Product" : "Catalog Ready"}
+        </AdminPrimaryButton>
+      }
+    >
+      <div className="grid gap-5 xl:grid-cols-[0.92fr_1.08fr]">
+        <AdminPanel title={buttonLabel}>
+          <form onSubmit={submit} className="grid gap-4 px-4 py-4">
+            <AdminField label="Product Name">
+              <AdminInput
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value, slug: form.slug || e.target.value })}
+              />
             </AdminField>
             <AdminField label="Slug">
-              <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminInput value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} />
             </AdminField>
             <div className="grid gap-4 md:grid-cols-2">
               <AdminField label="Category">
-                <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay">
+                <AdminSelect value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
                   {categories.map((category) => (
                     <option key={category.slug} value={category.slug}>
                       {category.name}
                     </option>
                   ))}
-                </select>
+                </AdminSelect>
               </AdminField>
               <AdminField label="Fabric">
-                <input value={form.fabric} onChange={(e) => setForm({ ...form, fabric: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+                <AdminInput value={form.fabric} onChange={(e) => setForm({ ...form, fabric: e.target.value })} />
               </AdminField>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <AdminField label="Price">
-                <input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+                <AdminInput
+                  type="number"
+                  value={form.price}
+                  onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
+                />
               </AdminField>
-              <AdminField label="Sale price">
-                <input type="number" value={form.salePrice ?? ""} onChange={(e) => setForm({ ...form, salePrice: e.target.value ? Number(e.target.value) : undefined })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminField label="Sale Price">
+                <AdminInput
+                  type="number"
+                  value={form.salePrice ?? ""}
+                  onChange={(e) => setForm({ ...form, salePrice: e.target.value ? Number(e.target.value) : undefined })}
+                />
               </AdminField>
             </div>
-            <AdminField label="Main image URL">
-              <input value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+            <AdminField label="Main Image URL">
+              <AdminInput value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
             </AdminField>
-            <AdminField label="Upload main image">
-              <input type="file" accept="image/*" onChange={async (e) => { const file = e.target.files?.[0]; if (!file) return; const image = await fileToDataUrl(file); setForm({ ...form, image }); }} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3" />
+            <AdminField label="Upload Main Image">
+              <AdminInput
+                type="file"
+                accept="image/*"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const image = await fileToDataUrl(file);
+                  setForm({ ...form, image });
+                }}
+              />
             </AdminField>
-            <AdminField label="Gallery image URLs, comma separated">
-              <textarea value={(form.gallery ?? []).join(", ")} onChange={(e) => setForm({ ...form, gallery: e.target.value.split(",").map((item) => item.trim()).filter(Boolean) })} className="min-h-24 w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+            <AdminField label="Gallery Image URLs">
+              <AdminTextarea
+                value={(form.gallery ?? []).join(", ")}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    gallery: e.target.value
+                      .split(",")
+                      .map((item) => item.trim())
+                      .filter(Boolean),
+                  })
+                }
+              />
             </AdminField>
             <AdminField label="Description">
-              <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="min-h-28 w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              <AdminTextarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </AdminField>
-            <AdminField label="Sizes, comma separated">
-              <input value={(form.sizes ?? []).join(", ")} onChange={(e) => setForm({ ...form, sizes: e.target.value.split(",").map((item) => item.trim()).filter(Boolean) })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </AdminField>
-            <AdminField label="Colors, comma separated">
-              <input value={(form.colors ?? []).join(", ")} onChange={(e) => setForm({ ...form, colors: e.target.value.split(",").map((item) => item.trim()).filter(Boolean) })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </AdminField>
+            <div className="grid gap-4 md:grid-cols-2">
+              <AdminField label="Sizes">
+                <AdminInput
+                  value={(form.sizes ?? []).join(", ")}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      sizes: e.target.value
+                        .split(",")
+                        .map((item) => item.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                />
+              </AdminField>
+              <AdminField label="Colors">
+                <AdminInput
+                  value={(form.colors ?? []).join(", ")}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      colors: e.target.value
+                        .split(",")
+                        .map((item) => item.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                />
+              </AdminField>
+            </div>
             <AdminField label="Collections">
-              <div className="grid gap-2 rounded-[1rem] border border-border bg-parchment p-4">
+              <div className="grid gap-2 rounded-[7px] border border-[#e8e2d9] bg-[#f8f5f0] p-3">
                 {collectionOptions.map((option) => {
                   const checked = form.collectionSlugs?.includes(option.slug) ?? false;
                   return (
-                    <label key={option.slug} className="flex items-center gap-3 text-sm text-ink">
+                    <label key={option.slug} className="flex items-center gap-3 text-[12.5px] text-[#1a1614]">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -166,76 +254,126 @@ function AdminProductsPage() {
                           })
                         }
                       />
-                      {option.name}
+                      <span>{option.name}</span>
                     </label>
                   );
                 })}
               </div>
             </AdminField>
-            <AdminField label="Customization prompt">
-              <input value={form.customizationLabel ?? ""} onChange={(e) => setForm({ ...form, customizationLabel: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </AdminField>
-            <AdminField label="Badge">
-              <input value={form.badge ?? ""} onChange={(e) => setForm({ ...form, badge: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </AdminField>
-            <div className="flex gap-3">
-              <button className="rounded-full bg-ink px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-ivory hover:bg-clay hover:text-ink">
-                {buttonLabel}
-              </button>
+            <div className="grid gap-4 md:grid-cols-2">
+              <AdminField label="Customization Prompt">
+                <AdminInput
+                  value={form.customizationLabel ?? ""}
+                  onChange={(e) => setForm({ ...form, customizationLabel: e.target.value })}
+                />
+              </AdminField>
+              <AdminField label="Badge">
+                <AdminInput value={form.badge ?? ""} onChange={(e) => setForm({ ...form, badge: e.target.value })} />
+              </AdminField>
+            </div>
+            <div className="flex flex-wrap gap-2 pt-2">
+              <AdminPrimaryButton>{buttonLabel}</AdminPrimaryButton>
               {editingId ? (
-                <button type="button" onClick={resetForm} className="rounded-full border border-border px-5 py-3 text-[11px] uppercase tracking-[0.22em] text-ink">
+                <AdminSecondaryButton type="button" onClick={resetForm}>
                   Cancel
-                </button>
+                </AdminSecondaryButton>
               ) : null}
             </div>
-          </div>
-        </form>
+          </form>
+        </AdminPanel>
 
         <div className="space-y-4">
-          {items.map((product) => (
-            <div key={product.id} className="grid gap-4 rounded-[1.6rem] border border-border bg-card p-5 md:grid-cols-[1fr_auto_auto] md:items-center">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-clay">{product.category}</p>
-                <h2 className="mt-2 text-2xl font-medium tracking-tight text-ink">{product.name}</h2>
-                <p className="mt-2 text-sm text-stone">{product.description}</p>
-                <p className="mt-3 text-sm text-stone">{product.sizes.join(", ")} · {product.colors.join(", ")}</p>
-              </div>
-              <div className="text-sm text-stone">{formatPKR(product.salePrice ?? product.price)}</div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setForm(product) || setEditingId(product.id)}
-                  className="rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = items.filter((item) => item.id !== product.id);
-                    setItems(next);
-                    writeCatalogProducts(next);
-                    if (editingId === product.id) resetForm();
-                  }}
-                  className="rounded-full border border-destructive/30 px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-destructive"
-                >
-                  Delete
-                </button>
-              </div>
+          <AdminSectionHeader
+            title="Catalog List"
+            actions={
+              <AdminInput
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search products"
+                className="w-[200px]"
+              />
+            }
+          />
+          <AdminPanel>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr className="bg-[#f8f5f0] text-left text-[10px] uppercase tracking-[0.1em] text-[#6b6560]">
+                    <th className="border-b border-[#e8e2d9] px-4 py-3"></th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Product</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Category</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Price</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Collections</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Status</th>
+                    <th className="border-b border-[#e8e2d9] px-4 py-3">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredItems.length ? (
+                    filteredItems.map((product) => (
+                      <tr key={product.id} className="align-top text-[12.5px] text-[#1a1614]">
+                        <td className="border-b border-[#e8e2d9] px-4 py-3">
+                          <AdminImageCell src={product.image} alt={product.name} />
+                        </td>
+                        <td className="border-b border-[#e8e2d9] px-4 py-3">
+                          <div className="font-medium">{product.name}</div>
+                          <div className="mt-1 text-[11px] text-[#6b6560]">{product.fabric || product.slug}</div>
+                        </td>
+                        <td className="border-b border-[#e8e2d9] px-4 py-3">
+                          <AdminBadge>{categories.find((category) => category.slug === product.category)?.name ?? product.category}</AdminBadge>
+                        </td>
+                        <td className="border-b border-[#e8e2d9] px-4 py-3">
+                          <div>{formatPKR(product.salePrice ?? product.price)}</div>
+                          {product.salePrice ? <div className="text-[11px] text-[#6b6560] line-through">{formatPKR(product.price)}</div> : null}
+                        </td>
+                        <td className="border-b border-[#e8e2d9] px-4 py-3 text-[11px] text-[#6b6560]">
+                          {(product.collectionSlugs ?? [])
+                            .map((slug) => collectionOptions.find((option) => option.slug === slug)?.name ?? slug)
+                            .join(", ") || "None"}
+                        </td>
+                        <td className="border-b border-[#e8e2d9] px-4 py-3">
+                          <AdminBadge tone={product.badge ? "warning" : "success"}>{product.badge || "Active"}</AdminBadge>
+                        </td>
+                        <td className="border-b border-[#e8e2d9] px-4 py-3">
+                          <div className="flex flex-wrap gap-2">
+                            <AdminSecondaryButton
+                              type="button"
+                              onClick={() => {
+                                setForm(product);
+                                setEditingId(product.id);
+                              }}
+                            >
+                              Edit
+                            </AdminSecondaryButton>
+                            <AdminDangerButton
+                              type="button"
+                              onClick={() => {
+                                const next = items.filter((item) => item.id !== product.id);
+                                setItems(next);
+                                writeCatalogProducts(next);
+                                if (editingId === product.id) resetForm();
+                              }}
+                            >
+                              Delete
+                            </AdminDangerButton>
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={7} className="px-4 py-8 text-center text-[12px] text-[#6b6560]">
+                        No products found.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
-          ))}
+          </AdminPanel>
         </div>
       </div>
     </AdminFrame>
-  );
-}
-
-function AdminField({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mb-2 block text-[11px] uppercase tracking-[0.22em] text-stone">{label}</span>
-      {children}
-    </label>
   );
 }
 
