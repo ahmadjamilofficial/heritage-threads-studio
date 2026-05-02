@@ -9,6 +9,7 @@ export interface CartItem {
   size?: string;
   color?: string;
   image?: string;
+  customization?: string;
 }
 
 interface CartCtx {
@@ -41,7 +42,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const add: CartCtx["add"] = (it) => {
     setItems((prev) => {
-      const existing = prev.find(p => p.productId === it.productId && p.size === it.size && p.color === it.color);
+      const existing = prev.find(
+        (p) =>
+          p.productId === it.productId &&
+          p.size === it.size &&
+          p.color === it.color &&
+          p.customization === it.customization,
+      );
       if (existing) {
         return prev.map(p => p === existing ? { ...p, quantity: p.quantity + (it.quantity ?? 1) } : p);
       }

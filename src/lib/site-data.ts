@@ -20,23 +20,50 @@ export type SiteProduct = {
   slug: string;
   name: string;
   category: string;
+  collectionSlugs?: string[];
   fabric: string;
   price: number;
   salePrice?: number;
   image: string;
+  gallery?: string[];
   badge?: string;
   description: string;
   sizes: string[];
   colors: string[];
+  customizationLabel?: string;
 };
 
 export type SiteArticle = {
+  id?: string;
   slug: string;
   title: string;
   excerpt: string;
   category: string;
   readTime: string;
   image: string;
+  body?: string;
+  published?: boolean;
+};
+
+export type SiteCollection = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+  productSlugs: string[];
+  active: boolean;
+};
+
+export type SiteSale = {
+  id: string;
+  title: string;
+  description: string;
+  discountPercent: number;
+  startDate: string;
+  endDate: string;
+  bannerImage: string;
+  active: boolean;
 };
 
 export const mainNav = [
@@ -101,103 +128,192 @@ export const products: SiteProduct[] = [
     slug: "midnight-ceremony-sherwani",
     name: "Midnight Ceremony Sherwani",
     category: "sherwanis",
+    collectionSlugs: ["festive-edit", "wedding-house"],
     fabric: "Jamawar with hand-finished facing",
     price: 48500,
     salePrice: 43650,
     image: heroImg,
+    gallery: [heroImg, catSherwani],
     badge: "Festive Sale",
     description: "Slim ceremonial sherwani with softened chest canvas, matte buttoning, and clean gold piping.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Onyx", "Deep Sand"],
+    customizationLabel: "Embroidery, collar, lining, or measurement notes",
   },
   {
     id: "p-2",
     slug: "qasab-wedding-suit",
     name: "Qasab Wedding Suit",
     category: "suits",
+    collectionSlugs: ["wedding-house", "formal-core"],
     fabric: "Superfine blended suiting",
     price: 32900,
     image: catSuits,
+    gallery: [catSuits, heroImg],
     badge: "Best Seller",
     description: "A disciplined black suit with narrow notch lapel and structured waist suppression.",
     sizes: ["38", "40", "42", "44"],
     colors: ["Charcoal", "Black"],
+    customizationLabel: "Trouser break, lapel preference, monogram, or body notes",
   },
   {
     id: "p-3",
     slug: "saddar-signature-kurta",
     name: "Saddar Signature Kurta",
     category: "kurta",
+    collectionSlugs: ["summer-light"],
     fabric: "Summer cotton",
     price: 8900,
     salePrice: 7600,
     image: catKurta,
+    gallery: [catKurta, catShalwar],
     description: "Straight kurta with a sharper shoulder line and lower-hidden placket for a cleaner front.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Ivory", "Clay", "Ink"],
+    customizationLabel: "Cuff, placket, collar, or length notes",
   },
   {
     id: "p-4",
     slug: "heritage-shalwar-set",
     name: "Heritage Shalwar Set",
     category: "shalwar-kameez",
+    collectionSlugs: ["summer-light"],
     fabric: "Wash and wear premium",
     price: 12800,
     image: catShalwar,
+    gallery: [catShalwar, catKurta],
     description: "A house essential with fuller movement through the trouser and a calibrated collar stance.",
     sizes: ["S", "M", "L", "XL"],
     colors: ["Pearl", "Stone", "Midnight"],
+    customizationLabel: "Neck style, cuff, fall, or measurement notes",
   },
   {
     id: "p-5",
     slug: "atelier-unstitched-volume-07",
     name: "Atelier Unstitched Volume 07",
     category: "unstitched",
+    collectionSlugs: ["summer-light"],
     fabric: "Signature wash and wear",
     price: 6400,
     image: catUnstitched,
+    gallery: [catUnstitched, heritageImg],
     description: "Three-piece fabric package selected for clean fall, low shine, and reliable stitching response.",
     sizes: ["4.25m"],
     colors: ["Clay", "Olive", "Smoke"],
+    customizationLabel: "Stitching preferences or reference cut notes",
   },
   {
     id: "p-6",
     slug: "rawalpindi-evening-khussa",
     name: "Rawalpindi Evening Khussa",
     category: "footwear",
+    collectionSlugs: ["formal-core"],
     fabric: "Hand-finished leather",
     price: 11200,
     image: catFootwear,
+    gallery: [catFootwear, catSherwani],
     description: "Low-profile khussa with a sharper toe line intended for sherwani and kurta pairings.",
     sizes: ["41", "42", "43", "44"],
     colors: ["Ink", "Tan"],
+    customizationLabel: "Size, finishing, or event notes",
   },
 ];
 
 export const articles: SiteArticle[] = [
   {
+    id: "a-1",
     slug: "why-structured-shoulders-still-matter",
     title: "Why Structured Shoulders Still Matter in South Asian Menswear",
     excerpt: "A clean shoulder line changes how every kurta, coat, and suit carries itself in motion.",
     category: "Craft",
     readTime: "6 min",
     image: heritageImg,
+    body: "Structured shoulders stabilize posture and let the garment read cleaner in motion. That matters even more in ceremonial and tailored silhouettes where drape is visible from distance.",
+    published: true,
   },
   {
+    id: "a-2",
     slug: "fabrics-for-lahore-karachi-and-islamabad-summers",
     title: "Fabrics for Lahore, Karachi, and Islamabad Summers",
     excerpt: "Heat, humidity, and travel each ask for a different weave. Most men buy too generically.",
     category: "Material",
     readTime: "5 min",
     image: catUnstitched,
+    body: "Dry heat, humidity, and formal travel put different pressure on the weave. Choosing by season alone usually leads to poor comfort and drape after the first few wears.",
+    published: true,
   },
   {
+    id: "a-3",
     slug: "the-new-wedding-uniform",
     title: "The New Wedding Uniform: Cleaner Sherwanis, Less Noise",
     excerpt: "Heavier embroidery is not always more formal. Balance and proportion read richer.",
     category: "Ceremony",
     readTime: "4 min",
     image: catSherwani,
+    body: "Ceremonial menswear reads expensive when the proportion is right. Surface decoration should support the silhouette, not replace it.",
+    published: true,
+  },
+];
+
+export const collections: SiteCollection[] = [
+  {
+    id: "c-1",
+    slug: "festive-edit",
+    name: "Festive Edit",
+    description: "Sherwanis and event dressing calibrated for Eid dinners, receptions, and formal family gatherings.",
+    image: catSherwani,
+    productSlugs: ["midnight-ceremony-sherwani"],
+    active: true,
+  },
+  {
+    id: "c-2",
+    slug: "summer-light",
+    name: "Summer Light",
+    description: "Breathable kurtas, shalwar sets, and fabrics built for travel and high temperatures.",
+    image: catUnstitched,
+    productSlugs: ["saddar-signature-kurta", "heritage-shalwar-set", "atelier-unstitched-volume-07"],
+    active: true,
+  },
+  {
+    id: "c-3",
+    slug: "formal-core",
+    name: "Formal Core",
+    description: "Structured suiting and finishing pieces for wedding guests, office dressing, and evening wear.",
+    image: catSuits,
+    productSlugs: ["qasab-wedding-suit", "rawalpindi-evening-khussa"],
+    active: true,
+  },
+  {
+    id: "c-4",
+    slug: "wedding-house",
+    name: "Wedding House",
+    description: "Ceremonial silhouettes with sharper proportion and event-led styling.",
+    image: heroImg,
+    productSlugs: ["midnight-ceremony-sherwani", "qasab-wedding-suit"],
+    active: true,
+  },
+];
+
+export const sales: SiteSale[] = [
+  {
+    id: "s-1",
+    title: "Grand Festive Sale",
+    description: "Discounted ceremonial and suiting pieces with nationwide delivery across Pakistan.",
+    discountPercent: 50,
+    startDate: "2026-04-29",
+    endDate: "2026-05-10",
+    bannerImage: heroImg,
+    active: true,
+  },
+  {
+    id: "s-2",
+    title: "Summer Fabric Cut",
+    description: "Seasonal movement on unstitched cloth and lighter kurta rotations.",
+    discountPercent: 25,
+    startDate: "2026-05-15",
+    endDate: "2026-05-31",
+    bannerImage: catUnstitched,
+    active: true,
   },
 ];
 
@@ -233,7 +349,7 @@ export const serviceBullets = [
   "Made-to-order suiting with fabric, fit, and finishing consultation",
   "Ceremonial sherwani program with delivery planning and fitting windows",
   "Saved measurement profile for repeat orders and family events",
-  "Nationwide delivery with phase-by-phase progress visibility",
+  "All over Pakistan delivery with phase-by-phase progress visibility",
 ];
 
 export const accountHighlights = [
@@ -244,6 +360,7 @@ export const accountHighlights = [
 
 export const adminModules = [
   { label: "Products", href: "/admin/products", note: "Catalog, pricing, variants, imagery" },
+  { label: "Collections", href: "/admin/collections", note: "Curated sets, campaign groupings, collection imagery" },
   { label: "Orders", href: "/admin/orders", note: "Phase management, packing, delivery readiness" },
   { label: "Sales", href: "/admin/sales", note: "Campaign windows, banner messaging, discount discipline" },
   { label: "Journal", href: "/admin/articles", note: "Editorial calendar, cover art, publishing state" },
@@ -251,6 +368,7 @@ export const adminModules = [
 
 export const policyBlocs = {
   shipping: [
+    "All over Pakistan delivery is available, including Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, AJK, and Gilgit-Baltistan.",
     "Pakistan-wide standard delivery takes 3 to 5 working days after finishing.",
     "Bespoke and wedding garments are dispatched only after final QC confirmation.",
     "A courier confirmation and workshop phase recap is sent once the parcel leaves the atelier.",

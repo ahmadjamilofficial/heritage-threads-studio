@@ -7,6 +7,7 @@ export type StoredOrderItem = {
   size?: string;
   color?: string;
   image?: string;
+  customization?: string;
 };
 
 export type StoredOrder = {
@@ -54,6 +55,18 @@ export function appendStoredOrder(order: StoredOrder) {
   const orders = readStoredOrders();
   orders.unshift(order);
   writeStoredOrders(orders);
+}
+
+export function updateStoredOrder(
+  orderId: string,
+  updater: (order: StoredOrder) => StoredOrder,
+) {
+  const orders = readStoredOrders().map((order) => (order.id === orderId ? updater(order) : order));
+  writeStoredOrders(orders);
+}
+
+export function deleteStoredOrder(orderId: string) {
+  writeStoredOrders(readStoredOrders().filter((order) => order.id !== orderId));
 }
 
 export function buildOrderNumber() {

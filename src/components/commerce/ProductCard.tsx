@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { formatPKR } from "@/lib/constants";
@@ -9,18 +10,20 @@ export function ProductCard({ product }: { product: SiteProduct }) {
 
   return (
     <article className="group overflow-hidden rounded-[2rem] border border-border/80 bg-card shadow-[0_20px_40px_-32px_rgba(23,19,17,0.35)]">
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#ece2d6]">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-        />
-        {product.badge ? (
-          <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-ink/75 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-ivory backdrop-blur">
-            {product.badge}
-          </span>
-        ) : null}
-      </div>
+      <Link to="/product/$slug" params={{ slug: product.slug }} className="block">
+        <div className="relative aspect-[4/5] overflow-hidden bg-[#ece2d6]">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+          />
+          {product.badge ? (
+            <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-ink/75 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-ivory backdrop-blur">
+              {product.badge}
+            </span>
+          ) : null}
+        </div>
+      </Link>
       <div className="space-y-4 p-5 md:p-6">
         <div className="space-y-2">
           <p className="text-[11px] uppercase tracking-[0.24em] text-clay">{product.category.replaceAll("-", " ")}</p>
@@ -44,6 +47,7 @@ export function ProductCard({ product }: { product: SiteProduct }) {
                 image: product.image,
                 size: product.sizes[0],
                 color: product.colors[0],
+                customization: "",
               })
             }
             className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ivory transition hover:bg-clay hover:text-ink active:translate-y-px active:scale-[0.98]"

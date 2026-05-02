@@ -62,6 +62,7 @@ function CheckoutPage() {
         size: item.size,
         color: item.color,
         image: item.image,
+        customization: item.customization,
       })),
     });
     clear();
@@ -110,6 +111,7 @@ function CheckoutPage() {
               <div key={item.id} className="flex items-center justify-between gap-4 rounded-[1.2rem] border border-border/70 bg-parchment px-4 py-3 text-sm">
                 <span className="text-ink">
                   {item.name} x {item.quantity}
+                  {item.customization ? <span className="block text-xs text-stone">{item.customization}</span> : null}
                 </span>
                 <span className="text-stone">{formatPKR(item.price * item.quantity)}</span>
               </div>
