@@ -13,14 +13,20 @@ interface AuthCtx {
 }
 
 const Ctx = createContext<AuthCtx | undefined>(undefined);
+const ADMIN_EMAILS = ["umairfiaz@janjuatailors.com"];
+const ADMIN_EMAIL_DOMAINS = ["janjuatailors.com"];
 
 async function resolveAdminStatus(user: User | null) {
   if (!user) return false;
+  const email = user.email?.trim().toLowerCase() ?? "";
+  const emailDomain = email.split("@")[1] ?? "";
 
   const metadataRole = user.app_metadata?.role ?? user.user_metadata?.role;
   const metadataRoles = user.app_metadata?.roles ?? user.user_metadata?.roles;
   if (metadataRole === "admin") return true;
   if (Array.isArray(metadataRoles) && metadataRoles.includes("admin")) return true;
+  if (ADMIN_EMAILS.includes(email)) return true;
+  if (ADMIN_EMAIL_DOMAINS.includes(emailDomain)) return true;
 
   const { data, error } = await supabase
     .from("user_roles")

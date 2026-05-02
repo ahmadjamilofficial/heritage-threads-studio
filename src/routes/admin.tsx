@@ -19,7 +19,7 @@ function Admin() {
     if (!loading && user && !isAdmin) nav({ to: "/" });
   }, [user, isAdmin, loading, nav]);
 
-  if (loading || !user) {
+  if (loading || !user || !isAdmin) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-parchment">
         <div className="italic text-stone">Loading atelier...</div>

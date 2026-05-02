@@ -62,8 +62,8 @@ function Home() {
           <div className="relative min-h-[430px] overflow-hidden border border-[#e7e1d8] bg-[#ede4d8]">
             <img src={hero.image} alt={hero.name} className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(242,232,219,0.18)_0%,rgba(235,222,208,0.12)_38%,rgba(92,72,52,0.05)_100%)]" />
-            <div className="absolute right-[8%] top-1/2 z-10 max-w-[330px] -translate-y-1/2 text-white">
-              <div className="font-display text-5xl font-semibold uppercase leading-none tracking-[0.04em]">{hero.name}</div>
+            <div className="absolute inset-x-4 top-1/2 z-10 -translate-y-1/2 text-white md:inset-x-auto md:right-[8%] md:max-w-[330px]">
+              <div className="font-display text-4xl font-semibold uppercase leading-none tracking-[0.04em] md:text-5xl">{hero.name}</div>
               <div className="mt-3 text-sm tracking-[0.08em] text-white/80">Effortless menswear cut for everyday polish.</div>
               <Link to="/product/$slug" params={{ slug: hero.slug }} className="mt-6 inline-block border border-white px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-white hover:bg-white hover:text-[#1f1d1a]">
                 Shop Now

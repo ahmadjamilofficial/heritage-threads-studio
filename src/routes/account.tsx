@@ -36,7 +36,7 @@ function AccountPage() {
     );
   }, [user?.email]);
 
-  if (loading || !user) {
+  if (loading || !user || isAdmin) {
     return <div className="flex min-h-screen items-center justify-center bg-parchment text-stone">Loading account...</div>;
   }
 

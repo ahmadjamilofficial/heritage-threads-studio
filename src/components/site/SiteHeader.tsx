@@ -84,19 +84,21 @@ export function SiteHeader() {
       </div>
 
       <div className="border-b border-[#ececec] px-4 py-4 md:px-8">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
-          <button type="button" onClick={() => setOpen((value) => !value)} className="flex items-center gap-3 text-[#3a3835] md:hidden">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3">
+          <div className="w-[96px] md:hidden">
+            <button type="button" onClick={() => setOpen((value) => !value)} className="flex w-full items-center justify-start gap-3 text-[#3a3835]">
             {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
             <span className="text-[11px] uppercase tracking-[0.16em]">Menu</span>
-          </button>
+            </button>
+          </div>
 
           <div className="hidden md:block md:w-[220px]" />
 
-          <div className="flex-1 text-center">
+          <div className="flex-1 px-2 text-center">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <div className="flex items-center justify-end gap-4 text-[#3a3835] md:w-[220px]">
+          <div className="flex w-[96px] items-center justify-end gap-3 text-[#3a3835] md:w-[220px] md:gap-4">
             <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
             <Link to={isAdmin ? "/admin" : "/account"} aria-label="Account"><User size={18} strokeWidth={1.5} /></Link>
             <Link to="/cart" className="relative" aria-label="Bag">
