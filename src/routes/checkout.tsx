@@ -61,6 +61,7 @@ function CheckoutPage() {
         unitPrice: item.price,
         size: item.size,
         color: item.color,
+        shade: item.shade,
         image: item.image,
         customization: item.customization,
       })),

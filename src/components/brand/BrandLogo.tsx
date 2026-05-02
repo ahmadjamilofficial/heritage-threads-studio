@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoUrl from "@/assets/brand/janjua-logo.svg";
+const logoUrl = "/janjua%20tailors%20vc.JPG.jpeg";
 
 interface BrandLogoProps {
   compact?: boolean;

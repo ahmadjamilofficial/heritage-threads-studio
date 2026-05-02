@@ -8,6 +8,7 @@ export interface CartItem {
   quantity: number;
   size?: string;
   color?: string;
+  shade?: string;
   image?: string;
   customization?: string;
 }
@@ -47,6 +48,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           p.productId === it.productId &&
           p.size === it.size &&
           p.color === it.color &&
+          p.shade === it.shade &&
           p.customization === it.customization,
       );
       if (existing) {

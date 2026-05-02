@@ -27,7 +27,7 @@ function CartPage() {
                   <img src={item.image} alt={item.name} className="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
                   <div className="flex flex-col justify-between gap-5">
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.22em] text-clay">{item.size} · {item.color}</p>
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-clay">{item.size} · {item.color}{item.shade ? ` · ${item.shade}` : ""}</p>
                       <h2 className="mt-2 text-2xl font-medium tracking-tight text-ink">{item.name}</h2>
                       {item.customization ? <p className="mt-2 text-sm text-stone">{item.customization}</p> : null}
                       <p className="mt-2 text-sm text-stone">{formatPKR(item.price)} each</p>

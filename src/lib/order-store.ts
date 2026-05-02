@@ -6,6 +6,7 @@ export type StoredOrderItem = {
   unitPrice: number;
   size?: string;
   color?: string;
+  shade?: string;
   image?: string;
   customization?: string;
 };

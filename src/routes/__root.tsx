@@ -33,8 +33,8 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: "/janjua-favicon.svg" },
-      { rel: "apple-touch-icon", href: "/janjua-favicon.svg" },
+      { rel: "icon", href: "/janjua%20tailors%20vc.JPG.jpeg" },
+      { rel: "apple-touch-icon", href: "/janjua%20tailors%20vc.JPG.jpeg" },
     ],
   }),
   shellComponent: RootShell,

@@ -63,7 +63,7 @@ function AdminOrdersPage() {
                   <div key={item.id} className="rounded-[1.2rem] border border-border/80 bg-parchment px-4 py-3 text-sm text-ink">
                     <div>{item.productName} x {item.quantity}</div>
                     <div className="mt-1 text-stone">
-                      {item.size} · {item.color}
+                      {item.size} · {item.color}{item.shade ? ` · ${item.shade}` : ""}
                       {item.customization ? ` · ${item.customization}` : ""}
                     </div>
                   </div>
