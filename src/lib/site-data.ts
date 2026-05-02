@@ -64,6 +64,10 @@ export type SiteSale = {
   endDate: string;
   bannerImage: string;
   active: boolean;
+  ctaLabel: string;
+  ctaHref: string;
+  bannerTone: "dark" | "light";
+  showOnHomepage: boolean;
 };
 
 export const mainNav = [
@@ -304,6 +308,10 @@ export const sales: SiteSale[] = [
     endDate: "2026-05-10",
     bannerImage: heroImg,
     active: true,
+    ctaLabel: "Shop Sale",
+    ctaHref: "/shop?sale=1",
+    bannerTone: "dark",
+    showOnHomepage: true,
   },
   {
     id: "s-2",
@@ -314,11 +322,15 @@ export const sales: SiteSale[] = [
     endDate: "2026-05-31",
     bannerImage: catUnstitched,
     active: true,
+    ctaLabel: "Explore Fabrics",
+    ctaHref: "/shop?sale=1",
+    bannerTone: "light",
+    showOnHomepage: true,
   },
 ];
 
 export const atelierFacts = [
-  { value: "1978", label: "Founded in Rawalpindi" },
+  { value: "1978", label: "Serving from GT Road, Gujranwala" },
   { value: "48+", label: "Years of tailored work" },
   { value: "12", label: "Stores across Pakistan" },
   { value: "500K+", label: "Clients served" },
@@ -326,21 +338,9 @@ export const atelierFacts = [
 
 export const cityStores = [
   {
-    city: "Rawalpindi",
-    address: "Bank Road, Saddar, Rawalpindi",
-    phone: "+92 51 555 0001",
-    hours: "11:00 AM to 9:00 PM",
-  },
-  {
-    city: "Islamabad",
-    address: "F-7 Markaz, Jinnah Super",
-    phone: "+92 51 555 0018",
-    hours: "11:00 AM to 9:00 PM",
-  },
-  {
-    city: "Lahore",
-    address: "MM Alam Road, Gulberg III",
-    phone: "+92 42 3622 1147",
+    city: "Gujranwala",
+    address: "GT Road, Gujranwala",
+    phone: "+92 322 3213800",
     hours: "12:00 PM to 10:00 PM",
   },
 ];

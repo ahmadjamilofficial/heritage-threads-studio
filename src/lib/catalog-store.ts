@@ -29,6 +29,23 @@ function safeWrite<T>(key: string, value: T) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+function normalizeCatalogSale(item: Partial<SiteSale>): SiteSale {
+  return {
+    id: item.id ?? makeId("sale"),
+    title: item.title ?? "",
+    description: item.description ?? "",
+    discountPercent: item.discountPercent ?? 0,
+    startDate: item.startDate ?? "",
+    endDate: item.endDate ?? "",
+    bannerImage: item.bannerImage ?? "",
+    active: item.active ?? true,
+    ctaLabel: item.ctaLabel ?? "Shop Sale",
+    ctaHref: item.ctaHref ?? "/shop?sale=1",
+    bannerTone: item.bannerTone === "light" ? "light" : "dark",
+    showOnHomepage: item.showOnHomepage ?? true,
+  };
+}
+
 export function readCatalogProducts(): SiteProduct[] {
   return safeRead(PRODUCTS_KEY, products);
 }
@@ -46,11 +63,11 @@ export function writeCatalogCollections(next: SiteCollection[]) {
 }
 
 export function readCatalogSales(): SiteSale[] {
-  return safeRead(SALES_KEY, sales);
+  return safeRead(SALES_KEY, sales).map(normalizeCatalogSale);
 }
 
 export function writeCatalogSales(next: SiteSale[]) {
-  safeWrite(SALES_KEY, next);
+  safeWrite(SALES_KEY, next.map(normalizeCatalogSale));
 }
 
 export function readCatalogArticles(): SiteArticle[] {

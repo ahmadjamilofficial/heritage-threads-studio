@@ -34,6 +34,7 @@ export function SiteFooter() {
           <div className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-[#111]">Store Information</div>
           <div className="space-y-2 text-[11px] uppercase tracking-[0.08em] text-[#6e6962]">
             <p>+92 322 3213800</p>
+            <p>GT Road, Gujranwala</p>
             <p>AskUs@JanjuaTailors.com</p>
             <p>Mon-Sat: 10:00AM to 06:00PM</p>
           </div>

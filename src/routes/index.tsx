@@ -27,33 +27,58 @@ function Home() {
 
   const hero = liveProducts[0] ?? products[0];
   const featured = liveProducts.slice(0, 6);
-  const latestSale = useMemo(
-    () => [...liveSales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
+  const featuredSales = useMemo(
+    () =>
+      [...liveSales]
+        .filter((item) => item.showOnHomepage)
+        .sort((a, b) => b.startDate.localeCompare(a.startDate)),
     [liveSales],
   );
 
   return (
     <PageShell>
       <div className="mx-auto max-w-[1200px] bg-white">
-        {latestSale ? (
+        {featuredSales.length ? (
           <section className="px-5 pt-6">
-            <div className="border border-[#d8cfbe] bg-[#1f1d1a] px-6 py-5 text-white">
-              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c7a76b]">Latest Sale</div>
-                  <div className="mt-2 font-display text-3xl font-semibold uppercase">{latestSale.title}</div>
-                  <div className="mt-2 text-sm text-white/75">{latestSale.description}</div>
-                </div>
-                <div className="text-left md:text-right">
-                  <div className="text-4xl font-bold">{latestSale.discountPercent}%</div>
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/70">
-                    {latestSale.startDate} to {latestSale.endDate}
-                  </div>
-                  <a href="/shop?sale=1" className="mt-4 inline-block border border-white px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-white hover:bg-white hover:text-[#1f1d1a]">
-                    Shop Sale
-                  </a>
-                </div>
-              </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              {featuredSales.map((sale) => {
+                const lightTone = sale.bannerTone === "light";
+
+                return (
+                  <article
+                    key={sale.id}
+                    className={`group relative min-h-[280px] overflow-hidden border ${lightTone ? "border-[#ddd3c3] bg-[#f4ecdf] text-[#1f1d1a]" : "border-[#d8cfbe] bg-[#1f1d1a] text-white"}`}
+                  >
+                    {sale.bannerImage ? (
+                      <>
+                        <img src={sale.bannerImage} alt={sale.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+                        <div className={`absolute inset-0 ${lightTone ? "bg-[linear-gradient(90deg,rgba(247,241,231,0.95)_0%,rgba(247,241,231,0.8)_46%,rgba(247,241,231,0.28)_100%)]" : "bg-[linear-gradient(90deg,rgba(20,18,15,0.88)_0%,rgba(20,18,15,0.68)_44%,rgba(20,18,15,0.18)_100%)]"}`} />
+                      </>
+                    ) : null}
+                    <div className="relative z-10 flex h-full flex-col justify-between gap-6 px-6 py-6">
+                      <div className="max-w-[420px]">
+                        <div className={`text-[10px] font-bold uppercase tracking-[0.2em] ${lightTone ? "text-[#9a7640]" : "text-[#c7a76b]"}`}>Sales Banner</div>
+                        <div className="mt-2 font-display text-3xl font-semibold uppercase">{sale.title}</div>
+                        <div className={`mt-2 text-sm ${lightTone ? "text-[#4c453d]" : "text-white/75"}`}>{sale.description}</div>
+                      </div>
+                      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                        <div>
+                          <div className="text-4xl font-bold">{sale.discountPercent}%</div>
+                          <div className={`text-[10px] uppercase tracking-[0.18em] ${lightTone ? "text-[#6d6257]" : "text-white/70"}`}>
+                            {sale.startDate} to {sale.endDate}
+                          </div>
+                        </div>
+                        <a
+                          href={sale.ctaHref || "/shop?sale=1"}
+                          className={`inline-block border px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] ${lightTone ? "border-[#1f1d1a] text-[#1f1d1a] hover:bg-[#1f1d1a] hover:text-white" : "border-white text-white hover:bg-white hover:text-[#1f1d1a]"}`}
+                        >
+                          {sale.ctaLabel || "Shop Sale"}
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
         ) : null}

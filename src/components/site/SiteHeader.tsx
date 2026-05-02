@@ -25,6 +25,7 @@ export function SiteHeader() {
   const { count } = useCart();
   const { isAdmin, user } = useAuth();
   const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
+  const accountHref = effectiveAdmin ? "/admin" : user ? "/account" : "/auth";
   const [open, setOpen] = useState(false);
   const [collections, setCollections] = useState<SiteCollection[]>([]);
   const [sales, setSales] = useState<SiteSale[]>([]);
@@ -68,7 +69,7 @@ export function SiteHeader() {
       <div className="border-b border-[#ececec] px-4 py-2 text-[10px] uppercase tracking-[0.12em] text-[#5f5f5f] md:px-8">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
           <div className="hidden gap-5 md:flex">
-            <a href="/auth" className="hover:text-[#111]">Sign In</a>
+            <a href={accountHref} className="hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
             <a href="/track" className="hover:text-[#111]">Tracking Info</a>
             <a href="/shipping" className="hover:text-[#111]">All Pakistan Delivery</a>
           </div>
@@ -78,7 +79,7 @@ export function SiteHeader() {
           </div>
           <div className="hidden gap-5 md:flex">
             <span>+92 322 3213800</span>
-            <span>Rawalpindi, Pakistan</span>
+            <span>GT Road, Gujranwala</span>
           </div>
         </div>
       </div>
@@ -104,7 +105,7 @@ export function SiteHeader() {
 
           <div className="flex items-center justify-end gap-3 text-[#3a3835] md:w-[220px] md:gap-4">
             <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
-            <Link to={effectiveAdmin ? "/admin" : "/account"} aria-label="Account"><User size={18} strokeWidth={1.5} /></Link>
+            <Link to={accountHref} aria-label="Account"><User size={18} strokeWidth={1.5} /></Link>
             <Link to="/cart" className="relative" aria-label="Bag">
               <ShoppingBag size={18} strokeWidth={1.5} />
               <span className="absolute -right-3 -top-2 text-[10px] font-bold">{count}</span>
@@ -184,7 +185,7 @@ export function SiteHeader() {
                   { label: "Track Order", href: "/track" },
                   { label: "Shipping", href: "/shipping" },
                   { label: "Store Information", href: "/stores" },
-                  { label: effectiveAdmin ? "Admin Panel" : "Sign In", href: effectiveAdmin ? "/admin" : "/auth" },
+                  ...(!effectiveAdmin ? [{ label: user ? "Account" : "Sign In", href: accountHref }] : []),
                 ].map((item) => (
                   <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-3 text-[11px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
@@ -192,7 +193,7 @@ export function SiteHeader() {
                 ))}
                 <div className="pt-3 text-[11px] uppercase tracking-[0.12em] text-[#6b665f]">
                   <div>+92 322 3213800</div>
-                  <div className="mt-2">Rawalpindi, Pakistan</div>
+                  <div className="mt-2">GT Road, Gujranwala</div>
                 </div>
               </MobileMenuSection>
             </div>

@@ -25,6 +25,10 @@ function AdminSalesPage() {
     endDate: "",
     bannerImage: "",
     active: true,
+    ctaLabel: "Shop Sale",
+    ctaHref: "/shop?sale=1",
+    bannerTone: "dark",
+    showOnHomepage: true,
   });
 
   useEffect(() => {
@@ -51,7 +55,20 @@ function AdminSalesPage() {
 
   const resetForm = () => {
     setEditingId(null);
-    setForm({ id: "", title: "", description: "", discountPercent: 0, startDate: "", endDate: "", bannerImage: "", active: true });
+    setForm({
+      id: "",
+      title: "",
+      description: "",
+      discountPercent: 0,
+      startDate: "",
+      endDate: "",
+      bannerImage: "",
+      active: true,
+      ctaLabel: "Shop Sale",
+      ctaHref: "/shop?sale=1",
+      bannerTone: "dark",
+      showOnHomepage: true,
+    });
   };
 
   return (
@@ -75,6 +92,14 @@ function AdminSalesPage() {
               </AdminField>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
+              <AdminField label="Button label">
+                <input value={form.ctaLabel} onChange={(e) => setForm({ ...form, ctaLabel: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              </AdminField>
+              <AdminField label="Button link">
+                <input value={form.ctaHref} onChange={(e) => setForm({ ...form, ctaHref: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+              </AdminField>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
               <AdminField label="Start date">
                 <input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
               </AdminField>
@@ -82,6 +107,16 @@ function AdminSalesPage() {
                 <input type="date" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
               </AdminField>
             </div>
+            <AdminField label="Banner tone">
+              <select value={form.bannerTone} onChange={(e) => setForm({ ...form, bannerTone: e.target.value as SiteSale["bannerTone"] })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay">
+                <option value="dark">Dark overlay</option>
+                <option value="light">Light overlay</option>
+              </select>
+            </AdminField>
+            <label className="flex items-center gap-3 text-sm text-ink">
+              <input type="checkbox" checked={form.showOnHomepage} onChange={(e) => setForm({ ...form, showOnHomepage: e.target.checked })} />
+              Show on homepage banners
+            </label>
             <label className="flex items-center gap-3 text-sm text-ink">
               <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} />
               Active
@@ -104,6 +139,8 @@ function AdminSalesPage() {
               <h2 className="mt-3 text-2xl font-medium tracking-tight text-ink">{item.title}</h2>
               <p className="mt-3 text-sm leading-relaxed text-stone">{item.description}</p>
               <p className="mt-3 text-sm text-stone">{item.discountPercent}% off</p>
+              <p className="mt-2 text-sm text-stone">CTA: {item.ctaLabel} {"->"} {item.ctaHref}</p>
+              <p className="mt-2 text-sm text-stone">Homepage banner: {item.showOnHomepage ? "Shown" : "Hidden"} | Tone: {item.bannerTone}</p>
               <div className="mt-5 flex gap-3">
                 <button type="button" onClick={() => { setEditingId(item.id); setForm(item); }} className="rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink">
                   Edit

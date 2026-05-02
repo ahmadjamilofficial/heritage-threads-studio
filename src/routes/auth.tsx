@@ -42,7 +42,7 @@ function Auth() {
             Track every garment from cutting table to your door. Save measurements. Repeat orders with a single click.
           </p>
         </div>
-        <div className="text-[10px] uppercase tracking-[0.16em] text-white/35">Est. 1978 / Rawalpindi</div>
+        <div className="text-[10px] uppercase tracking-[0.16em] text-white/35">Est. 1978 / GT Road, Gujranwala</div>
       </div>
 
       <div className="flex items-center justify-center p-8 md:p-16">
