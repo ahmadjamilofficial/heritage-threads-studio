@@ -1,34 +1,34 @@
 import { Link } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-ivory">
-      <div className="border-b border-gold/15 px-6 md:px-12 py-12 grid md:grid-cols-2 gap-8 items-center">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-8 border-b border-white/10 px-5 py-12 md:grid-cols-2 md:px-10">
         <div>
-          <div className="eyebrow text-gold-soft mb-3">The House Letter</div>
+          <div className="eyebrow mb-3 text-gold-soft">The House Letter</div>
           <h3 className="display-md text-ivory">Sign up for early access</h3>
-          <p className="font-serif-jt italic text-ivory/55 mt-2 max-w-md">
-            New arrivals, festive drops, and atelier stories — delivered with restraint.
+          <p className="mt-2 max-w-md text-ivory/55">
+            New arrivals, festive drops, and atelier stories delivered with restraint.
           </p>
         </div>
-        <form className="flex w-full max-w-md ml-auto" onSubmit={(e) => e.preventDefault()}>
+        <form className="ml-auto flex w-full max-w-md" onSubmit={(e) => e.preventDefault()}>
           <input
             type="email"
             placeholder="your@email.com"
-            className="flex-1 bg-white/5 border border-ivory/15 text-ivory placeholder:text-ivory/30 px-4 py-3 text-sm outline-none focus:border-gold"
+            className="flex-1 border border-white/15 bg-white/5 px-4 py-3 text-sm text-ivory outline-none placeholder:text-ivory/30 focus:border-clay"
           />
-          <button className="bg-gold text-ink px-6 text-[11px] tracking-[0.22em] uppercase font-semibold btn-press hover:bg-gold-soft">
+          <button className="bg-clay px-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-ink btn-press hover:bg-gold-soft">
             Subscribe
           </button>
         </form>
       </div>
 
-      <div className="px-6 md:px-12 py-16 grid md:grid-cols-4 gap-12">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 md:grid-cols-4 md:px-10">
         <div className="md:col-span-1">
-          <div className="font-display text-3xl font-semibold">Janjua</div>
-          <div className="kicker text-ivory/40 mt-1">Tailors & Suiting · Est. 1978</div>
-          <p className="font-serif-jt text-ivory/50 mt-5 leading-relaxed max-w-xs">
-            Four decades of master tailoring from the heart of Rawalpindi. Every garment cut, stitched, washed and finished by hand — for the gentleman who knows.
+          <BrandLogo className="inline-block" />
+          <p className="mt-5 max-w-xs text-base leading-relaxed text-ivory/50">
+            Four decades of master tailoring from the heart of Rawalpindi. Every garment is cut, stitched, washed, and finished by hand.
           </p>
         </div>
 
@@ -38,11 +38,13 @@ export function SiteFooter() {
           { h: "Reach", links: [["+92 51 555 0001", "tel:+92515550001"], ["info@janjuatailors.com", "mailto:info@janjuatailors.com"], ["Saddar, Rawalpindi", "/stores"]] },
         ].map((col) => (
           <div key={col.h}>
-            <div className="eyebrow text-ivory mb-4">{col.h}</div>
+            <div className="eyebrow mb-4 text-ivory">{col.h}</div>
             <ul className="space-y-2.5">
-              {col.links.map(([l, href]) => (
-                <li key={l}>
-                  <Link to={href} className="font-serif-jt text-ivory/55 hover:text-gold underline-gold text-[15px]">{l}</Link>
+              {col.links.map(([label, href]) => (
+                <li key={label}>
+                  <Link to={href} className="text-[15px] text-ivory/55 underline-gold hover:text-clay">
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -50,11 +52,15 @@ export function SiteFooter() {
         ))}
       </div>
 
-      <div className="border-t border-ivory/8 px-6 md:px-12 py-5 flex flex-col md:flex-row gap-2 justify-between items-center text-[11px] tracking-[0.18em] uppercase text-ivory/30">
-        <span>© 2026 Janjua Tailors & Suiting</span>
+      <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 border-t border-white/8 px-5 py-5 text-[11px] uppercase tracking-[0.18em] text-ivory/30 md:flex-row md:px-10">
+        <span>© 2026 Janjua Tailors and Suiting</span>
         <div className="flex gap-6">
-          <Link to="/privacy" className="hover:text-gold">Privacy</Link>
-          <Link to="/terms" className="hover:text-gold">Terms</Link>
+          <Link to="/privacy" className="hover:text-clay">
+            Privacy
+          </Link>
+          <Link to="/terms" className="hover:text-clay">
+            Terms
+          </Link>
         </div>
       </div>
     </footer>

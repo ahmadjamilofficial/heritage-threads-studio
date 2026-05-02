@@ -1,153 +1,214 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteHeader } from "@/components/site/SiteHeader";
-import { SiteFooter } from "@/components/site/SiteFooter";
 import { ArrowRight } from "lucide-react";
-import heroImg from "@/assets/hero-sherwani.jpg";
-import heritageImg from "@/assets/heritage-craft.jpg";
-import catSuits from "@/assets/cat-suits.jpg";
-import catShalwar from "@/assets/cat-shalwar.jpg";
-import catSherwani from "@/assets/cat-sherwani.jpg";
-import catKurta from "@/assets/cat-kurta.jpg";
-import catUnstitched from "@/assets/cat-unstitched.jpg";
-import catFootwear from "@/assets/cat-footwear.jpg";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { ProductCard } from "@/components/commerce/ProductCard";
+import { PageShell } from "@/components/site/PageShell";
+import { articles, atelierFacts, brandNarrative, categories, products, serviceBullets } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Janjua Tailors & Suiting — Bespoke Menswear, Hand-Crafted Since 1978" },
-      { name: "description", content: "Suits, sherwanis, shalwar kameez & kurta — hand-stitched on demand from Rawalpindi's finest atelier." },
+      { title: "Janjua Tailors and Suiting | Bespoke Menswear Since 1978" },
+      { name: "description", content: "Suits, sherwanis, shalwar kameez, and kurta hand-stitched on demand from Rawalpindi's finest atelier." },
     ],
   }),
   component: Home,
 });
 
-const CATS = [
-  { name: "Sherwanis", img: catSherwani, slug: "sherwanis", count: "32 Styles" },
-  { name: "Shalwar Kameez", img: catShalwar, slug: "shalwar-kameez", count: "64 Styles" },
-  { name: "Suits", img: catSuits, slug: "suits", count: "48 Styles" },
-  { name: "Kurta", img: catKurta, slug: "kurta", count: "62 Styles" },
-  { name: "Unstitched", img: catUnstitched, slug: "unstitched", count: "90 Fabrics" },
-  { name: "Footwear", img: catFootwear, slug: "footwear", count: "21 Styles" },
-];
-
 function Home() {
   return (
-    <>
-      <SiteHeader />
-
-      {/* HERO — asymmetric split, left-aligned editorial */}
-      <section className="relative min-h-[100dvh] bg-ink overflow-hidden grain">
-        <img src={heroImg} alt="Master sherwani in deep onyx with hand-embroidered gold thread" className="absolute inset-0 w-full h-full object-cover object-[60%_top] opacity-70" width={1920} height={1080} />
+    <PageShell>
+      <section className="relative min-h-[100dvh] overflow-hidden bg-ink grain">
+        <img
+          src={brandNarrative.heroImage}
+          alt="Master sherwani in deep onyx with hand-finished tailoring"
+          className="absolute inset-0 h-full w-full object-cover object-[60%_top] opacity-65"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/55 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
 
-        <div className="relative z-10 grid grid-cols-12 gap-6 px-6 md:px-16 pt-24 pb-20 min-h-[100dvh]">
-          <div className="col-span-12 md:col-span-7 flex flex-col justify-end reveal">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="block w-10 h-px bg-gold" />
-              <span className="eyebrow text-gold-soft">Festive Edit · Summer '26</span>
+        <div className="relative z-10 mx-auto grid min-h-[100dvh] max-w-[1400px] grid-cols-12 gap-6 px-5 pb-20 pt-24 md:px-10">
+          <div className="col-span-12 flex flex-col justify-end reveal md:col-span-7">
+            <div className="mb-6 flex items-center gap-4">
+              <span className="block h-px w-10 bg-clay" />
+              <span className="eyebrow text-gold-soft">Festive Edit · Summer 26</span>
             </div>
             <h1 className="display-xl text-ivory">
-              Crafted<br />
-              <span className="italic-display text-gold">of</span> Legacy<br />
+              Crafted
+              <br />
+              <span className="italic-display text-clay">of</span> Legacy
+              <br />
               <span className="italic-display text-ivory/85">for the Gentleman</span>
             </h1>
-            <p className="font-serif-jt italic text-ivory/55 text-lg md:text-xl mt-8 max-w-md leading-relaxed">
-              Forty-eight years of hand tailoring from Rawalpindi's finest house — where heritage fabric meets contemporary silhouette.
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-ivory/60 md:text-xl">
+              Forty-eight years of hand tailoring from Rawalpindi&apos;s finest house, where heritage fabric meets contemporary silhouette.
             </p>
-            <div className="flex flex-wrap gap-3 mt-10">
-              <Link to="/shop" className="inline-flex items-center gap-3 bg-gold text-ink px-8 py-4 text-[11px] tracking-[0.26em] uppercase font-semibold btn-press hover:bg-gold-soft">
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/shop" className="inline-flex items-center gap-3 rounded-full bg-clay px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-ink btn-press hover:bg-gold-soft">
                 Shop the Collection <ArrowRight size={14} strokeWidth={2} />
               </Link>
-              <Link to="/bespoke" className="inline-flex items-center gap-3 border border-ivory/25 text-ivory/85 px-8 py-4 text-[11px] tracking-[0.26em] uppercase font-medium btn-press hover:border-gold hover:text-gold">
+              <Link to="/bespoke" className="inline-flex items-center gap-3 rounded-full border border-ivory/25 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.26em] text-ivory/85 btn-press hover:border-clay hover:text-clay">
                 Bespoke Atelier
               </Link>
             </div>
           </div>
 
-          {/* Sale block — bottom right */}
-          <div className="col-span-12 md:col-span-5 flex md:justify-end items-end">
-            <div className="glass-ink p-8 max-w-xs reveal" style={{ ['--reveal-delay' as never]: '300ms' }}>
-              <div className="eyebrow text-gold-soft mb-1">Grand Festive Sale</div>
-              <div className="display-lg text-ivory leading-none">
-                50<span className="text-gold">%</span>
+          <div className="col-span-12 flex items-end md:col-span-5 md:justify-end">
+            <div className="glass-ink max-w-xs rounded-[2rem] p-8 reveal" style={{ ["--reveal-delay" as never]: "300ms" }}>
+              <div className="eyebrow mb-1 text-gold-soft">Grand Festive Sale</div>
+              <div className="display-lg leading-none text-ivory">
+                50<span className="text-clay">%</span>
               </div>
-              <div className="kicker text-ivory/55 mt-1">Off · Site-wide</div>
+              <div className="mt-1 text-[11px] uppercase tracking-[0.22em] text-ivory/55">Off · Site-wide</div>
               <div className="gold-rule my-4" />
-              <div className="font-serif-jt italic text-ivory/65">29 Apr — 10 May 2026</div>
+              <div className="text-ivory/65">29 Apr to 10 May 2026</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CATEGORIES */}
-      <section className="px-6 md:px-12 py-24 bg-parchment">
-        <div className="flex items-end justify-between mb-10">
-          <div>
-            <div className="eyebrow mb-2">The House</div>
-            <h2 className="display-md text-ink">Shop by category</h2>
+      <section className="bg-parchment px-5 py-24 md:px-10">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="mb-10 flex items-end justify-between">
+            <div>
+              <div className="eyebrow mb-2">The House</div>
+              <h2 className="display-md text-ink">Shop by category</h2>
+            </div>
+            <Link to="/shop" className="hidden text-[11px] font-semibold uppercase tracking-[0.22em] underline-gold md:inline-block">
+              View all
+            </Link>
           </div>
-          <Link to="/shop" className="hidden md:inline-block text-[11px] tracking-[0.22em] uppercase font-semibold underline-gold">View all</Link>
+
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
+            {categories.map((c, i) => (
+              <Link
+                key={c.slug}
+                to={`/shop?cat=${c.slug}`}
+                className="group relative aspect-[2/3] overflow-hidden rounded-[1.8rem] bg-stone reveal"
+                style={{ ["--reveal-delay" as never]: `${i * 80}ms` }}
+              >
+                <img src={c.image} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <div className="text-sm font-medium uppercase tracking-[0.18em] text-ivory">{c.name}</div>
+                  <div className="mt-1 text-xs italic text-ivory/60">{c.countLabel}</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-[1400px] gap-8 px-5 py-24 md:px-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="rounded-[2.4rem] border border-border/70 bg-card p-8 shadow-[0_20px_50px_-28px_rgba(23,19,17,0.3)] md:p-10">
+          <div className="eyebrow mb-3">House Signature</div>
+          <h2 className="display-lg text-ink">The storefront has to feel tailored too.</h2>
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-stone">
+            The site now leans into the orange and off-black language of your mark instead of the previous generic app feel. Every section is built as a reusable storefront block so the remaining collections and admin views stay visually coherent.
+          </p>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {serviceBullets.map((item) => (
+              <div key={item} className="rounded-[1.6rem] border border-border/80 bg-parchment px-5 py-5">
+                <div className="mb-3 h-1.5 w-14 rounded-full bg-clay" />
+                <p className="text-sm leading-relaxed text-ink">{item}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {CATS.map((c, i) => (
-            <Link key={c.slug} to={`/shop?cat=${c.slug}`} className="group relative aspect-[2/3] overflow-hidden bg-stone reveal" style={{ ['--reveal-delay' as never]: `${i * 80}ms` }}>
-              <img src={c.img} alt={c.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4">
-                <div className="font-display text-ivory text-sm tracking-[0.18em] uppercase">{c.name}</div>
-                <div className="font-serif-jt italic text-ivory/55 text-xs mt-1">{c.count}</div>
-              </div>
+        <div className="relative overflow-hidden rounded-[2.4rem] bg-ink p-8 text-ivory md:p-10">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(240,125,12,0.22),transparent_40%)]" />
+          <div className="relative">
+            <BrandLogo />
+            <p className="mt-10 max-w-md text-base leading-relaxed text-ivory/70">
+              Janjua is not a marketplace brand. It is a tailoring house. That means clearer product context, disciplined merchandising, and client-facing order visibility instead of disposable catalog tiles.
+            </p>
+            <Link to="/account" className="mt-10 inline-flex items-center gap-3 rounded-full border border-white/15 px-6 py-3 text-[11px] uppercase tracking-[0.24em] text-ivory btn-press hover:border-clay hover:text-clay">
+              Open account area <ArrowRight size={14} strokeWidth={1.5} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <div className="eyebrow mb-2">Featured Pieces</div>
+            <h2 className="display-md text-ink">Current rotation</h2>
+          </div>
+          <Link to="/shop" className="hidden text-[11px] font-semibold uppercase tracking-[0.22em] underline-gold md:inline-block">
+            Browse catalog
+          </Link>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {products.slice(0, 3).map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
 
-      {/* HERITAGE BAND */}
-      <section className="relative h-[600px] overflow-hidden flex items-center grain">
-        <img src={heritageImg} alt="Hand-stitching by master tailor" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+      <section className="relative flex h-[600px] items-center overflow-hidden grain">
+        <img src={brandNarrative.heritageImage} alt="Hand-stitching by master tailor" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-transparent" />
-        <div className="relative z-10 px-6 md:px-16 max-w-2xl">
-          <div className="eyebrow text-gold-soft mb-4">Atelier · Rawalpindi</div>
+        <div className="relative z-10 mx-auto max-w-[1400px] px-5 md:px-10">
+          <div className="eyebrow mb-4 text-gold-soft">Atelier · Rawalpindi</div>
           <h2 className="display-lg text-ivory">
-            Every stitch,<br /><span className="italic-display text-gold">by our hands.</span>
+            Every stitch,
+            <br />
+            <span className="italic-display text-clay">by our hands.</span>
           </h2>
-          <p className="font-serif-jt text-ivory/65 text-lg mt-6 leading-relaxed max-w-md">
-            Janjua does not outsource. From cutting and stitching to washing and final finishing — every garment passes only through the hands of our masters. You will see each phase of your order, in real time.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ivory/65">
+            Janjua does not outsource. From cutting and stitching to washing and final finishing, every garment passes only through the hands of our masters.
           </p>
-          <Link to="/track" className="inline-flex items-center gap-3 mt-10 border border-gold text-gold px-8 py-4 text-[11px] tracking-[0.26em] uppercase font-semibold btn-press hover:bg-gold hover:text-ink">
+          <Link to="/track" className="mt-10 inline-flex items-center gap-3 rounded-full border border-clay px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-clay btn-press hover:bg-clay hover:text-ink">
             Track an order <ArrowRight size={14} strokeWidth={2} />
           </Link>
         </div>
       </section>
 
-      {/* HERITAGE NUMBERS */}
-      <section className="bg-ink text-ivory px-6 md:px-12 py-16 grid grid-cols-2 md:grid-cols-4 divide-x divide-gold/15">
-        {[
-          ["1978", "Founded · Rawalpindi"],
-          ["48+", "Years of Legacy"],
-          ["12", "Stores Nationwide"],
-          ["500K+", "Loyal Patrons"],
-        ].map(([n, l]) => (
-          <div key={n} className="px-6 text-center">
-            <div className="font-display text-5xl md:text-6xl text-gold leading-none">{n}</div>
-            <div className="kicker text-ivory/45 mt-3">{l}</div>
+      <section className="grid grid-cols-2 divide-x divide-white/10 bg-ink px-5 py-16 text-ivory md:grid-cols-4 md:px-10">
+        {atelierFacts.map((fact) => (
+          <div key={fact.value} className="px-4 text-center">
+            <div className="font-display text-5xl leading-none text-clay md:text-6xl">{fact.value}</div>
+            <div className="mt-3 text-[11px] uppercase tracking-[0.22em] text-ivory/45">{fact.label}</div>
           </div>
         ))}
       </section>
 
-      {/* PROMISE */}
-      <section className="px-6 md:px-12 py-24 bg-parchment text-center max-w-4xl mx-auto">
+      <section className="mx-auto max-w-4xl bg-parchment px-5 py-24 text-center md:px-10">
         <span className="ornament-diamond" />
-        <h2 className="display-lg italic-display text-ink mt-6">"A garment is patience, made visible."</h2>
-        <div className="gold-rule mt-8 max-w-xs mx-auto" />
-        <p className="font-serif-jt text-stone text-lg mt-8 leading-relaxed">
-          Made on demand, never from stock. Cut for you, stitched for you, washed and finished for you. From the moment you place your order, you watch it come alive — fabric cutting, sewing, washing, quality check, and finally, delivery to your door.
+        <h2 className="display-lg mt-6 italic-display text-ink">&quot;A garment is patience, made visible.&quot;</h2>
+        <div className="gold-rule mx-auto mt-8 max-w-xs" />
+        <p className="mt-8 text-lg leading-relaxed text-stone">
+          Made on demand, never from stock. From the moment you place your order, you watch it come alive through cutting, sewing, washing, quality check, and delivery.
         </p>
       </section>
 
-      <SiteFooter />
-    </>
+      <section className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <div className="eyebrow mb-2">Journal</div>
+            <h2 className="display-md text-ink">Editorial notes from the house</h2>
+          </div>
+          <Link to="/journal" className="hidden text-[11px] font-semibold uppercase tracking-[0.22em] underline-gold md:inline-block">
+            Read all
+          </Link>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {articles.map((article) => (
+            <article key={article.slug} className="overflow-hidden rounded-[2rem] border border-border/80 bg-card">
+              <img src={article.image} alt={article.title} className="aspect-[4/3] w-full object-cover" />
+              <div className="p-6">
+                <p className="text-[11px] uppercase tracking-[0.24em] text-clay">
+                  {article.category} · {article.readTime}
+                </p>
+                <h3 className="mt-3 text-2xl font-medium tracking-tight text-ink">{article.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-stone">{article.excerpt}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </PageShell>
   );
 }

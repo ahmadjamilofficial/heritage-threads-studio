@@ -4,7 +4,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Sign In — Janjua Tailors" }] }),
+  head: () => ({ meta: [{ title: "Sign In | Janjua Tailors" }] }),
   component: Auth,
 });
 
@@ -18,7 +18,7 @@ function Auth() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (user) nav({ to: isAdmin ? "/admin" : "/" });
+    if (user) nav({ to: isAdmin ? "/admin" : "/account" });
   }, [user, isAdmin, nav]);
 
   const submit = async (e: React.FormEvent) => {
@@ -31,13 +31,15 @@ function Auth() {
   };
 
   return (
-    <main className="min-h-[100dvh] grid lg:grid-cols-2 bg-parchment">
-      <div className="hidden lg:flex bg-ink text-ivory p-16 flex-col justify-between grain">
-        <Link to="/" className="font-display text-3xl">Janjua</Link>
+    <main className="grid min-h-[100dvh] bg-parchment lg:grid-cols-2">
+      <div className="hidden flex-col justify-between bg-ink p-16 text-ivory grain lg:flex">
+        <Link to="/" className="text-3xl font-medium">
+          Janjua
+        </Link>
         <div>
-          <div className="eyebrow text-gold-soft mb-4">House Account</div>
+          <div className="eyebrow mb-4 text-gold-soft">House Account</div>
           <h1 className="display-lg italic-display">A wardrobe, kept.</h1>
-          <p className="font-serif-jt text-ivory/55 mt-6 max-w-sm leading-relaxed">
+          <p className="mt-6 max-w-sm leading-relaxed text-ivory/55">
             Track every garment from cutting table to your door. Save measurements. Repeat orders with a single click.
           </p>
         </div>
@@ -45,27 +47,27 @@ function Auth() {
       </div>
 
       <div className="flex items-center justify-center p-8 md:p-16">
-        <form onSubmit={submit} className="w-full max-w-md">
+        <form onSubmit={submit} className="w-full max-w-md rounded-[2rem] border border-border/80 bg-card p-8 shadow-[0_20px_50px_-30px_rgba(23,19,17,0.28)]">
           <div className="eyebrow mb-2">{mode === "in" ? "Welcome" : "Create"}</div>
-          <h2 className="display-md text-ink mb-8">{mode === "in" ? "Sign in" : "Open an account"}</h2>
+          <h2 className="display-md mb-8 text-ink">{mode === "in" ? "Sign in" : "Open an account"}</h2>
 
           {mode === "up" && (
-            <label className="block mb-5">
-              <span className="kicker block mb-2">Full name</span>
-              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full bg-transparent border-b border-ink/30 py-3 text-ink outline-none focus:border-gold font-serif-jt text-lg" />
+            <label className="mb-5 block">
+              <span className="kicker mb-2 block">Full name</span>
+              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full border-b border-ink/30 bg-transparent py-3 text-lg text-ink outline-none focus:border-clay" />
             </label>
           )}
-          <label className="block mb-5">
-            <span className="kicker block mb-2">Email</span>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-transparent border-b border-ink/30 py-3 text-ink outline-none focus:border-gold font-serif-jt text-lg" />
+          <label className="mb-5 block">
+            <span className="kicker mb-2 block">Email</span>
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border-b border-ink/30 bg-transparent py-3 text-lg text-ink outline-none focus:border-clay" />
           </label>
-          <label className="block mb-8">
-            <span className="kicker block mb-2">Password</span>
-            <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-transparent border-b border-ink/30 py-3 text-ink outline-none focus:border-gold font-serif-jt text-lg" />
+          <label className="mb-8 block">
+            <span className="kicker mb-2 block">Password</span>
+            <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border-b border-ink/30 bg-transparent py-3 text-lg text-ink outline-none focus:border-clay" />
           </label>
 
-          <button disabled={loading} className="w-full bg-ink text-ivory py-4 text-[11px] tracking-[0.26em] uppercase font-semibold btn-press hover:bg-gold hover:text-ink disabled:opacity-50">
-            {loading ? "Please wait…" : mode === "in" ? "Sign In" : "Create Account"}
+          <button disabled={loading} className="w-full rounded-full bg-ink py-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-ivory btn-press hover:bg-clay hover:text-ink disabled:opacity-50">
+            {loading ? "Please wait..." : mode === "in" ? "Sign In" : "Create Account"}
           </button>
 
           <button type="button" onClick={() => setMode(mode === "in" ? "up" : "in")} className="mt-6 text-sm text-stone underline-gold">
