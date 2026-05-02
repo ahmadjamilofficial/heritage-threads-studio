@@ -66,7 +66,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="border-b border-[#ececec] px-4 py-2 text-[10px] uppercase tracking-[0.12em] text-[#5f5f5f] md:px-8">
+      <div className="border-b border-[#ececec] px-4 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5f5f5f] md:px-8">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
           <div className="hidden gap-5 md:flex">
             <a href={accountHref} className="hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
@@ -84,7 +84,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-[#ececec] px-4 py-4 md:px-8">
+      <div className="border-b border-[#ececec] px-4 py-2.5 md:px-8 md:py-3">
         <div className="mx-auto grid max-w-[1200px] grid-cols-[108px_minmax(0,1fr)_108px] items-center gap-2 md:flex md:justify-between md:gap-3">
           <button
             type="button"
@@ -115,7 +115,7 @@ export function SiteHeader() {
       </div>
 
       <div className="hidden border-b border-[#ececec] px-4 md:block md:px-8">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 overflow-x-auto py-3">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 overflow-x-auto py-2">
           <div className="flex gap-6">
             {departmentLinks.map((item) => (
               <a key={item.label} href={item.href} className="whitespace-nowrap text-[11px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
@@ -125,7 +125,7 @@ export function SiteHeader() {
           </div>
           <span className="text-[10px] uppercase tracking-[0.12em] text-[#777]">PKR</span>
         </div>
-        <div className="mx-auto flex max-w-[1200px] gap-6 overflow-x-auto py-2 text-[10px] uppercase tracking-[0.12em] text-[#726d66]">
+        <div className="mx-auto flex max-w-[1200px] gap-6 overflow-x-auto py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#726d66]">
           {categoryLinks.map((item, index) => (
             <a
               key={item.label}
@@ -153,7 +153,7 @@ export function SiteHeader() {
           />
           <div
             id="mobile-nav-drawer"
-            className="fixed inset-x-0 top-[98px] z-50 max-h-[calc(100dvh-98px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] md:hidden"
+            className="fixed inset-x-0 top-[82px] z-50 max-h-[calc(100dvh-82px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] md:hidden"
           >
             <div className="mx-auto max-w-[1200px] px-4 py-4">
               <MobileMenuSection title="Departments" open={expanded.departments} onToggle={() => toggleSection("departments")}>
@@ -216,8 +216,8 @@ function MobileMenuSection({
   children: ReactNode;
 }) {
   return (
-    <section className="border-b border-[#ececec] py-1">
-      <button type="button" onClick={onToggle} className="flex w-full items-center justify-between py-3 text-left text-[11px] uppercase tracking-[0.18em] text-[#1f1d1a]">
+    <section className="border-b border-[#ececec] py-0.5">
+      <button type="button" onClick={onToggle} className="flex w-full items-center justify-between py-2.5 text-left text-[11px] uppercase tracking-[0.18em] text-[#1f1d1a]">
         <span>{title}</span>
         <ChevronDown size={16} strokeWidth={1.5} className={`transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
