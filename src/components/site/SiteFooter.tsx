@@ -33,8 +33,7 @@ export function SiteFooter() {
         <div>
           <div className="mb-4 text-[11px] font-bold uppercase tracking-[0.12em] text-[#111]">Store Information</div>
           <div className="space-y-2 text-[11px] uppercase tracking-[0.08em] text-[#6e6962]">
-            <p>042 111 789 456</p>
-            <p>+92 345 4037778</p>
+            <p>+92 322 3213800</p>
             <p>AskUs@JanjuaTailors.com</p>
             <p>Mon-Sat: 10:00AM to 06:00PM</p>
           </div>
@@ -57,7 +56,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between border-t border-[#e6e0d8] px-5 py-4 text-[10px] uppercase tracking-[0.12em] text-[#8a847c]">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-3 border-t border-[#e6e0d8] px-5 py-4 text-[10px] uppercase tracking-[0.12em] text-[#8a847c] md:flex-row md:items-center md:justify-between">
         <span>2026 Janjua Tailors. All Rights Reserved</span>
         <div className="flex gap-5">
           <Link to="/terms">Terms & Conditions</Link>

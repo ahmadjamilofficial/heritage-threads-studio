@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { useAuth } from "@/contexts/AuthContext";
 import { accountHighlights } from "@/lib/site-data";
-import { readStoredOrders } from "@/lib/order-store";
+import { readBrowserAccessKey, readOrdersForCustomer, type StoredOrder } from "@/lib/order-store";
 import { formatPKR } from "@/lib/constants";
 
 export const Route = createFileRoute("/account")({
@@ -12,21 +12,28 @@ export const Route = createFileRoute("/account")({
 });
 
 function AccountPage() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, signOut, isAdmin } = useAuth();
   const nav = useNavigate();
 
   useEffect(() => {
     if (!loading && !user) nav({ to: "/auth" });
-  }, [loading, nav, user]);
+    if (!loading && user && isAdmin) nav({ to: "/admin" });
+  }, [isAdmin, loading, nav, user]);
 
-  const [orders, setOrders] = useState<ReturnType<typeof readStoredOrders>>([]);
+  const [orders, setOrders] = useState<StoredOrder[]>([]);
 
   useEffect(() => {
-    if (!user?.email) {
+    const browserAccessKey = readBrowserAccessKey();
+    if (!user?.email && !browserAccessKey) {
       setOrders([]);
       return;
     }
-    setOrders(readStoredOrders().filter((order) => order.customerEmail.toLowerCase() === user.email!.toLowerCase()));
+    setOrders(
+      readOrdersForCustomer({
+        customerEmail: user?.email,
+        browserAccessKey,
+      }),
+    );
   }, [user?.email]);
 
   if (loading || !user) {
@@ -78,7 +85,7 @@ function AccountPage() {
                     </div>
                   </div>
                   <div className="mt-5 flex flex-wrap gap-3">
-                    <a href={`/track`} className="rounded-full bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ivory hover:bg-clay hover:text-ink">
+                    <a href={`/track?order=${encodeURIComponent(order.orderNumber)}`} className="rounded-full bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ivory hover:bg-clay hover:text-ink">
                       Track
                     </a>
                     <Link to="/shop" className="rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink hover:border-clay hover:text-clay">

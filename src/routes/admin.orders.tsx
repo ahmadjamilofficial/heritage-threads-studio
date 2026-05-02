@@ -36,8 +36,9 @@ function AdminOrdersPage() {
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.22em] text-clay">{order.orderNumber}</p>
                   <h2 className="mt-2 text-2xl font-medium tracking-tight text-ink">{order.customerName}</h2>
-                  <p className="mt-2 text-sm text-stone">{order.city} · {order.customerEmail}</p>
+                  <p className="mt-2 text-sm text-stone">{order.city} / {order.customerEmail}</p>
                   <p className="mt-1 text-sm text-stone">{order.shippingAddress}</p>
+                  {order.browserAccessKey ? <p className="mt-1 text-xs uppercase tracking-[0.18em] text-clay">Browser key {order.browserAccessKey}</p> : null}
                 </div>
                 <div className="text-sm font-medium text-ink">{formatPKR(order.total)}</div>
                 <select
@@ -63,8 +64,10 @@ function AdminOrdersPage() {
                   <div key={item.id} className="rounded-[1.2rem] border border-border/80 bg-parchment px-4 py-3 text-sm text-ink">
                     <div>{item.productName} x {item.quantity}</div>
                     <div className="mt-1 text-stone">
-                      {item.size} · {item.color}{item.shade ? ` · ${item.shade}` : ""}
-                      {item.customization ? ` · ${item.customization}` : ""}
+                      {item.size || "Custom size"}
+                      {item.color ? ` / ${item.color}` : ""}
+                      {item.shade ? ` / ${item.shade}` : ""}
+                      {item.customization ? ` / ${item.customization}` : ""}
                     </div>
                   </div>
                 ))}

@@ -31,46 +31,44 @@ function Auth() {
   };
 
   return (
-    <main className="grid min-h-[100dvh] bg-parchment lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-ink p-16 text-ivory grain lg:flex">
-        <Link to="/" className="text-3xl font-medium">
-          Janjua
-        </Link>
+    <main className="grid min-h-[100dvh] bg-[#f6f1ea] lg:grid-cols-2">
+      <div className="hidden flex-col justify-between bg-[#1f1d1a] p-12 text-white lg:flex">
+        <Link to="/" className="text-3xl font-medium">Janjua</Link>
         <div>
-          <div className="eyebrow mb-4 text-gold-soft">House Account</div>
-          <h1 className="display-lg italic-display">A wardrobe, kept.</h1>
-          <p className="mt-6 max-w-sm leading-relaxed text-ivory/55">
+          <div className="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#c7a76b]">House Account</div>
+          <h1 className="font-display text-5xl font-semibold uppercase leading-none">A wardrobe, kept.</h1>
+          <p className="mt-6 max-w-sm text-sm leading-7 text-white/65">
             Track every garment from cutting table to your door. Save measurements. Repeat orders with a single click.
           </p>
         </div>
-        <div className="kicker text-ivory/30">Est. 1978 · Rawalpindi</div>
+        <div className="text-[10px] uppercase tracking-[0.16em] text-white/35">Est. 1978 · Rawalpindi</div>
       </div>
 
       <div className="flex items-center justify-center p-8 md:p-16">
-        <form onSubmit={submit} className="w-full max-w-md rounded-[2rem] border border-border/80 bg-card p-8 shadow-[0_20px_50px_-30px_rgba(23,19,17,0.28)]">
-          <div className="eyebrow mb-2">{mode === "in" ? "Welcome" : "Create"}</div>
-          <h2 className="display-md mb-8 text-ink">{mode === "in" ? "Sign in" : "Open an account"}</h2>
+        <form onSubmit={submit} className="w-full max-w-md border border-[#e6e0d8] bg-white p-8">
+          <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8b6f42]">{mode === "in" ? "Welcome" : "Create"}</div>
+          <h2 className="mb-8 font-display text-4xl font-semibold uppercase text-[#1f1d1a]">{mode === "in" ? "Sign in" : "Open an account"}</h2>
 
           {mode === "up" && (
             <label className="mb-5 block">
-              <span className="kicker mb-2 block">Full name</span>
-              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full border-b border-ink/30 bg-transparent py-3 text-lg text-ink outline-none focus:border-clay" />
+              <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a665f]">Full name</span>
+              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full border-b border-[#d9d2c8] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
             </label>
           )}
           <label className="mb-5 block">
-            <span className="kicker mb-2 block">Email</span>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border-b border-ink/30 bg-transparent py-3 text-lg text-ink outline-none focus:border-clay" />
+            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a665f]">Email</span>
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border-b border-[#d9d2c8] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
           </label>
           <label className="mb-8 block">
-            <span className="kicker mb-2 block">Password</span>
-            <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border-b border-ink/30 bg-transparent py-3 text-lg text-ink outline-none focus:border-clay" />
+            <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#6a665f]">Password</span>
+            <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border-b border-[#d9d2c8] bg-transparent py-3 text-lg text-[#1f1d1a] outline-none focus:border-[#b38a47]" />
           </label>
 
-          <button disabled={loading} className="w-full rounded-full bg-ink py-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-ivory btn-press hover:bg-clay hover:text-ink disabled:opacity-50">
+          <button disabled={loading} className="w-full bg-[#1f1d1a] py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white btn-press hover:bg-[#b38a47] disabled:opacity-50">
             {loading ? "Please wait..." : mode === "in" ? "Sign In" : "Create Account"}
           </button>
 
-          <button type="button" onClick={() => setMode(mode === "in" ? "up" : "in")} className="mt-6 text-sm text-stone underline-gold">
+          <button type="button" onClick={() => setMode(mode === "in" ? "up" : "in")} className="mt-6 text-sm text-[#6d675f] underline-gold">
             {mode === "in" ? "New here? Create an account" : "Have an account? Sign in"}
           </button>
         </form>

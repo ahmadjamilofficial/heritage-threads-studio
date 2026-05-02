@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/commerce/ProductCard";
-import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
-import { readCatalogCollections, readCatalogProducts } from "@/lib/catalog-store";
-import { categories, type SiteCollection, type SiteProduct } from "@/lib/site-data";
+import { PageShell } from "@/components/site/PageShell";
+import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
+import { categories, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({ meta: [{ title: "Shop | Janjua Tailors" }] }),
@@ -13,10 +13,12 @@ export const Route = createFileRoute("/shop")({
 function ShopPage() {
   const [allProducts, setAllProducts] = useState<SiteProduct[]>([]);
   const [allCollections, setAllCollections] = useState<SiteCollection[]>([]);
+  const [allSales, setAllSales] = useState<SiteSale[]>([]);
 
   useEffect(() => {
     setAllProducts(readCatalogProducts());
     setAllCollections(readCatalogCollections().filter((collection) => collection.active));
+    setAllSales(readCatalogSales().filter((sale) => sale.active));
   }, []);
 
   const params = typeof window === "undefined" ? new URLSearchParams() : new URLSearchParams(window.location.search);
@@ -29,62 +31,80 @@ function ShopPage() {
     if (!cat || cat === "new") return true;
     return product.category === cat;
   });
+  const latestSale = useMemo(
+    () => [...allSales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
+    [allSales],
+  );
 
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Collection"
-        title={
-          <>
-            Shop tailored
-            <br />
-            wardrobes by category
-          </>
-        }
-        copy="Browse the live storefront structure for ready-to-wear, ceremony pieces, and fabric-led orders. Filters map directly to the product taxonomy already present in your database schema."
-      />
+      <div className="mx-auto max-w-[1200px] bg-white px-5 py-8">
+        <section className="border border-[#e6e0d8] bg-[#f6f1ea] px-6 py-10">
+          <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8b6f42]">Shop Menswear</div>
+          <h1 className="mt-3 font-display text-4xl font-semibold uppercase text-[#1f1d1a] md:text-6xl">
+            {collection
+              ? allCollections.find((item) => item.slug === collection)?.name ?? "Collection"
+              : cat
+                ? categories.find((item) => item.slug === cat)?.name ?? "Shop"
+                : "Current Collection"}
+          </h1>
+          <p className="mt-4 max-w-[70ch] text-sm leading-7 text-[#5b5853]">
+            Browse Janjua Tailors menswear with flexible color, shade, size, and customization options. Products can be assigned to collections from the admin panel and surface here automatically.
+          </p>
+          {latestSale ? (
+            <div className="mt-6 inline-flex items-center gap-3 border border-[#d8cfbe] bg-white px-4 py-3 text-[11px] uppercase tracking-[0.16em] text-[#1f1d1a]">
+              <span className="font-bold text-[#b38a47]">{latestSale.title}</span>
+              <span>{latestSale.discountPercent}% off</span>
+            </div>
+          ) : null}
+        </section>
 
-      <section className="mx-auto max-w-[1400px] px-5 py-12 md:px-10">
-        <div className="mb-8 flex flex-wrap gap-3">
-          <a href="/shop" className="rounded-full border border-border bg-card px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink hover:border-clay hover:text-clay">
-            All
-          </a>
-          {categories.map((category) => (
-            <a
-              key={category.slug}
-              href={`/shop?cat=${category.slug}`}
-              className="rounded-full border border-border bg-card px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink hover:border-clay hover:text-clay"
-            >
-              {category.name}
+        <section className="mt-8 space-y-5">
+          <div className="flex flex-wrap gap-3">
+            <a href="/shop" className="border border-[#d8d1c8] bg-white px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#1f1d1a] hover:bg-[#1f1d1a] hover:text-white">
+              All
             </a>
-          ))}
-          <a href="/shop?sale=1" className="rounded-full border border-border bg-card px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink hover:border-clay hover:text-clay">
-            Sale
-          </a>
-          {allCollections.map((item) => (
-            <a
-              key={item.id}
-              href={`/shop?collection=${item.slug}`}
-              className="rounded-full border border-border bg-card px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink hover:border-clay hover:text-clay"
-            >
-              {item.name}
+            {categories.map((category) => (
+              <a
+                key={category.slug}
+                href={`/shop?cat=${category.slug}`}
+                className="border border-[#d8d1c8] bg-white px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#1f1d1a] hover:bg-[#1f1d1a] hover:text-white"
+              >
+                {category.name}
+              </a>
+            ))}
+            <a href="/shop?sale=1" className="border border-[#d8d1c8] bg-white px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#1f1d1a] hover:bg-[#1f1d1a] hover:text-white">
+              Sale
             </a>
-          ))}
-        </div>
+          </div>
 
-        {visible.length ? (
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {visible.map((product) => (
-              <ProductCard key={product.id} product={product} />
+          <div className="flex flex-wrap gap-3">
+            {allCollections.map((item) => (
+              <a
+                key={item.id}
+                href={`/shop?collection=${item.slug}`}
+                className="border border-[#eadfce] bg-[#faf8f4] px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#6b665f] hover:border-[#b38a47] hover:text-[#1f1d1a]"
+              >
+                {item.name}
+              </a>
             ))}
           </div>
-        ) : (
-          <SectionCard
-            title="Nothing matched that filter"
-            copy="The filter is wired, but the current seeded assortment for that slice is empty. Add matching products in the admin catalog or switch back to the full collection."
-          />
-        )}
-      </section>
+        </section>
+
+        <section className="mt-8">
+          {visible.length ? (
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {visible.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="border border-[#e6e0d8] bg-white p-8 text-sm leading-7 text-[#5b5853]">
+              Nothing matched that filter. Add matching products in the admin catalog or switch to another collection.
+            </div>
+          )}
+        </section>
+      </div>
     </PageShell>
   );
 }

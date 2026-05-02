@@ -1,9 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { toast } from "sonner";
 import { OrderTimeline } from "@/components/commerce/OrderTimeline";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
-import { readStoredOrders } from "@/lib/order-store";
 import { formatPKR } from "@/lib/constants";
+import {
+  findStoredOrder,
+  readBrowserAccessKey,
+  readLastOrderNumber,
+  readStoredCustomerProfile,
+  type StoredOrder,
+} from "@/lib/order-store";
 
 export const Route = createFileRoute("/track")({
   head: () => ({ meta: [{ title: "Track Order | Janjua Tailors" }] }),
@@ -13,36 +20,69 @@ export const Route = createFileRoute("/track")({
 function TrackPage() {
   const [email, setEmail] = useState("");
   const [orderNumber, setOrderNumber] = useState("");
+  const [browserAccessKey, setBrowserAccessKey] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [orders, setOrders] = useState<ReturnType<typeof readStoredOrders>>([]);
+  const [match, setMatch] = useState<StoredOrder | null>(null);
 
   useEffect(() => {
-    setOrders(readStoredOrders());
+    const profile = readStoredCustomerProfile();
+    const lastOrderNumber = readLastOrderNumber();
+    const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const queryOrder = params?.get("order") ?? "";
+    setEmail(profile?.customerEmail ?? "");
+    setBrowserAccessKey(readBrowserAccessKey());
+    setOrderNumber(queryOrder || lastOrderNumber);
   }, []);
-  const match = orders.find(
-    (order) =>
-      order.orderNumber.toLowerCase() === orderNumber.trim().toLowerCase() &&
-      order.customerEmail.toLowerCase() === email.trim().toLowerCase(),
+
+  const autoHint = useMemo(
+    () =>
+      browserAccessKey
+        ? "This browser already has a saved key. You can track with order ID only."
+        : "Add either your email or browser key with the order ID.",
+    [browserAccessKey],
   );
+
+  const lookupOrder = (event: React.FormEvent) => {
+    event.preventDefault();
+    const trimmedOrder = orderNumber.trim();
+    if (!trimmedOrder) {
+      toast.error("Enter your order ID first.");
+      return;
+    }
+
+    const found = findStoredOrder({
+      orderNumber: trimmedOrder,
+      customerEmail: email,
+      browserAccessKey,
+    });
+
+    setSubmitted(true);
+    setMatch(found ?? null);
+
+    if (!found) {
+      toast.error("No matching order was found.");
+    }
+  };
 
   return (
     <PageShell>
-      <PageHero eyebrow="Tracking" title="Follow your order through the atelier" copy="Enter the order number and email used at checkout. This page reads from the order records created by the cart and checkout flow." />
+      <PageHero
+        eyebrow="Tracking"
+        title="Follow your order through the atelier"
+        copy="Paste the order ID issued at checkout. If you saved this browser, the local browser key acts as your fast lookup layer for future visits."
+      />
 
       <section className="mx-auto grid max-w-[1400px] gap-8 px-5 py-12 md:px-10 lg:grid-cols-[0.7fr_1.3fr]">
-        <SectionCard title="Order lookup">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubmitted(true);
-            }}
-            className="space-y-5"
-          >
-            <Field label="Order number">
+        <SectionCard title="Order lookup" copy={autoHint}>
+          <form onSubmit={lookupOrder} className="space-y-5">
+            <Field label="Order ID">
               <input value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
             </Field>
             <Field label="Email">
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
+            </Field>
+            <Field label="Browser access key">
+              <input value={browserAccessKey} onChange={(e) => setBrowserAccessKey(e.target.value.toUpperCase())} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 uppercase outline-none focus:border-clay" />
             </Field>
             <button className="inline-flex w-full items-center justify-center rounded-full bg-ink px-6 py-4 text-[11px] uppercase tracking-[0.24em] text-ivory btn-press hover:bg-clay hover:text-ink">
               Track order
@@ -52,15 +92,30 @@ function TrackPage() {
 
         {match ? (
           <SectionCard title={match.orderNumber} copy={`Placed for ${match.customerName} in ${match.city}. Current total ${formatPKR(match.total)}.`}>
-            <OrderTimeline phase={match.phase} />
+            <div className="space-y-5">
+              <OrderTimeline phase={match.phase} />
+              <div className="grid gap-3 md:grid-cols-2">
+                {match.items.map((item) => (
+                  <div key={item.id} className="rounded-[1.2rem] border border-border/80 bg-parchment px-4 py-3 text-sm text-ink">
+                    <div>{item.productName} x {item.quantity}</div>
+                    <div className="mt-1 text-stone">
+                      {item.size || "Custom size pending"}
+                      {item.color ? ` / ${item.color}` : ""}
+                      {item.shade ? ` / ${item.shade}` : ""}
+                    </div>
+                    {item.customization ? <div className="mt-1 text-stone">{item.customization}</div> : null}
+                  </div>
+                ))}
+              </div>
+            </div>
           </SectionCard>
         ) : (
           <SectionCard
             title={submitted ? "No order found" : "Awaiting lookup"}
             copy={
               submitted
-                ? "No local order matched that email and order number. Place an order through checkout first or confirm the details."
-                : "Once you submit the lookup form, the current phase timeline will appear here."
+                ? "No local order matched that order ID with the supplied email or browser key. Confirm the details copied at checkout."
+                : "Once you submit the lookup form, the current phase timeline and order details will appear here."
             }
           />
         )}

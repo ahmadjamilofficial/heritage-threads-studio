@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
-import { articles, collections, products } from "@/lib/site-data";
+import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
+import { articles, collections, products, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,12 +15,49 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const hero = products[0];
-  const featured = products.slice(0, 6);
+  const [liveProducts, setLiveProducts] = useState<SiteProduct[]>(products);
+  const [liveCollections, setLiveCollections] = useState<SiteCollection[]>(collections);
+  const [liveSales, setLiveSales] = useState<SiteSale[]>([]);
+
+  useEffect(() => {
+    setLiveProducts(readCatalogProducts());
+    setLiveCollections(readCatalogCollections().filter((item) => item.active));
+    setLiveSales(readCatalogSales().filter((item) => item.active));
+  }, []);
+
+  const hero = liveProducts[0] ?? products[0];
+  const featured = liveProducts.slice(0, 6);
+  const latestSale = useMemo(
+    () => [...liveSales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
+    [liveSales],
+  );
 
   return (
     <PageShell>
       <div className="mx-auto max-w-[1200px] bg-white">
+        {latestSale ? (
+          <section className="px-5 pt-6">
+            <div className="border border-[#d8cfbe] bg-[#1f1d1a] px-6 py-5 text-white">
+              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c7a76b]">Latest Sale</div>
+                  <div className="mt-2 font-display text-3xl font-semibold uppercase">{latestSale.title}</div>
+                  <div className="mt-2 text-sm text-white/75">{latestSale.description}</div>
+                </div>
+                <div className="text-left md:text-right">
+                  <div className="text-4xl font-bold">{latestSale.discountPercent}%</div>
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/70">
+                    {latestSale.startDate} to {latestSale.endDate}
+                  </div>
+                  <a href="/shop?sale=1" className="mt-4 inline-block border border-white px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-white hover:bg-white hover:text-[#1f1d1a]">
+                    Shop Sale
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         <section className="px-5 pt-6">
           <div className="relative min-h-[430px] overflow-hidden border border-[#e7e1d8] bg-[#ede4d8]">
             <img src={hero.image} alt={hero.name} className="absolute inset-0 h-full w-full object-cover" />
@@ -52,8 +91,8 @@ function Home() {
           <div className="grid gap-4 md:grid-cols-3">
             {[
               { title: "Ethnic", image: products[0].image, slug: products[0].slug },
-              { title: "Active Wear", image: collections[2]?.image ?? products[1].image, slug: products[1].slug },
-              { title: "Relaxed Fit", image: products[5].image, slug: products[5].slug },
+              { title: "Active Wear", image: liveCollections[2]?.image ?? liveProducts[1]?.image ?? products[1].image, slug: liveProducts[1]?.slug ?? products[1].slug },
+              { title: "Relaxed Fit", image: liveProducts[5]?.image ?? products[5].image, slug: liveProducts[5]?.slug ?? products[5].slug },
             ].map((item) => (
               <Link key={item.title} to="/product/$slug" params={{ slug: item.slug }} className="group relative overflow-hidden border border-[#e7e1d8]">
                 <img src={item.image} alt={item.title} className="h-[300px] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
@@ -95,9 +134,9 @@ function Home() {
         <section className="px-5">
           <div className="grid gap-1 md:grid-cols-3">
             {[
-              { title: "Customized Stitching", image: products[1].image, slug: products[1].slug },
-              { title: "Gurkha Pants", image: products[3].image, slug: products[3].slug },
-              { title: "Uniworth Black", image: products[4].image, slug: products[4].slug },
+              { title: "Customized Stitching", image: liveProducts[1]?.image ?? products[1].image, slug: liveProducts[1]?.slug ?? products[1].slug },
+              { title: "Gurkha Pants", image: liveProducts[3]?.image ?? products[3].image, slug: liveProducts[3]?.slug ?? products[3].slug },
+              { title: "Uniworth Black", image: liveProducts[4]?.image ?? products[4].image, slug: liveProducts[4]?.slug ?? products[4].slug },
             ].map((item) => (
               <Link key={item.title} to="/product/$slug" params={{ slug: item.slug }} className="group relative overflow-hidden">
                 <img src={item.image} alt={item.title} className="h-[360px] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
