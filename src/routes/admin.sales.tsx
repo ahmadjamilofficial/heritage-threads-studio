@@ -87,7 +87,7 @@ function AdminSalesPage() {
   return (
     <AdminFrame
       title="Sales Campaigns"
-      copy="Control banner campaigns, sale windows, and homepage promotional messaging from one view."
+      copy="Control banner campaigns, sale windows, and the homepage auto-slider from one view."
       userEmail={user.email}
       onSignOut={signOut}
     >

@@ -55,13 +55,13 @@ function Admin() {
   return (
     <AdminFrame
       title="Dashboard"
-      copy="Overview of products, collections, orders, campaigns, and publishing."
+      copy="Overview of products, collection pages, orders, campaigns, and publishing."
       userEmail={user.email}
       onSignOut={signOut}
     >
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <AdminMetric label="Products" value={products.length} accent="#b08a5a" />
-        <AdminMetric label="Collections" value={collectionsCount} accent="#7F77DD" />
+        <AdminMetric label="Pages" value={collectionsCount} accent="#7F77DD" />
         <AdminMetric label="Orders" value={orders.length} accent="#1D9E75" />
         <AdminMetric label="Revenue" value={formatPKR(totalRevenue)} accent="#D85A30" />
       </div>
@@ -116,7 +116,7 @@ function Admin() {
               <span className="font-medium">{articlesCount}</span>
             </div>
             <div className="flex items-center justify-between border-b border-[#e8e2d9] pb-3">
-              <span className="text-[#6b6560]">Active collections</span>
+              <span className="text-[#6b6560]">Active pages</span>
               <span className="font-medium">{collectionsCount}</span>
             </div>
             <div className="flex items-center justify-between">

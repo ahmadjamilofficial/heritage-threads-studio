@@ -17,18 +17,30 @@ export function SiteFooter() {
 
         <div>
           <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#111]">Explore</div>
-          {["About Us", "Journal", "Store Locator", "Size Guide"].map((item) => (
-            <Link key={item} to={item === "About Us" ? "/about" : item === "Store Locator" ? "/stores" : item === "Size Guide" ? "/sizing" : "/journal"} className="mb-1.5 block text-[10px] uppercase tracking-[0.08em] text-[#6e6962] hover:text-[#111]">
-              {item}
+          {[
+            { label: "About Us", to: "/about" as const },
+            { label: "Experience", to: "/experience" as const },
+            { label: "Vision", to: "/vision" as const },
+            { label: "Journal", to: "/journal" as const },
+            { label: "Contact", to: "/contact" as const },
+          ].map((item) => (
+            <Link key={item.label} to={item.to} className="mb-1.5 block text-[10px] uppercase tracking-[0.08em] text-[#6e6962] hover:text-[#111]">
+              {item.label}
             </Link>
           ))}
         </div>
 
         <div>
           <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#111]">Client Services</div>
-          {["Shipping Policy", "Returns & Exchanges", "Track My Order", "Bespoke Tailoring"].map((item) => (
-            <Link key={item} to={item === "Shipping Policy" ? "/shipping" : item === "Returns & Exchanges" ? "/returns" : item === "Track My Order" ? "/track" : "/bespoke"} className="mb-1.5 block text-[10px] uppercase tracking-[0.08em] text-[#6e6962] hover:text-[#111]">
-              {item}
+          {[
+            { label: "Shipping Policy", to: "/shipping" as const },
+            { label: "Returns & Exchanges", to: "/returns" as const },
+            { label: "Track My Order", to: "/track" as const },
+            { label: "Store Locator", to: "/stores" as const },
+            { label: "Bespoke Tailoring", to: "/bespoke" as const },
+          ].map((item) => (
+            <Link key={item.label} to={item.to} className="mb-1.5 block text-[10px] uppercase tracking-[0.08em] text-[#6e6962] hover:text-[#111]">
+              {item.label}
             </Link>
           ))}
         </div>
@@ -44,7 +56,7 @@ export function SiteFooter() {
           </p>
           <div className="mt-4 space-y-1.5 text-[10px] uppercase tracking-[0.08em] text-[#6e6962]">
             <p>+92 322 3213800</p>
-            <p>GT Road, Gujranwala</p>
+            <p>GT road, gondawala chowk, Gujranwala</p>
             <p>AskUs@JanjuaTailors.com</p>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">

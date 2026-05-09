@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { HomeSalesSlider } from "@/components/site/HomeSalesSlider";
 import { PageShell } from "@/components/site/PageShell";
 import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
 import { formatPKR } from "@/lib/constants";
@@ -22,7 +23,11 @@ function Home() {
 
   useEffect(() => {
     setLiveProducts(readCatalogProducts());
-    setLiveCollections(readCatalogCollections().filter((item) => item.active));
+    setLiveCollections(
+      readCatalogCollections()
+        .filter((item) => item.active)
+        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    );
     setLiveSales(readCatalogSales().filter((item) => item.active));
   }, []);
 
@@ -35,7 +40,6 @@ function Home() {
         .sort((a, b) => b.startDate.localeCompare(a.startDate)),
     [liveSales],
   );
-  const leadSale = featuredSales[0] ?? null;
   const categoryTiles = categories.slice(0, 6);
   const categoryLinks = [
     { label: "Unstitched", href: "/shop?cat=unstitched" },
@@ -45,21 +49,18 @@ function Home() {
     { label: "Bespoke", href: "/bespoke" },
   ];
   const trendTabs = ["Complete Suits", "Unstitched", "Dress Shirts"];
-  const heroHeadline = "Summer 25 Collection";
-  const heroSubtext = "Premium unstitched and tailored menswear crafted for modern eastern wardrobes.";
-  const heroBrandLine = "Refined Pakistani menswear for contemporary wardrobes.";
   const splitFeature = [
     {
-      title: "Complete Suits",
-      eyebrow: "Summer Collection",
+      title: liveCollections[0]?.heroTitle ?? liveCollections[0]?.name ?? "Seasonal Page",
+      eyebrow: liveCollections[0]?.heroEyebrow ?? "Curated Page",
       image: liveProducts[1]?.image ?? products[1].image,
-      href: "/shop?cat=suits",
+      href: liveCollections[0] ? `/collections/${liveCollections[0].slug}` : "/shop?cat=suits",
     },
     {
-      title: "Unstitched",
-      eyebrow: "Unstitched",
+      title: liveCollections[1]?.heroTitle ?? liveCollections[1]?.name ?? "Collection Page",
+      eyebrow: liveCollections[1]?.heroEyebrow ?? "Collection Page",
       image: liveProducts[4]?.image ?? products[4].image,
-      href: "/shop?cat=unstitched",
+      href: liveCollections[1] ? `/collections/${liveCollections[1].slug}` : "/shop?cat=unstitched",
     },
   ];
   const lowerTiles = [
@@ -88,54 +89,20 @@ function Home() {
     <PageShell>
       <div className="bg-white">
         <section className="mx-auto max-w-[1200px] px-4 pt-4 md:px-5">
-          <article className="relative min-h-[280px] overflow-hidden border border-border bg-[#efe8df] md:min-h-[400px]">
-            <img
-              src={leadSale?.bannerImage ?? hero.image}
-              alt={leadSale?.title ?? hero.name}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(31,29,26,0.58)_0%,rgba(31,29,26,0.24)_42%,rgba(31,29,26,0.14)_100%)]" />
-            <div className="relative z-10 flex min-h-[280px] flex-col justify-between px-4 py-5 text-white md:min-h-[400px] md:px-10 md:py-8">
-              <div className="max-w-[460px]">
-                <div className="text-[10px] uppercase tracking-[0.22em] text-white/70">Seasonal Campaign</div>
-                <h1 className="mt-4 max-w-[440px] font-display text-3xl font-semibold uppercase leading-[0.92] tracking-[0.02em] md:text-6xl">
-                  {heroHeadline}
-                </h1>
-                <div className="mt-3 flex items-end gap-2">
-                  <span className="text-4xl font-light leading-none md:text-7xl">{leadSale?.discountPercent ?? 25}%</span>
-                  <span className="pb-1 text-[13px] uppercase tracking-[0.18em] text-white/80 md:text-[18px]">Off</span>
-                </div>
-                <p className="mt-3 max-w-[420px] text-[13px] leading-5 text-white/78 md:text-sm">
-                  {heroSubtext}
-                </p>
-                <p className="mt-3 max-w-[420px] text-[11px] uppercase tracking-[0.14em] text-white/68">
-                  {heroBrandLine}
-                </p>
-                <div className="mt-4 inline-flex border border-white/40 bg-black/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em]">
-                  {leadSale ? `${leadSale.startDate} - ${leadSale.endDate}` : "Available now"}
-                </div>
-                <div className="mt-4">
-                  <a
-                    href={leadSale?.ctaHref || "/shop?cat=suits"}
-                    className="inline-flex border border-white bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink hover:bg-transparent hover:text-white"
-                  >
-                    {leadSale?.ctaLabel || "Shop Collection"}
-                  </a>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-5">
-                {categoryLinks.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="border border-white/60 px-2.5 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-white hover:text-ink"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </div>
+          <HomeSalesSlider sales={featuredSales} fallbackImage={hero.image} />
+          <div className="border-x border-b border-[#2e2722] bg-[#120f0c] px-6 py-4 md:px-11">
+            <div className="flex flex-wrap gap-2">
+              {categoryLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="border border-white/30 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white hover:text-[#171411]"
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
-          </article>
+          </div>
         </section>
 
         <section className="mx-auto max-w-[1200px] px-4 pt-5 md:px-5">
@@ -167,8 +134,8 @@ function Home() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(31,29,26,0.58)_0%,rgba(31,29,26,0.16)_58%,rgba(31,29,26,0.08)_100%)]" />
             <div className="absolute bottom-0 left-0 right-0 p-4 text-white md:left-5 md:bottom-5 md:right-auto md:max-w-[300px] md:p-0">
-              <div className="text-4xl font-light leading-none md:text-5xl">{liveCollections[1]?.name ?? "Complete Suits"}</div>
-              <div className="mt-2 text-[10px] uppercase tracking-[0.16em] text-white/78">Summer Collection</div>
+              <div className="text-4xl font-light leading-none md:text-5xl">{liveCollections[0]?.heroTitle ?? liveCollections[0]?.name ?? "Complete Suits"}</div>
+              <div className="mt-2 text-[10px] uppercase tracking-[0.16em] text-white/78">{liveCollections[0]?.heroEyebrow ?? "Collection Page"}</div>
               <span className="mt-4 inline-flex border border-white px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em]">
                 Shop Now
               </span>
@@ -228,7 +195,7 @@ function Home() {
         <section className="mx-auto max-w-[1200px] px-4 pt-6 md:px-5">
           <div className="grid gap-px bg-border md:grid-cols-2">
             {splitFeature.map((item) => (
-              <a key={item.title} href={item.href} className="group relative min-h-[300px] overflow-hidden bg-white md:min-h-[430px]">
+            <a key={item.title} href={item.href} className="group relative min-h-[300px] overflow-hidden bg-white md:min-h-[430px]">
                 <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,29,26,0.05)_0%,rgba(31,29,26,0.54)_100%)]" />
                 <div className="absolute bottom-0 left-0 p-4 text-white md:p-6">

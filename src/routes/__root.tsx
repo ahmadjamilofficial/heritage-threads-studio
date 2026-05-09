@@ -26,9 +26,9 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Janjua Tailors and Suiting | Bespoke Menswear Since 1978" },
-      { name: "description", content: "Master tailoring from GT Road, Gujranwala. Hand-crafted suits, sherwanis, shalwar kameez, and kurta made on demand." },
+      { name: "description", content: "Master tailoring from GT road, gondawala chowk, Gujranwala. Hand-crafted suits, sherwanis, shalwar kameez, and kurta made on demand." },
       { property: "og:title", content: "Janjua Tailors and Suiting" },
-      { property: "og:description", content: "Bespoke menswear, hand-stitched on GT Road, Gujranwala since 1978." },
+      { property: "og:description", content: "Bespoke menswear, hand-stitched on GT road, gondawala chowk, Gujranwala since 1978." },
       { property: "og:type", content: "website" },
     ],
     links: [

@@ -70,7 +70,7 @@ export function AdminFrame({
   const navItems = [
     { label: "Dashboard", href: "/admin", icon: LayoutGrid, count: undefined },
     { label: "Products", href: "/admin/products", icon: Package, count: counts.products },
-    { label: "Collections", href: "/admin/collections", icon: FolderKanban, count: counts.collections },
+    { label: "Pages", href: "/admin/collections", icon: FolderKanban, count: counts.collections },
     { label: "Orders", href: "/admin/orders", icon: ReceiptText, count: counts.orders },
     { label: "Sales", href: "/admin/sales", icon: Tags, count: counts.sales },
     { label: "Journal", href: "/admin/articles", icon: BookOpen, count: counts.articles },

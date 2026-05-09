@@ -52,10 +52,17 @@ export function SiteHeader() {
     [sales],
   );
 
-  const departmentLinks = collections.map((item) => ({
-    label: item.name,
-    href: `/shop?collection=${item.slug}`,
-  }));
+  const departmentLinks = useMemo(
+    () =>
+      [...collections]
+        .filter((item) => item.showInNavbar !== false)
+        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+        .map((item) => ({
+          label: item.navLabel || item.name,
+          href: `/collections/${item.slug}`,
+        })),
+    [collections],
+  );
 
   const toggleSection = (section: MobileSectionKey) => {
     setExpanded((current) => ({ ...current, [section]: !current[section] }));
@@ -78,7 +85,7 @@ export function SiteHeader() {
           </div>
           <div className="hidden gap-5 md:flex">
             <span>+92 322 3213800</span>
-            <span>GT Road, Gujranwala</span>
+            <span>GT road, gondawala chowk, Gujranwala</span>
           </div>
         </div>
       </div>
@@ -117,7 +124,7 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 overflow-x-auto py-1.5">
           <div className="flex gap-5">
             {departmentLinks.map((item) => (
-              <a key={item.label} href={item.href} className="whitespace-nowrap text-[10px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
+              <a key={item.href} href={item.href} className="whitespace-nowrap text-[10px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
                 {item.label}
               </a>
             ))}
@@ -132,11 +139,6 @@ export function SiteHeader() {
               className={`whitespace-nowrap pb-1.5 ${index === 0 ? "border-b border-[#111] font-bold text-[#111]" : "hover:text-[#111]"}`}
             >
               {item.label}
-            </a>
-          ))}
-          {collections.map((item) => (
-            <a key={item.id} href={`/shop?collection=${item.slug}`} className="whitespace-nowrap pb-2 hover:text-[#111]">
-              {item.name}
             </a>
           ))}
         </div>
@@ -157,14 +159,14 @@ export function SiteHeader() {
             <div className="mx-auto max-w-[1200px] px-4 py-3">
               <MobileMenuSection title="Collections" open={expanded.departments} onToggle={() => toggleSection("departments")}>
                 {departmentLinks.map((item) => (
-                  <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                  <a key={item.href} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
                   </a>
                 ))}
               </MobileMenuSection>
 
               <MobileMenuSection title="Garments" open={expanded.featured} onToggle={() => toggleSection("featured")}>
-                {categoryLinks.map((item, index) => (
+                {categoryLinks.map((item) => (
                   <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
                   </a>
@@ -172,15 +174,19 @@ export function SiteHeader() {
               </MobileMenuSection>
 
               <MobileMenuSection title="Editions" open={expanded.collections} onToggle={() => toggleSection("collections")}>
-                {collections.length ? collections.map((item) => (
-                  <a key={item.id} href={`/shop?collection=${item.slug}`} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
-                    {item.name}
+                {departmentLinks.length ? departmentLinks.map((item) => (
+                  <a key={item.href} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
+                    {item.label}
                   </a>
                 )) : <p className="py-3 text-sm text-[#6b665f]">No active collections yet.</p>}
               </MobileMenuSection>
 
               <MobileMenuSection title="Support" open={expanded.support} onToggle={() => toggleSection("support")}>
                 {[
+                  { label: "About", href: "/about" },
+                  { label: "Experience", href: "/experience" },
+                  { label: "Vision", href: "/vision" },
+                  { label: "Contact", href: "/contact" },
                   { label: "Track Order", href: "/track" },
                   { label: "Shipping", href: "/shipping" },
                   { label: "Store Information", href: "/stores" },
@@ -192,7 +198,7 @@ export function SiteHeader() {
                 ))}
                 <div className="pt-3 text-[10px] uppercase tracking-[0.12em] text-[#6b665f]">
                   <div>+92 322 3213800</div>
-                  <div className="mt-2">GT Road, Gujranwala</div>
+                  <div className="mt-2">GT road, gondawala chowk, Gujranwala</div>
                 </div>
               </MobileMenuSection>
             </div>

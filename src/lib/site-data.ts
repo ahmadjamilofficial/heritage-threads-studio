@@ -48,10 +48,16 @@ export type SiteCollection = {
   id: string;
   slug: string;
   name: string;
+  navLabel?: string;
   description: string;
   image: string;
   productSlugs: string[];
   active: boolean;
+  showInNavbar?: boolean;
+  sortOrder?: number;
+  heroEyebrow?: string;
+  heroTitle?: string;
+  heroCopy?: string;
 };
 
 export type SiteSale = {
@@ -148,7 +154,7 @@ export const products: SiteProduct[] = [
     slug: "qasab-wedding-suit",
     name: "Qasab Wedding Suit",
     category: "suits",
-    collectionSlugs: ["wedding-house", "formal-core"],
+    collectionSlugs: ["wedding-house", "minimal-line"],
     fabric: "Superfine blended suiting",
     price: 32900,
     image: catSuits,
@@ -180,7 +186,7 @@ export const products: SiteProduct[] = [
     slug: "heritage-tailored-dress-pant",
     name: "Heritage Tailored Dress Pant",
     category: "dress-pants",
-    collectionSlugs: ["office-core", "formal-core"],
+    collectionSlugs: ["office-core", "minimal-line"],
     fabric: "Blended suiting trouser cloth",
     price: 12800,
     image: catShalwar,
@@ -263,46 +269,76 @@ export const collections: SiteCollection[] = [
     id: "c-1",
     slug: "festive-edit",
     name: "Festive Edit",
+    navLabel: "Festive Edit",
     description: "Sherwanis and event dressing calibrated for Eid dinners, receptions, and formal family gatherings.",
     image: catSherwani,
     productSlugs: ["midnight-ceremony-sherwani"],
     active: true,
+    showInNavbar: true,
+    sortOrder: 1,
+    heroEyebrow: "Curated Page",
+    heroTitle: "Festive Edit",
+    heroCopy: "Ceremonial tailoring and event-led pieces arranged as a dedicated editorial page, not just a filter.",
   },
   {
     id: "c-2",
     slug: "summer-light",
-    name: "Summer Light",
+    name: "Summer Wear",
+    navLabel: "Summer Wear",
     description: "Breathable kurtas, shalwar sets, and fabrics built for travel and high temperatures.",
     image: catUnstitched,
     productSlugs: ["saddar-signature-kurta", "atelier-unstitched-volume-07"],
     active: true,
+    showInNavbar: true,
+    sortOrder: 2,
+    heroEyebrow: "Seasonal Page",
+    heroTitle: "Summer Wear",
+    heroCopy: "Light fabrics, cleaner cuts, and day-to-evening pieces composed into a seasonal landing page.",
   },
   {
     id: "c-3",
-    slug: "formal-core",
-    name: "Formal Core",
-    description: "Structured suiting, tailored dress pants, and formal wardrobe pieces for wedding guests, office dressing, and evening wear.",
+    slug: "minimal-line",
+    name: "Minimal Line",
+    navLabel: "Minimalism",
+    description: "Structured suiting, tailored dress pants, and disciplined wardrobe pieces with quieter surface treatment.",
     image: catSuits,
     productSlugs: ["qasab-wedding-suit", "heritage-tailored-dress-pant"],
     active: true,
+    showInNavbar: true,
+    sortOrder: 3,
+    heroEyebrow: "Design Page",
+    heroTitle: "Minimal Line",
+    heroCopy: "Sharper silhouettes, restrained finishing, and a cleaner editorial mood inspired by luxury house merchandising.",
   },
   {
     id: "c-5",
     slug: "office-core",
     name: "Office Core",
+    navLabel: "Office Core",
     description: "Dress shirts, tailored trousers, and complete formal menswear for polished everyday wardrobes.",
     image: catSuits,
     productSlugs: ["cantt-formal-dress-shirt", "heritage-tailored-dress-pant"],
     active: true,
+    showInNavbar: false,
+    sortOrder: 5,
+    heroEyebrow: "Wardrobe Page",
+    heroTitle: "Office Core",
+    heroCopy: "Dress shirts and tailored separates assembled into a calmer page for repeat wardrobe building.",
   },
   {
     id: "c-4",
     slug: "wedding-house",
     name: "Wedding House",
+    navLabel: "Wedding House",
     description: "Ceremonial silhouettes with sharper proportion and event-led styling.",
     image: heroImg,
     productSlugs: ["midnight-ceremony-sherwani", "qasab-wedding-suit"],
     active: true,
+    showInNavbar: true,
+    sortOrder: 4,
+    heroEyebrow: "Ceremony Page",
+    heroTitle: "Wedding House",
+    heroCopy: "Formal tailoring, sherwanis, and ceremony dressing presented as a dedicated collection page.",
   },
 ];
 
@@ -338,7 +374,7 @@ export const sales: SiteSale[] = [
 ];
 
 export const atelierFacts = [
-  { value: "1978", label: "Serving from GT Road, Gujranwala" },
+  { value: "1978", label: "Serving from GT road, gondawala chowk, Gujranwala" },
   { value: "48+", label: "Years of tailored work" },
   { value: "12", label: "Stores across Pakistan" },
   { value: "500K+", label: "Clients served" },
@@ -347,7 +383,7 @@ export const atelierFacts = [
 export const cityStores = [
   {
     city: "Gujranwala",
-    address: "GT Road, Gujranwala",
+    address: "GT road, gondawala chowk, Gujranwala",
     phone: "+92 322 3213800",
     hours: "12:00 PM to 10:00 PM",
   },
@@ -368,7 +404,7 @@ export const accountHighlights = [
 
 export const adminModules = [
   { label: "Products", href: "/admin/products", note: "Catalog, pricing, variants, imagery" },
-  { label: "Collections", href: "/admin/collections", note: "Curated sets, campaign groupings, collection imagery" },
+  { label: "Pages", href: "/admin/collections", note: "Navbar entries, landing pages, product grouping, page imagery" },
   { label: "Orders", href: "/admin/orders", note: "Phase management, packing, delivery readiness" },
   { label: "Sales", href: "/admin/sales", note: "Campaign windows, banner messaging, discount discipline" },
   { label: "Journal", href: "/admin/articles", note: "Editorial calendar, cover art, publishing state" },

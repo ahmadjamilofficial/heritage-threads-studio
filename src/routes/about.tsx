@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
-import { atelierFacts, brandNarrative, serviceBullets } from "@/lib/site-data";
+import { PageShell } from "@/components/site/PageShell";
+import { brandNarrative, cityStores } from "@/lib/site-data";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: "About | Janjua Tailors" }] }),
@@ -9,36 +9,106 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const store = cityStores[0];
+
   return (
     <PageShell>
-      <PageHero eyebrow="About the house" title="A tailoring business built on repetition, patience, and finish" copy="The about page now speaks in the same brand voice as the storefront and can be expanded directly from the heritage material and journal system." />
-      <section className="mx-auto grid max-w-[1400px] gap-8 px-5 py-12 md:px-10 lg:grid-cols-[1fr_0.9fr]">
-        <SectionCard title="What Janjua does differently" copy="The workshop does not chase scale through generic output. It leans into better pattern balance, more disciplined finishing, and clearer order visibility.">
-          <div className="grid gap-4 md:grid-cols-2">
-            {serviceBullets.map((item) => (
-              <div key={item} className="rounded-[1.5rem] border border-border/80 bg-parchment p-5 text-sm leading-relaxed text-ink">
-                {item}
-              </div>
-            ))}
+      <section className="mx-auto max-w-[1200px] px-4 pt-4 md:px-5">
+        <div className="grid overflow-hidden border border-border bg-[#120f0c] text-white lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="flex flex-col justify-end px-6 py-10 md:px-10 md:py-12">
+            <div className="reveal text-[10px] uppercase tracking-[0.3em] text-[#bca27c]">About The House</div>
+            <h1 className="reveal mt-5 max-w-[10ch] font-display text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.03em] md:text-7xl" style={{ ["--reveal-delay" as string]: "80ms" }}>
+              Three generations of inherited discipline
+            </h1>
+            <p className="reveal mt-6 max-w-[52ch] text-sm leading-7 text-white/72 md:text-base" style={{ ["--reveal-delay" as string]: "160ms" }}>
+              Janjua Tailors began in the early 1900s with Hafiz Ahmad Janjua, continued under Fiaz Janjua as CEO, and now carries forward through Umair Fiaz Janjua as COO. The house does not only sell suits. It sells status, memory, and the feeling of something made with you in mind.
+            </p>
+            <div className="reveal mt-8 flex flex-wrap gap-3" style={{ ["--reveal-delay" as string]: "240ms" }}>
+              <Link to="/experience" className="inline-flex items-center gap-2 border border-white bg-white px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#120f0c] transition hover:-translate-y-[1px] hover:bg-transparent hover:text-white">
+                Brand Experience
+                <ArrowRight size={14} strokeWidth={1.5} />
+              </Link>
+              <Link to="/vision" className="inline-flex border border-white/25 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 transition hover:border-white hover:text-white">
+                House Vision
+              </Link>
+            </div>
           </div>
-        </SectionCard>
-        <div className="overflow-hidden rounded-[2.2rem] border border-border/80">
-          <img src={brandNarrative.heritageImage} alt="Tailoring craft at the Janjua atelier" className="h-full w-full object-cover" />
+          <div className="relative min-h-[320px] md:min-h-[620px]">
+            <img src={brandNarrative.heroImage} alt="Janjua Tailors ceremonial craft" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,15,12,0.08)_0%,rgba(18,15,12,0.52)_100%)]" />
+          </div>
         </div>
       </section>
-      <section className="mx-auto grid max-w-[1400px] grid-cols-2 gap-4 px-5 pb-24 md:grid-cols-4 md:px-10">
-        {atelierFacts.map((fact) => (
-          <div key={fact.value} className="rounded-[1.8rem] border border-border/80 bg-card p-6">
-            <div className="text-4xl font-medium text-clay">{fact.value}</div>
-            <div className="mt-2 text-sm text-stone">{fact.label}</div>
-          </div>
-        ))}
+
+      <section className="mx-auto max-w-[1200px] px-4 py-6 md:px-5 md:py-8">
+        <div className="grid gap-px bg-border lg:grid-cols-3">
+          {[
+            {
+              title: "Founding Generation",
+              copy: "Hafiz Ahmad Janjua established the house in the early 1900s with tailoring built on trust, fit, and personal reputation.",
+            },
+            {
+              title: "Second Generation",
+              copy: "Fiaz Janjua, now CEO, sharpened the brand into a recognizable menswear house where craft and status work together.",
+            },
+            {
+              title: "Third Generation",
+              copy: "Umair Fiaz Janjua, COO, carries the house forward with a more modern luxury language without breaking lineage.",
+            },
+          ].map((item, index) => (
+            <div key={item.title} className="reveal bg-white px-6 py-8" style={{ ["--reveal-delay" as string]: `${index * 100}ms` }}>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-[#8b6f42]">Legacy</div>
+              <h2 className="mt-4 font-display text-3xl font-semibold uppercase text-[#171411]">{item.title}</h2>
+              <p className="mt-4 text-sm leading-7 text-[#5b5853]">{item.copy}</p>
+            </div>
+          ))}
+        </div>
       </section>
-      <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
-        <Link to="/bespoke" className="inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-ivory btn-press hover:bg-clay hover:text-ink">
-          Explore bespoke <ArrowRight size={14} strokeWidth={1.5} />
-        </Link>
-      </div>
+
+      <section className="mx-auto grid max-w-[1200px] gap-6 px-4 pb-8 md:px-5 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="reveal border border-border bg-white px-6 py-8" style={{ ["--reveal-delay" as string]: "120ms" }}>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-[#8b6f42]">Differentiator</div>
+          <h2 className="mt-4 font-display text-4xl font-semibold uppercase text-[#171411] md:text-5xl">
+            The house sells more than clothing
+          </h2>
+          <p className="mt-5 max-w-[60ch] text-sm leading-7 text-[#5b5853] md:text-base">
+            In Pakistan, the difference is not only fabric or cut. It is what the garment lets the client feel. Janjua garments are built to communicate presence. They hold memory around weddings, gatherings, promotions, family obligations, and personal arrival.
+          </p>
+          <p className="mt-4 max-w-[60ch] text-sm leading-7 text-[#5b5853] md:text-base">
+            That is why the house remains relevant across three generations. Men do not come only to buy a suit. They come for something that feels specifically theirs.
+          </p>
+        </div>
+        <div className="reveal grid gap-px bg-border" style={{ ["--reveal-delay" as string]: "220ms" }}>
+          {[
+            { value: "3", label: "Generations carrying the house forward" },
+            { value: "1900s", label: "Legacy beginning in the early twentieth century" },
+            { value: "1", label: "Clear house promise: built for you specifically" },
+          ].map((item) => (
+            <div key={item.label} className="bg-[#f8f5f0] px-6 py-7">
+              <div className="font-display text-4xl text-[#171411]">{item.value}</div>
+              <div className="mt-2 text-sm leading-6 text-[#6b6560]">{item.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1200px] px-4 pb-12 md:px-5 md:pb-16">
+        <div className="reveal border border-border bg-[#171411] px-6 py-8 text-white md:px-10 md:py-10" style={{ ["--reveal-delay" as string]: "140ms" }}>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-[#bca27c]">Visit The House</div>
+          <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <h2 className="font-display text-4xl font-semibold uppercase md:text-5xl">{store.address}</h2>
+              <p className="mt-4 text-sm leading-7 text-white/70">
+                House appointments, fittings, and private consultations continue from the Gujranwala location.
+              </p>
+            </div>
+            <Link to="/contact" className="inline-flex items-center gap-2 border border-white bg-white px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171411] transition hover:-translate-y-[1px] hover:bg-transparent hover:text-white">
+              Contact The House
+              <ArrowRight size={14} strokeWidth={1.5} />
+            </Link>
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }

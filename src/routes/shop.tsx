@@ -87,10 +87,10 @@ function ShopPage() {
             {allCollections.map((item) => (
               <a
                 key={item.id}
-                href={`/shop?collection=${item.slug}`}
+                href={`/collections/${item.slug}`}
                 className="border border-[#e5e5e5] bg-white px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#6b665f] hover:border-[#b38a47] hover:text-[#1f1d1a]"
               >
-                {item.name}
+                {item.navLabel || item.name}
               </a>
             ))}
           </div>
