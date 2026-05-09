@@ -57,7 +57,7 @@ export function SiteFooter() {
           <div className="mt-4 space-y-1.5 text-[10px] uppercase tracking-[0.08em] text-[#6e6962]">
             <p>+92 322 3213800</p>
             <p>GT road, gondawala chowk, Gujranwala</p>
-            <p>AskUs@JanjuaTailors.com</p>
+            <p>Janjuatailorss@gmail.com</p>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {["VISA", "MC", "AMEX", "UBL", "HBL", "MCB"].map((item) => (

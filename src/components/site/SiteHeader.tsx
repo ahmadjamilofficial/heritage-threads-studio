@@ -76,7 +76,7 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
           <div className="hidden gap-5 md:flex">
             <a href={accountHref} className="hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
-            <a href="/track" className="hover:text-[#111]">Tracking Info</a>
+            <a href="/track" className="hover:text-[#111]">Tracking ID</a>
             <a href="/shipping" className="hover:text-[#111]">All Pakistan Delivery</a>
           </div>
           <div className="flex-1 text-center text-[10px] tracking-[0.04em] text-[#333]">

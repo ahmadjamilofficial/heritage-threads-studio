@@ -36,7 +36,7 @@ function ContactPage() {
                 { icon: MapPin, label: "Address", value: store.address },
                 { icon: Phone, label: "Phone", value: store.phone },
                 { icon: Clock3, label: "Hours", value: store.hours },
-                { icon: Mail, label: "Email", value: "AskUs@JanjuaTailors.com" },
+                { icon: Mail, label: "Email", value: "Janjuatailorss@gmail.com" },
               ].map((item, index) => {
                 const Icon = item.icon;
                 return (
