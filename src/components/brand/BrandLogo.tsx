@@ -10,7 +10,7 @@ export function BrandLogo({ compact = false, className = "" }: BrandLogoProps) {
   if (compact) {
     return (
       <Link to="/" className={`inline-flex items-center ${className}`.trim()}>
-        <img src={logoUrl} alt="Janjua Tailors and Suiting" className="h-auto w-[102px] max-w-full sm:w-[132px] lg:w-[144px]" />
+        <img src={logoUrl} alt="Janjua Tailors and Suiting" className="h-auto w-[96px] max-w-full sm:w-[118px] lg:w-[128px]" />
       </Link>
     );
   }
