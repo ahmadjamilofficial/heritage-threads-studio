@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCart } from "@/contexts/CartContext";
@@ -7,14 +7,14 @@ import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { readCatalogCollections, readCatalogSales } from "@/lib/catalog-store";
 import type { SiteCollection, SiteSale } from "@/lib/site-data";
 
-const categoryLinks = [
+const subCategoryLinks = [
+  { label: "New In", href: "/shop?cat=new" },
+  { label: "Ready To Wear", href: "/shop?cat=suits" },
+  { label: "Unstitched", href: "/shop?cat=unstitched" },
   { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
   { label: "Dress Pants", href: "/shop?cat=dress-pants" },
-  { label: "Suits", href: "/shop?cat=suits" },
   { label: "Kurta", href: "/shop?cat=kurta" },
-  { label: "Shalwar Kameez", href: "/shop?cat=shalwar-kameez" },
   { label: "Sherwanis", href: "/shop?cat=sherwanis" },
-  { label: "Unstitched", href: "/shop?cat=unstitched" },
   { label: "Bespoke", href: "/bespoke" },
 ];
 
@@ -63,6 +63,9 @@ export function SiteHeader() {
         })),
     [collections],
   );
+  const splitIndex = Math.ceil(departmentLinks.length / 2);
+  const leftDepartments = departmentLinks.slice(0, splitIndex);
+  const rightDepartments = departmentLinks.slice(splitIndex);
 
   const toggleSection = (section: MobileSectionKey) => {
     setExpanded((current) => ({ ...current, [section]: !current[section] }));
@@ -72,26 +75,22 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="border-b border-[#ececec] px-4 py-1 text-[9px] uppercase tracking-[0.12em] text-[#5f5f5f] md:px-8">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4">
-          <div className="hidden gap-5 md:flex">
-            <a href={accountHref} className="hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
-            <a href="/track" className="hover:text-[#111]">Tracking ID</a>
-            <a href="/shipping" className="hover:text-[#111]">All Pakistan Delivery</a>
-          </div>
-          <div className="flex-1 text-center text-[10px] tracking-[0.04em] text-[#333]">
-            {latestSale ? `${latestSale.title} ${latestSale.discountPercent}% Off ` : "Step Into the Season with Our Latest Arrivals "}
-            <a href={latestSale ? "/shop?sale=1" : "/shop"} className="font-bold text-[#b38a47]">Shop Now</a>
-          </div>
-          <div className="hidden gap-5 md:flex">
-            <span>+92 322 3213800</span>
-            <span>GT road, gondawala chowk, Gujranwala</span>
-          </div>
+      <div className="border-b border-[#e7e7e7] bg-[#f5f5f5] px-4 md:px-8">
+        <div className="site-shell flex h-9 items-center justify-center text-center text-[10px] tracking-[0.06em] text-[#4d4d4d]">
+          <span>
+            {latestSale
+              ? `${latestSale.title} ${latestSale.discountPercent}% Off`
+              : "Seasonal arrivals are now live"}
+            {" "}
+            <a href={latestSale ? "/shop?sale=1" : "/shop"} className="font-semibold text-[#b73a35]">
+              Discover Now
+            </a>
+          </span>
         </div>
       </div>
 
-      <div className="border-b border-[#ececec] px-4 py-2 md:px-8 md:py-2">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-[92px_minmax(0,1fr)_92px] items-center gap-2 md:flex md:justify-between md:gap-3">
+      <div className="border-b border-[#ececec] px-4 py-3 md:px-8 md:py-0">
+        <div className="site-shell grid grid-cols-[92px_minmax(0,1fr)_92px] items-center gap-2 md:grid-cols-[1.05fr_1fr_auto_1fr_1.05fr] md:gap-6">
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
@@ -103,17 +102,45 @@ export function SiteHeader() {
             <span className="text-[10px] uppercase tracking-[0.16em]">Menu</span>
           </button>
 
-          <div className="hidden md:block md:w-[190px]" />
+          <div className="hidden md:flex md:min-h-[88px] md:items-center md:gap-5 md:text-[10px] md:font-light md:uppercase md:tracking-[0.18em] md:text-[#4f4f4f]">
+            <a href={accountHref} className="transition hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
+            <a href="/track" className="transition hover:text-[#111]">Tracking</a>
+            <a href="/bespoke" className="transition hover:text-[#111]">Gifting</a>
+          </div>
 
-          <div className="min-w-0 px-2 text-center">
+          <nav className="hidden md:flex md:min-h-[88px] md:items-center md:justify-end md:gap-7">
+            {leftDepartments.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1f1f1f] transition hover:text-[#b73a35]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="min-w-0 px-2 py-2 text-center md:py-5">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] md:w-[190px] md:gap-3">
-            <Link to="/shop" aria-label="Search"><Search size={16} strokeWidth={1.5} /></Link>
-            <Link to={accountHref} aria-label="Account"><User size={16} strokeWidth={1.5} /></Link>
+          <nav className="hidden md:flex md:min-h-[88px] md:items-center md:gap-7">
+            {rightDepartments.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1f1f1f] transition hover:text-[#b73a35]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] md:min-h-[88px] md:gap-4">
+            <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
+            <a href="/account" aria-label="Wishlist"><Heart size={18} strokeWidth={1.5} /></a>
             <Link to="/cart" className="relative" aria-label="Bag">
-              <ShoppingBag size={16} strokeWidth={1.5} />
+              <ShoppingBag size={18} strokeWidth={1.5} />
               <span className="absolute -right-2.5 -top-1.5 text-[9px] font-bold">{count}</span>
             </Link>
           </div>
@@ -121,26 +148,24 @@ export function SiteHeader() {
       </div>
 
       <div className="hidden border-b border-[#ececec] px-4 md:block md:px-8">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 overflow-x-auto py-1.5">
-          <div className="flex gap-5">
-            {departmentLinks.map((item) => (
-              <a key={item.href} href={item.href} className="whitespace-nowrap text-[10px] uppercase tracking-[0.12em] text-[#3b3732] hover:text-[#111]">
+        <div className="site-shell flex items-center gap-6 overflow-x-auto py-3">
+          <button
+            type="button"
+            className="shrink-0 text-[10px] font-light uppercase tracking-[0.18em] text-[#535353]"
+          >
+            Pakistan / PKR
+          </button>
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-8">
+            {subCategoryLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="whitespace-nowrap text-[11px] font-light uppercase tracking-[0.18em] text-[#666] transition hover:text-[#111]"
+              >
                 {item.label}
               </a>
             ))}
           </div>
-          <span className="text-[9px] uppercase tracking-[0.12em] text-[#777]">PKR</span>
-        </div>
-        <div className="mx-auto flex max-w-[1200px] gap-5 overflow-x-auto py-1 text-[9px] uppercase tracking-[0.12em] text-[#726d66]">
-          {categoryLinks.map((item, index) => (
-            <a
-              key={item.label}
-              href={index === 0 ? "/shop?cat=new" : item.href}
-              className={`whitespace-nowrap pb-1.5 ${index === 0 ? "border-b border-[#111] font-bold text-[#111]" : "hover:text-[#111]"}`}
-            >
-              {item.label}
-            </a>
-          ))}
         </div>
       </div>
 
@@ -166,7 +191,7 @@ export function SiteHeader() {
               </MobileMenuSection>
 
               <MobileMenuSection title="Garments" open={expanded.featured} onToggle={() => toggleSection("featured")}>
-                {categoryLinks.map((item) => (
+                {subCategoryLinks.map((item) => (
                   <a key={item.label} href={item.href} onClick={closeMenu} className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]">
                     {item.label}
                   </a>

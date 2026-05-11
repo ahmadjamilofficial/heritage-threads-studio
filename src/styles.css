@@ -171,6 +171,22 @@
     font-family: var(--font-sans);
   }
 
+  .site-shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1440px;
+  }
+
+  .section-space {
+    padding-block: 48px;
+  }
+
+  @media (min-width: 768px) {
+    .section-space {
+      padding-block: 64px;
+    }
+  }
+
   .eyebrow {
     font-family: var(--font-sans);
     font-weight: 500;

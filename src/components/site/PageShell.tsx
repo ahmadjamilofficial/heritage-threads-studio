@@ -25,7 +25,7 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-[#ececec] bg-white">
-      <div className="mx-auto grid min-h-[280px] max-w-[1200px] gap-10 px-5 py-14 md:px-8 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="site-shell grid min-h-[280px] gap-10 px-5 py-14 md:px-8 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="flex flex-col justify-end">
           <div className="mb-5 inline-flex items-center gap-3">
             <span className="h-px w-12 bg-[#b38a47]" />

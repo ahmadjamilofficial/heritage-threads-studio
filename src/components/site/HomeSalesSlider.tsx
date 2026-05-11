@@ -55,14 +55,14 @@ export function HomeSalesSlider({
   );
 
   return (
-    <article className="group relative overflow-hidden border border-[#2e2722] bg-[#120f0c]">
+    <article className="group relative overflow-hidden bg-[#120f0c]">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {slides.map((sale) => {
             const dark = sale.bannerTone !== "light";
             return (
               <section key={sale.id} className="relative min-w-0 flex-[0_0_100%]">
-                <div className="relative min-h-[520px] md:min-h-[620px]">
+                <div className="relative min-h-[75dvh] md:min-h-[80dvh]">
                   <img
                     src={sale.bannerImage || fallbackImage}
                     alt={sale.title}
@@ -75,24 +75,24 @@ export function HomeSalesSlider({
                         : "bg-[linear-gradient(90deg,rgba(236,226,212,0.88)_0%,rgba(236,226,212,0.4)_42%,rgba(236,226,212,0.12)_100%)]"
                     }`}
                   />
-                  <div className="relative z-10 flex min-h-[520px] flex-col justify-between px-6 py-7 md:min-h-[620px] md:px-11 md:py-10">
+                  <div className="relative z-10 flex min-h-[75dvh] flex-col justify-center px-6 py-12 md:min-h-[80dvh] md:px-16 md:py-16">
                     <div className={`max-w-[560px] ${dark ? "text-white" : "text-[#171411]"}`}>
-                      <div className={`text-[10px] uppercase tracking-[0.28em] ${dark ? "text-white/65" : "text-[#5a5148]"}`}>Seasonal Campaign</div>
-                      <h1 className="mt-5 max-w-[520px] font-display text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.03em] md:text-7xl">
+                      <div className={`text-[10px] uppercase tracking-[0.32em] ${dark ? "text-white/65" : "text-[#5a5148]"}`}>Seasonal Campaign</div>
+                      <h1 className="mt-6 max-w-[760px] font-sans-jt text-4xl font-bold uppercase leading-[0.95] tracking-[0.22em] md:text-6xl lg:text-7xl">
                         {sale.title}
                       </h1>
-                      <div className="mt-5 flex items-end gap-3">
+                      <div className="mt-6 flex items-end gap-3">
                         <span className="text-6xl font-light leading-none md:text-[7rem]">{sale.discountPercent}%</span>
                         <span className={`pb-2 text-[13px] uppercase tracking-[0.22em] ${dark ? "text-white/72" : "text-[#5a5148]"}`}>Off</span>
                       </div>
-                      <p className={`mt-4 max-w-[470px] text-sm leading-6 md:text-base ${dark ? "text-white/78" : "text-[#3f372f]"}`}>{sale.description}</p>
-                      <p className={`mt-4 max-w-[460px] text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}>
+                      <p className={`mt-5 max-w-[520px] text-sm leading-7 md:text-base ${dark ? "text-white/78" : "text-[#3f372f]"}`}>{sale.description}</p>
+                      <p className={`mt-5 max-w-[460px] text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}>
                         Refined Pakistani menswear for contemporary wardrobes.
                       </p>
-                      <div className={`mt-5 inline-flex border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}>
+                      <div className={`mt-6 inline-flex border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}>
                         {sale.startDate && sale.endDate ? `${sale.startDate} - ${sale.endDate}` : "Available now"}
                       </div>
-                      <div className="mt-5">
+                      <div className="mt-6">
                         <a
                           href={sale.ctaHref || "/shop?sale=1"}
                           className={`inline-flex items-center border px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] transition hover:-translate-y-[1px] ${
@@ -118,20 +118,20 @@ export function HomeSalesSlider({
           <button
             type="button"
             onClick={() => emblaApi?.scrollPrev()}
-            className="absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 rotate-45 items-center justify-center border border-white/30 bg-black/15 text-white backdrop-blur-sm transition hover:bg-white hover:text-[#171411] md:left-6"
+            className="absolute left-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#171411] opacity-0 shadow-[0_16px_40px_-22px_rgba(0,0,0,0.4)] transition duration-200 ease-out group-hover:translate-x-1 group-hover:opacity-100 hover:bg-[#f7f7f7] md:left-4"
             aria-label="Previous sale"
           >
-            <ChevronLeft size={18} strokeWidth={1.7} className="-rotate-45" />
+            <ChevronLeft size={16} strokeWidth={1.7} />
           </button>
           <button
             type="button"
             onClick={() => emblaApi?.scrollNext()}
-            className="absolute right-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 rotate-45 items-center justify-center border border-white/30 bg-black/15 text-white backdrop-blur-sm transition hover:bg-white hover:text-[#171411] md:right-6"
+            className="absolute right-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#171411] opacity-0 shadow-[0_16px_40px_-22px_rgba(0,0,0,0.4)] transition duration-200 ease-out group-hover:-translate-x-1 group-hover:opacity-100 hover:bg-[#f7f7f7] md:right-4"
             aria-label="Next sale"
           >
-            <ChevronRight size={18} strokeWidth={1.7} className="-rotate-45" />
+            <ChevronRight size={16} strokeWidth={1.7} />
           </button>
-          <div className="pointer-events-none absolute bottom-6 left-6 z-20 flex gap-2 md:left-11">
+          <div className="pointer-events-none absolute bottom-8 left-6 z-20 flex gap-2 md:left-16">
             {slides.map((sale, index) => (
               <button
                 key={sale.id}

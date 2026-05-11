@@ -4,7 +4,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#e6e0d8] bg-white">
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-9 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+      <div className="site-shell grid gap-8 px-5 py-12 md:grid-cols-[1.5fr_1fr_1fr_1.2fr] md:px-8">
         <div>
           <BrandLogo className="inline-block" />
           <p className="mt-4 max-w-xs text-[11px] leading-5 text-[#716c64]">
@@ -68,7 +68,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-2 border-t border-[#e6e0d8] px-5 py-3 text-[9px] uppercase tracking-[0.12em] text-[#8a847c] md:flex-row md:items-center md:justify-between">
+      <div className="site-shell flex flex-col gap-2 border-t border-[#e6e0d8] px-5 py-3 text-[9px] uppercase tracking-[0.12em] text-[#8a847c] md:flex-row md:items-center md:justify-between md:px-8">
         <span>2026 Janjua Tailors. All Rights Reserved</span>
         <div className="flex gap-5">
           <Link to="/terms">Terms & Conditions</Link>

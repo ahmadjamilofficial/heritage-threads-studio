@@ -88,10 +88,10 @@ function Home() {
   return (
     <PageShell>
       <div className="bg-white">
-        <section className="mx-auto max-w-[1200px] px-4 pt-4 md:px-5">
+        <section className="w-full">
           <HomeSalesSlider sales={featuredSales} fallbackImage={hero.image} />
-          <div className="border-x border-b border-[#2e2722] bg-[#120f0c] px-6 py-4 md:px-11">
-            <div className="flex flex-wrap gap-2">
+          <div className="site-shell bg-[#120f0c] px-6 py-5 md:px-16">
+            <div className="flex flex-wrap gap-3">
               {categoryLinks.map((item) => (
                 <a
                   key={item.label}
@@ -105,7 +105,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-4 pt-5 md:px-5">
+        <section className="site-shell section-space">
           <div className="border-t border-border pt-3">
             <div className="text-[16px] font-semibold uppercase tracking-[0.03em] text-ink">Shop By Category</div>
           </div>
@@ -121,7 +121,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-4 pt-6 md:px-5">
+        <section className="site-shell section-space">
           <Link
             to="/product/$slug"
             params={{ slug: liveProducts[1]?.slug ?? products[1].slug }}
@@ -143,7 +143,7 @@ function Home() {
           </Link>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-4 pt-5 md:px-5">
+        <section className="site-shell section-space">
           <div className="flex items-center justify-between border-t border-border pt-3">
             <div className="text-[16px] font-semibold uppercase tracking-[0.03em] text-ink">Trending</div>
             <a href="/shop" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone hover:text-ink">
@@ -192,10 +192,10 @@ function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-4 pt-6 md:px-5">
+        <section className="site-shell section-space">
           <div className="grid gap-px bg-border md:grid-cols-2">
             {splitFeature.map((item) => (
-            <a key={item.title} href={item.href} className="group relative min-h-[300px] overflow-hidden bg-white md:min-h-[430px]">
+              <a key={item.title} href={item.href} className="group relative min-h-[300px] overflow-hidden bg-white md:min-h-[430px]">
                 <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,29,26,0.05)_0%,rgba(31,29,26,0.54)_100%)]" />
                 <div className="absolute bottom-0 left-0 p-4 text-white md:p-6">
@@ -220,7 +220,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1200px] px-4 py-6 md:px-5 md:py-8">
+        <section className="site-shell section-space">
           <div className="relative overflow-hidden border border-border">
             <img src={locatorImage} alt="Store locator" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.78)_100%)]" />

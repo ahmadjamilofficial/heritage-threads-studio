@@ -10,14 +10,14 @@ export function BrandLogo({ compact = false, className = "" }: BrandLogoProps) {
   if (compact) {
     return (
       <Link to="/" className={`inline-flex items-center ${className}`.trim()}>
-        <img src={logoUrl} alt="Janjua Tailors and Suiting" className="h-auto w-[116px] max-w-full sm:w-[146px]" />
+        <img src={logoUrl} alt="Janjua Tailors and Suiting" className="h-auto w-[148px] max-w-full sm:w-[196px]" />
       </Link>
     );
   }
 
   return (
     <Link to="/" className={className}>
-      <img src={logoUrl} alt="Janjua Tailors and Suiting" className="h-auto w-[188px] max-w-full" />
+      <img src={logoUrl} alt="Janjua Tailors and Suiting" className="h-auto w-[220px] max-w-full md:w-[252px]" />
     </Link>
   );
 }
