@@ -102,13 +102,13 @@ export function SiteHeader() {
             <span className="text-[10px] uppercase tracking-[0.16em]">Menu</span>
           </button>
 
-          <div className="hidden md:flex md:min-h-[70px] md:items-center md:gap-8 md:text-[10px] md:font-light md:uppercase md:tracking-[0.16em] md:text-[#4f4f4f]">
+          <div className="hidden md:flex md:min-h-[72px] md:items-center md:gap-8 md:text-[10px] md:font-light md:uppercase md:tracking-[0.16em] md:text-[#4f4f4f]">
             <a href={accountHref} className="transition hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
             <a href="/track" className="transition hover:text-[#111]">Tracking</a>
             <a href="/bespoke" className="transition hover:text-[#111]">Gifting</a>
           </div>
 
-          <nav className="hidden md:flex md:min-h-[70px] md:items-center md:justify-end md:gap-10">
+          <nav className="hidden md:flex md:min-h-[72px] md:items-center md:justify-end md:gap-10">
             {leftDepartments.map((item) => (
               <a
                 key={item.href}
@@ -120,11 +120,11 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="min-w-0 px-2 py-2 text-center md:py-1.5">
+          <div className="min-w-0 px-2 py-2 text-center md:py-3">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <nav className="hidden md:flex md:min-h-[70px] md:items-center md:gap-10">
+          <nav className="hidden md:flex md:min-h-[72px] md:items-center md:gap-10">
             {rightDepartments.map((item) => (
               <a
                 key={item.href}
@@ -136,7 +136,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] md:min-h-[70px] md:gap-5">
+          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] md:min-h-[72px] md:gap-5">
             <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
             <a href="/account" aria-label="Wishlist"><Heart size={18} strokeWidth={1.5} /></a>
             <Link to="/cart" className="relative" aria-label="Bag">
@@ -148,7 +148,7 @@ export function SiteHeader() {
       </div>
 
       <div className="hidden border-b border-[#ececec] px-4 md:block md:px-8">
-        <div className="site-shell flex items-center gap-6 overflow-x-auto py-3">
+        <div className="site-shell flex items-center gap-6 overflow-x-auto py-3.5">
           <button
             type="button"
             className="shrink-0 text-[10px] font-light uppercase tracking-[0.18em] text-[#535353]"

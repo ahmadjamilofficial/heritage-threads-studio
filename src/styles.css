@@ -52,6 +52,10 @@
 
 :root {
   --radius: 0;
+  --site-header-topbar: 48px;
+  --site-header-main: 120px;
+  --site-header-subnav: 58px;
+  --site-header-total: calc(var(--site-header-topbar) + var(--site-header-main) + var(--site-header-subnav));
   --ink: oklch(0.16 0.012 60);
   --parchment: oklch(0.992 0.002 85);
   --ivory: oklch(1 0 0);
@@ -175,6 +179,19 @@
     margin-inline: auto;
     width: 100%;
     max-width: 1440px;
+  }
+
+  .hero-frame {
+    height: calc(100dvh - var(--site-header-total));
+    min-height: 540px;
+    max-height: 760px;
+  }
+
+  @media (max-width: 1023px) {
+    .hero-frame {
+      height: min(72dvh, 680px);
+      min-height: 480px;
+    }
   }
 
   .section-space {
