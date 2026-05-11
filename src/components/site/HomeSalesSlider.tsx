@@ -62,7 +62,7 @@ export function HomeSalesSlider({
             const dark = sale.bannerTone !== "light";
             return (
               <section key={sale.id} className="relative min-w-0 flex-[0_0_100%]">
-                <div className="relative min-h-[75dvh] md:min-h-[80dvh]">
+                <div className="relative min-h-[68dvh] md:min-h-[72dvh]">
                   <img
                     src={sale.bannerImage || fallbackImage}
                     alt={sale.title}
@@ -75,24 +75,24 @@ export function HomeSalesSlider({
                         : "bg-[linear-gradient(90deg,rgba(236,226,212,0.88)_0%,rgba(236,226,212,0.4)_42%,rgba(236,226,212,0.12)_100%)]"
                     }`}
                   />
-                  <div className="relative z-10 flex min-h-[75dvh] flex-col justify-center px-6 py-12 md:min-h-[80dvh] md:px-16 md:py-16">
-                    <div className={`max-w-[560px] ${dark ? "text-white" : "text-[#171411]"}`}>
+                  <div className="relative z-10 flex min-h-[68dvh] flex-col justify-end px-6 py-8 md:min-h-[72dvh] md:px-18 md:py-12">
+                    <div className={`max-w-[520px] ${dark ? "text-white" : "text-[#171411]"}`}>
                       <div className={`text-[10px] uppercase tracking-[0.32em] ${dark ? "text-white/65" : "text-[#5a5148]"}`}>Seasonal Campaign</div>
-                      <h1 className="mt-6 max-w-[760px] font-sans-jt text-4xl font-bold uppercase leading-[0.95] tracking-[0.22em] md:text-6xl lg:text-7xl">
+                      <h1 className="mt-5 max-w-[480px] font-sans-jt text-[3.2rem] font-bold uppercase leading-[0.9] tracking-[0.14em] md:text-[4.35rem] lg:text-[5rem]">
                         {sale.title}
                       </h1>
-                      <div className="mt-6 flex items-end gap-3">
-                        <span className="text-6xl font-light leading-none md:text-[7rem]">{sale.discountPercent}%</span>
+                      <div className="mt-5 flex items-end gap-3">
+                        <span className="text-5xl font-light leading-none md:text-[5.5rem]">{sale.discountPercent}%</span>
                         <span className={`pb-2 text-[13px] uppercase tracking-[0.22em] ${dark ? "text-white/72" : "text-[#5a5148]"}`}>Off</span>
                       </div>
-                      <p className={`mt-5 max-w-[520px] text-sm leading-7 md:text-base ${dark ? "text-white/78" : "text-[#3f372f]"}`}>{sale.description}</p>
-                      <p className={`mt-5 max-w-[460px] text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}>
+                      <p className={`mt-4 max-w-[420px] text-sm leading-6 md:text-[15px] ${dark ? "text-white/78" : "text-[#3f372f]"}`}>{sale.description}</p>
+                      <p className={`mt-4 max-w-[420px] text-[10px] uppercase tracking-[0.16em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}>
                         Refined Pakistani menswear for contemporary wardrobes.
                       </p>
-                      <div className={`mt-6 inline-flex border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}>
+                      <div className={`mt-5 inline-flex border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}>
                         {sale.startDate && sale.endDate ? `${sale.startDate} - ${sale.endDate}` : "Available now"}
                       </div>
-                      <div className="mt-6">
+                      <div className="mt-5">
                         <a
                           href={sale.ctaHref || "/shop?sale=1"}
                           className={`inline-flex items-center border px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] transition hover:-translate-y-[1px] ${

@@ -4,9 +4,9 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#e6e0d8] bg-white">
-      <div className="site-shell grid gap-8 px-5 py-12 md:grid-cols-[1.5fr_1fr_1fr_1.2fr] md:px-8">
+      <div className="site-shell grid gap-8 px-5 py-10 md:grid-cols-2 md:px-8 xl:grid-cols-[1.25fr_1fr_1fr_1.1fr]">
         <div>
-          <BrandLogo className="inline-block" />
+          <BrandLogo compact className="inline-block" />
           <p className="mt-4 max-w-xs text-[11px] leading-5 text-[#716c64]">
             Janjua Tailors designs menswear rooted in Pakistani tailoring, from ceremonial silhouettes to premium shirts, polos, suiting, and customized stitching.
           </p>

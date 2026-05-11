@@ -178,12 +178,12 @@
   }
 
   .section-space {
-    padding-block: 48px;
+    padding-block: 28px;
   }
 
   @media (min-width: 768px) {
     .section-space {
-      padding-block: 64px;
+      padding-block: 40px;
     }
   }
 

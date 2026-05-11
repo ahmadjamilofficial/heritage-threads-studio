@@ -90,7 +90,7 @@ function Home() {
       <div className="bg-white">
         <section className="w-full">
           <HomeSalesSlider sales={featuredSales} fallbackImage={hero.image} />
-          <div className="site-shell bg-[#120f0c] px-6 py-5 md:px-16">
+          <div className="site-shell bg-[#120f0c] px-4 py-4 md:px-6 lg:px-10">
             <div className="flex flex-wrap gap-3">
               {categoryLinks.map((item) => (
                 <a
@@ -105,7 +105,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="site-shell section-space">
+        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
           <div className="border-t border-border pt-3">
             <div className="text-[16px] font-semibold uppercase tracking-[0.03em] text-ink">Shop By Category</div>
           </div>
@@ -121,7 +121,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="site-shell section-space">
+        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
           <Link
             to="/product/$slug"
             params={{ slug: liveProducts[1]?.slug ?? products[1].slug }}
@@ -143,7 +143,7 @@ function Home() {
           </Link>
         </section>
 
-        <section className="site-shell section-space">
+        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
           <div className="flex items-center justify-between border-t border-border pt-3">
             <div className="text-[16px] font-semibold uppercase tracking-[0.03em] text-ink">Trending</div>
             <a href="/shop" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone hover:text-ink">
@@ -192,7 +192,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="site-shell section-space">
+        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
           <div className="grid gap-px bg-border md:grid-cols-2">
             {splitFeature.map((item) => (
               <a key={item.title} href={item.href} className="group relative min-h-[300px] overflow-hidden bg-white md:min-h-[430px]">
@@ -220,7 +220,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="site-shell section-space">
+        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
           <div className="relative overflow-hidden border border-border">
             <img src={locatorImage} alt="Store locator" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.78)_100%)]" />
