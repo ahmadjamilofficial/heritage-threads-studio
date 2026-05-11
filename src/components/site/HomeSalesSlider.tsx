@@ -118,7 +118,7 @@ export function HomeSalesSlider({
           <button
             type="button"
             onClick={() => emblaApi?.scrollPrev()}
-            className="absolute left-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#171411] opacity-0 shadow-[0_16px_40px_-22px_rgba(0,0,0,0.4)] transition duration-200 ease-out group-hover:translate-x-1 group-hover:opacity-100 hover:bg-[#f7f7f7] md:left-4"
+            className="absolute left-5 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#171411] opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-200 ease-out group-hover:opacity-100 hover:scale-105 hover:bg-white md:left-5"
             aria-label="Previous sale"
           >
             <ChevronLeft size={16} strokeWidth={1.7} />
@@ -126,7 +126,7 @@ export function HomeSalesSlider({
           <button
             type="button"
             onClick={() => emblaApi?.scrollNext()}
-            className="absolute right-4 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#171411] opacity-0 shadow-[0_16px_40px_-22px_rgba(0,0,0,0.4)] transition duration-200 ease-out group-hover:-translate-x-1 group-hover:opacity-100 hover:bg-[#f7f7f7] md:right-4"
+            className="absolute right-5 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#171411] opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-200 ease-out group-hover:opacity-100 hover:scale-105 hover:bg-white md:right-5"
             aria-label="Next sale"
           >
             <ChevronRight size={16} strokeWidth={1.7} />

@@ -75,8 +75,8 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="border-b border-[#e7e7e7] bg-[#f5f5f5] px-4 md:px-8">
-        <div className="site-shell flex h-9 items-center justify-center text-center text-[10px] tracking-[0.06em] text-[#4d4d4d]">
+      <div className="border-b border-[#e0e0e0] bg-[#f5f5f5] px-4 md:px-8">
+        <div className="site-shell flex h-10 items-center justify-center text-center text-[10.5px] tracking-[0.07em] text-[#4d4d4d]">
           <span>
             {latestSale
               ? `${latestSale.title} ${latestSale.discountPercent}% Off`
@@ -89,7 +89,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-[#ececec] px-4 py-3 md:px-8 md:py-0">
+      <div className="border-b border-[#ececec] px-4 py-4 md:px-8 md:py-0">
         <div className="site-shell grid grid-cols-[92px_minmax(0,1fr)_92px] items-center gap-2 md:grid-cols-[1.05fr_1fr_auto_1fr_1.05fr] md:gap-6">
           <button
             type="button"
@@ -102,13 +102,13 @@ export function SiteHeader() {
             <span className="text-[10px] uppercase tracking-[0.16em]">Menu</span>
           </button>
 
-          <div className="hidden md:flex md:min-h-[88px] md:items-center md:gap-5 md:text-[10px] md:font-light md:uppercase md:tracking-[0.18em] md:text-[#4f4f4f]">
+          <div className="hidden md:flex md:min-h-[96px] md:items-center md:gap-5 md:text-[10px] md:font-light md:uppercase md:tracking-[0.18em] md:text-[#4f4f4f]">
             <a href={accountHref} className="transition hover:text-[#111]">{user ? "Account" : "Sign In"}</a>
             <a href="/track" className="transition hover:text-[#111]">Tracking</a>
             <a href="/bespoke" className="transition hover:text-[#111]">Gifting</a>
           </div>
 
-          <nav className="hidden md:flex md:min-h-[88px] md:items-center md:justify-end md:gap-7">
+          <nav className="hidden md:flex md:min-h-[96px] md:items-center md:justify-end md:gap-7">
             {leftDepartments.map((item) => (
               <a
                 key={item.href}
@@ -120,11 +120,11 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="min-w-0 px-2 py-2 text-center md:py-5">
+          <div className="min-w-0 px-2 py-3 text-center md:py-6">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <nav className="hidden md:flex md:min-h-[88px] md:items-center md:gap-7">
+          <nav className="hidden md:flex md:min-h-[96px] md:items-center md:gap-7">
             {rightDepartments.map((item) => (
               <a
                 key={item.href}
@@ -136,7 +136,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] md:min-h-[88px] md:gap-4">
+          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] md:min-h-[96px] md:gap-4">
             <Link to="/shop" aria-label="Search"><Search size={18} strokeWidth={1.5} /></Link>
             <a href="/account" aria-label="Wishlist"><Heart size={18} strokeWidth={1.5} /></a>
             <Link to="/cart" className="relative" aria-label="Bag">
@@ -148,7 +148,7 @@ export function SiteHeader() {
       </div>
 
       <div className="hidden border-b border-[#ececec] px-4 md:block md:px-8">
-        <div className="site-shell flex items-center gap-6 overflow-x-auto py-3">
+        <div className="site-shell flex items-center gap-6 overflow-x-auto py-3.5">
           <button
             type="button"
             className="shrink-0 text-[10px] font-light uppercase tracking-[0.18em] text-[#535353]"
