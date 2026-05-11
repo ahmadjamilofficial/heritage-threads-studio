@@ -16,7 +16,7 @@ function ShopPage() {
   const [allSales, setAllSales] = useState<SiteSale[]>([]);
 
   useEffect(() => {
-    setAllProducts(readCatalogProducts());
+    setAllProducts(readCatalogProducts().filter((product) => product.status !== "Draft" && product.status !== "Scheduled"));
     setAllCollections(readCatalogCollections().filter((collection) => collection.active));
     setAllSales(readCatalogSales().filter((sale) => sale.active));
   }, []);

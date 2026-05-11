@@ -262,6 +262,7 @@ export type Database = {
         Row: {
           active: boolean
           category_id: string | null
+          collection_name: string | null
           created_at: string
           description: string | null
           fabric: string | null
@@ -272,12 +273,15 @@ export type Database = {
           name: string
           price: number
           sale_price: number | null
+          sizes: string[]
           slug: string
+          status: Database["public"]["Enums"]["product_publish_status"]
           updated_at: string
         }
         Insert: {
           active?: boolean
           category_id?: string | null
+          collection_name?: string | null
           created_at?: string
           description?: string | null
           fabric?: string | null
@@ -288,12 +292,15 @@ export type Database = {
           name: string
           price: number
           sale_price?: number | null
+          sizes?: string[]
           slug: string
+          status?: Database["public"]["Enums"]["product_publish_status"]
           updated_at?: string
         }
         Update: {
           active?: boolean
           category_id?: string | null
+          collection_name?: string | null
           created_at?: string
           description?: string | null
           fabric?: string | null
@@ -304,7 +311,9 @@ export type Database = {
           name?: string
           price?: number
           sale_price?: number | null
+          sizes?: string[]
           slug?: string
+          status?: Database["public"]["Enums"]["product_publish_status"]
           updated_at?: string
         }
         Relationships: [
@@ -425,6 +434,7 @@ export type Database = {
         | "out_for_delivery"
         | "delivered"
         | "cancelled"
+      product_publish_status: "draft" | "published" | "scheduled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -563,6 +573,7 @@ export const Constants = {
         "delivered",
         "cancelled",
       ],
+      product_publish_status: ["draft", "published", "scheduled"],
     },
   },
 } as const

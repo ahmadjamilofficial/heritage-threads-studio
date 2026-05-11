@@ -20,7 +20,7 @@ function CollectionPage() {
 
   useEffect(() => {
     setCollections(readCatalogCollections().filter((item) => item.active));
-    setProducts(readCatalogProducts());
+    setProducts(readCatalogProducts().filter((product) => product.status !== "Draft" && product.status !== "Scheduled"));
   }, []);
 
   const collection = useMemo(

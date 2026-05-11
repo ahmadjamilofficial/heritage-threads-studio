@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Truck } from "lucide-react";
+import { SizeChart } from "@/components/commerce/SizeChart";
 import { PageShell } from "@/components/site/PageShell";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useCart } from "@/contexts/CartContext";
 import { formatPKR } from "@/lib/constants";
 import { readCatalogProducts } from "@/lib/catalog-store";
@@ -24,9 +26,10 @@ function ProductDetailPage() {
   const [shade, setShade] = useState("");
   const [customization, setCustomization] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   useEffect(() => {
-    setProducts(readCatalogProducts());
+    setProducts(readCatalogProducts().filter((product) => product.status !== "Draft" && product.status !== "Scheduled"));
   }, []);
 
   const product = useMemo(() => products.find((item) => item.slug === slug), [products, slug]);
@@ -90,7 +93,27 @@ function ProductDetailPage() {
 
           <div className="mt-10 grid gap-7">
             <div>
-              <label className="mb-3 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#5d594f]">Standard sizes</label>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <label className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#5d594f]">Standard sizes</label>
+                <Dialog open={sizeGuideOpen} onOpenChange={setSizeGuideOpen}>
+                  <DialogTrigger asChild>
+                    <button
+                      type="button"
+                      className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8b6f42] underline underline-offset-4 transition hover:text-[#1f1d1a]"
+                    >
+                      Size Guide
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="max-h-[85vh] max-w-[960px] overflow-y-auto border-[#d8d1c8] bg-[#fdfbf8] p-0">
+                    <DialogHeader className="border-b border-[#e6e0d8] px-6 py-5">
+                      <DialogTitle className="font-display text-2xl font-semibold text-[#1f1d1a]">Size Guide</DialogTitle>
+                    </DialogHeader>
+                    <div className="px-6 py-6">
+                      <SizeChart defaultCategory={product.category} compact />
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </div>
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((size) => (
                   <button

@@ -19,6 +19,7 @@ export type SiteProduct = {
   slug: string;
   name: string;
   category: string;
+  status?: "Draft" | "Published" | "Scheduled";
   collectionSlugs?: string[];
   fabric: string;
   price: number;
@@ -129,6 +130,13 @@ export const categories: SiteCategory[] = [
     description: "Tailored formal trousers finished for ceremony, suiting, and everyday office dressing.",
     image: catShalwar,
   },
+  {
+    slug: "waistcoats",
+    name: "Waistcoats",
+    countLabel: "18 Styles",
+    description: "Layering waistcoats cut for wedding programs, suiting sets, and refined standalone eastern styling.",
+    image: catSuits,
+  },
 ];
 
 export const products: SiteProduct[] = [
@@ -137,6 +145,7 @@ export const products: SiteProduct[] = [
     slug: "midnight-ceremony-sherwani",
     name: "Midnight Ceremony Sherwani",
     category: "sherwanis",
+    status: "Published",
     collectionSlugs: ["festive-edit", "wedding-house"],
     fabric: "Jamawar with hand-finished facing",
     price: 48500,
@@ -154,6 +163,7 @@ export const products: SiteProduct[] = [
     slug: "qasab-wedding-suit",
     name: "Qasab Wedding Suit",
     category: "suits",
+    status: "Published",
     collectionSlugs: ["wedding-house", "minimal-line"],
     fabric: "Superfine blended suiting",
     price: 32900,
@@ -170,6 +180,7 @@ export const products: SiteProduct[] = [
     slug: "cantt-formal-dress-shirt",
     name: "Cantt Formal Dress Shirt",
     category: "dress-shirts",
+    status: "Published",
     collectionSlugs: ["office-core"],
     fabric: "Premium cotton poplin",
     price: 8900,
@@ -186,6 +197,7 @@ export const products: SiteProduct[] = [
     slug: "heritage-tailored-dress-pant",
     name: "Heritage Tailored Dress Pant",
     category: "dress-pants",
+    status: "Published",
     collectionSlugs: ["office-core", "minimal-line"],
     fabric: "Blended suiting trouser cloth",
     price: 12800,
@@ -201,6 +213,7 @@ export const products: SiteProduct[] = [
     slug: "atelier-unstitched-volume-07",
     name: "Atelier Unstitched Volume 07",
     category: "unstitched",
+    status: "Published",
     collectionSlugs: ["summer-light"],
     fabric: "Signature wash and wear",
     price: 6400,
@@ -216,6 +229,7 @@ export const products: SiteProduct[] = [
     slug: "saddar-signature-kurta",
     name: "Saddar Signature Kurta",
     category: "kurta",
+    status: "Published",
     collectionSlugs: ["summer-light"],
     fabric: "Summer cotton",
     price: 11200,
@@ -404,6 +418,7 @@ export const accountHighlights = [
 
 export const adminModules = [
   { label: "Products", href: "/admin/products", note: "Catalog, pricing, variants, imagery" },
+  { label: "Bulk Upload", href: "/admin/bulk-upload", note: "High-volume product image ingestion and catalog creation" },
   { label: "Pages", href: "/admin/collections", note: "Navbar entries, landing pages, product grouping, page imagery" },
   { label: "Orders", href: "/admin/orders", note: "Phase management, packing, delivery readiness" },
   { label: "Sales", href: "/admin/sales", note: "Campaign windows, banner messaging, discount discipline" },

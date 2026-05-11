@@ -14,6 +14,7 @@ import { Route as TrackRouteImport } from './routes/track'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StoresRouteImport } from './routes/stores'
 import { Route as SizingRouteImport } from './routes/sizing'
+import { Route as SizeGuideRouteImport } from './routes/size-guide'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as ReturnsRouteImport } from './routes/returns'
@@ -35,6 +36,7 @@ import { Route as AdminSalesRouteImport } from './routes/admin.sales'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminCollectionsRouteImport } from './routes/admin.collections'
+import { Route as AdminBulkUploadRouteImport } from './routes/admin.bulk-upload'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 
 const VisionRoute = VisionRouteImport.update({
@@ -60,6 +62,11 @@ const StoresRoute = StoresRouteImport.update({
 const SizingRoute = SizingRouteImport.update({
   id: '/sizing',
   path: '/sizing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SizeGuideRoute = SizeGuideRouteImport.update({
+  id: '/size-guide',
+  path: '/size-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -167,6 +174,11 @@ const AdminCollectionsRoute = AdminCollectionsRouteImport.update({
   path: '/collections',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminBulkUploadRoute = AdminBulkUploadRouteImport.update({
+  id: '/bulk-upload',
+  path: '/bulk-upload',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminArticlesRoute = AdminArticlesRouteImport.update({
   id: '/articles',
   path: '/articles',
@@ -189,12 +201,14 @@ export interface FileRoutesByFullPath {
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
+  '/size-guide': typeof SizeGuideRoute
   '/sizing': typeof SizingRoute
   '/stores': typeof StoresRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
@@ -218,12 +232,14 @@ export interface FileRoutesByTo {
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
+  '/size-guide': typeof SizeGuideRoute
   '/sizing': typeof SizingRoute
   '/stores': typeof StoresRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
@@ -248,12 +264,14 @@ export interface FileRoutesById {
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
   '/shop': typeof ShopRoute
+  '/size-guide': typeof SizeGuideRoute
   '/sizing': typeof SizingRoute
   '/stores': typeof StoresRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
@@ -279,12 +297,14 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shipping'
     | '/shop'
+    | '/size-guide'
     | '/sizing'
     | '/stores'
     | '/terms'
     | '/track'
     | '/vision'
     | '/admin/articles'
+    | '/admin/bulk-upload'
     | '/admin/collections'
     | '/admin/orders'
     | '/admin/products'
@@ -308,12 +328,14 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shipping'
     | '/shop'
+    | '/size-guide'
     | '/sizing'
     | '/stores'
     | '/terms'
     | '/track'
     | '/vision'
     | '/admin/articles'
+    | '/admin/bulk-upload'
     | '/admin/collections'
     | '/admin/orders'
     | '/admin/products'
@@ -337,12 +359,14 @@ export interface FileRouteTypes {
     | '/returns'
     | '/shipping'
     | '/shop'
+    | '/size-guide'
     | '/sizing'
     | '/stores'
     | '/terms'
     | '/track'
     | '/vision'
     | '/admin/articles'
+    | '/admin/bulk-upload'
     | '/admin/collections'
     | '/admin/orders'
     | '/admin/products'
@@ -367,6 +391,7 @@ export interface RootRouteChildren {
   ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
   ShopRoute: typeof ShopRoute
+  SizeGuideRoute: typeof SizeGuideRoute
   SizingRoute: typeof SizingRoute
   StoresRoute: typeof StoresRoute
   TermsRoute: typeof TermsRoute
@@ -411,6 +436,13 @@ declare module '@tanstack/react-router' {
       path: '/sizing'
       fullPath: '/sizing'
       preLoaderRoute: typeof SizingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/size-guide': {
+      id: '/size-guide'
+      path: '/size-guide'
+      fullPath: '/size-guide'
+      preLoaderRoute: typeof SizeGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -560,6 +592,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCollectionsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/bulk-upload': {
+      id: '/admin/bulk-upload'
+      path: '/bulk-upload'
+      fullPath: '/admin/bulk-upload'
+      preLoaderRoute: typeof AdminBulkUploadRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/articles': {
       id: '/admin/articles'
       path: '/articles'
@@ -572,6 +611,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminArticlesRoute: typeof AdminArticlesRoute
+  AdminBulkUploadRoute: typeof AdminBulkUploadRoute
   AdminCollectionsRoute: typeof AdminCollectionsRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminProductsRoute: typeof AdminProductsRoute
@@ -580,6 +620,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminArticlesRoute: AdminArticlesRoute,
+  AdminBulkUploadRoute: AdminBulkUploadRoute,
   AdminCollectionsRoute: AdminCollectionsRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminProductsRoute: AdminProductsRoute,
@@ -604,6 +645,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
   ShopRoute: ShopRoute,
+  SizeGuideRoute: SizeGuideRoute,
   SizingRoute: SizingRoute,
   StoresRoute: StoresRoute,
   TermsRoute: TermsRoute,

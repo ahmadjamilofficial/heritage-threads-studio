@@ -22,7 +22,7 @@ function Home() {
   const [liveSales, setLiveSales] = useState<SiteSale[]>([]);
 
   useEffect(() => {
-    setLiveProducts(readCatalogProducts());
+    setLiveProducts(readCatalogProducts().filter((product) => product.status !== "Draft" && product.status !== "Scheduled"));
     setLiveCollections(
       readCatalogCollections()
         .filter((item) => item.active)

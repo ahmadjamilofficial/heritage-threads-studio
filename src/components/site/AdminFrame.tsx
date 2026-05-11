@@ -6,6 +6,7 @@ import {
   BookOpen,
   Boxes,
   FolderKanban,
+  Images,
   LayoutGrid,
   Menu,
   PanelLeftClose,
@@ -70,6 +71,7 @@ export function AdminFrame({
   const navItems = [
     { label: "Dashboard", href: "/admin", icon: LayoutGrid, count: undefined },
     { label: "Products", href: "/admin/products", icon: Package, count: counts.products },
+    { label: "Bulk Upload", href: "/admin/bulk-upload", icon: Images, count: undefined },
     { label: "Pages", href: "/admin/collections", icon: FolderKanban, count: counts.collections },
     { label: "Orders", href: "/admin/orders", icon: ReceiptText, count: counts.orders },
     { label: "Sales", href: "/admin/sales", icon: Tags, count: counts.sales },

@@ -31,10 +31,11 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#111]">Client Services</div>
+          <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#111]">Help</div>
           {[
             { label: "Shipping Policy", to: "/shipping" as const },
             { label: "Returns & Exchanges", to: "/returns" as const },
+            { label: "Size Guide", to: "/size-guide" as const },
             { label: "Track My Order", to: "/track" as const },
             { label: "Store Locator", to: "/stores" as const },
             { label: "Bespoke Tailoring", to: "/bespoke" as const },

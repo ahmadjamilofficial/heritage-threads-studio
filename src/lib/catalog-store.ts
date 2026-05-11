@@ -64,12 +64,33 @@ function normalizeCatalogCollection(item: Partial<SiteCollection>): SiteCollecti
   };
 }
 
+function normalizeCatalogProduct(item: Partial<SiteProduct>): SiteProduct {
+  return {
+    id: item.id ?? makeId("product"),
+    slug: item.slug ?? "",
+    name: item.name ?? "",
+    category: item.category ?? "",
+    status: item.status ?? "Published",
+    collectionSlugs: item.collectionSlugs ?? [],
+    fabric: item.fabric ?? "",
+    price: item.price ?? 0,
+    salePrice: item.salePrice,
+    image: item.image ?? "",
+    gallery: item.gallery ?? [],
+    badge: item.badge ?? "",
+    description: item.description ?? "",
+    sizes: item.sizes ?? [],
+    colors: item.colors ?? [],
+    customizationLabel: item.customizationLabel ?? "",
+  };
+}
+
 export function readCatalogProducts(): SiteProduct[] {
-  return safeRead(PRODUCTS_KEY, products);
+  return safeRead(PRODUCTS_KEY, products).map(normalizeCatalogProduct);
 }
 
 export function writeCatalogProducts(next: SiteProduct[]) {
-  safeWrite(PRODUCTS_KEY, next);
+  safeWrite(PRODUCTS_KEY, next.map(normalizeCatalogProduct));
 }
 
 export function readCatalogCollections(): SiteCollection[] {

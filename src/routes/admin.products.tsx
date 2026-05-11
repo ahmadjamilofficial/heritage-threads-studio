@@ -42,6 +42,7 @@ function AdminProductsPage() {
     slug: "",
     name: "",
     category: categories[0]?.slug ?? "suits",
+    status: "Published",
     collectionSlugs: [],
     fabric: "",
     price: 0,
@@ -106,6 +107,7 @@ function AdminProductsPage() {
       slug: "",
       name: "",
       category: categories[0]?.slug ?? "suits",
+      status: "Published",
       collectionSlugs: [],
       fabric: "",
       price: 0,
@@ -267,6 +269,18 @@ function AdminProductsPage() {
                   onChange={(e) => setForm({ ...form, customizationLabel: e.target.value })}
                 />
               </AdminField>
+              <AdminField label="Status">
+                <AdminSelect
+                  value={form.status ?? "Published"}
+                  onChange={(e) => setForm({ ...form, status: e.target.value as SiteProduct["status"] })}
+                >
+                  <option value="Published">Published</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Scheduled">Scheduled</option>
+                </AdminSelect>
+              </AdminField>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
               <AdminField label="Badge">
                 <AdminInput value={form.badge ?? ""} onChange={(e) => setForm({ ...form, badge: e.target.value })} />
               </AdminField>
@@ -332,7 +346,9 @@ function AdminProductsPage() {
                             .join(", ") || "None"}
                         </td>
                         <td className="border-b border-[#e8e2d9] px-4 py-3">
-                          <AdminBadge tone={product.badge ? "warning" : "success"}>{product.badge || "Active"}</AdminBadge>
+                          <AdminBadge tone={product.status === "Published" ? "success" : product.status === "Scheduled" ? "info" : "warning"}>
+                            {product.status ?? "Published"}
+                          </AdminBadge>
                         </td>
                         <td className="border-b border-[#e8e2d9] px-4 py-3">
                           <div className="flex flex-wrap gap-2">
