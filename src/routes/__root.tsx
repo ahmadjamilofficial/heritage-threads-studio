@@ -2,8 +2,10 @@ import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-r
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
+import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CartProvider } from "@/contexts/CartContext";
+import { buildCanonicalLink, buildOrganizationSchema, buildRobotsContent, toAbsoluteUrl } from "@/lib/seo";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFound() {
@@ -27,14 +29,27 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Janjua Tailors and Suiting | Bespoke Menswear Since 1978" },
       { name: "description", content: "Master tailoring from GT road, gondawala chowk, Gujranwala. Hand-crafted suits, sherwanis, shalwar kameez, and kurta made on demand." },
+      { name: "robots", content: buildRobotsContent(true) },
       { property: "og:title", content: "Janjua Tailors and Suiting" },
       { property: "og:description", content: "Bespoke menswear, hand-stitched on GT road, gondawala chowk, Gujranwala since 1978." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Janjua Tailors and Suiting" },
+      ...(toAbsoluteUrl("/")
+        ? [
+            { property: "og:url", content: toAbsoluteUrl("/") },
+            { property: "og:image", content: toAbsoluteUrl("/janjua%20tailors%20vc.JPG.jpeg") },
+            { name: "twitter:image", content: toAbsoluteUrl("/janjua%20tailors%20vc.JPG.jpeg") },
+          ]
+        : []),
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Janjua Tailors and Suiting" },
+      { name: "twitter:description", content: "Bespoke menswear, hand-stitched on GT road, gondawala chowk, Gujranwala since 1978." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon-white-button.svg" },
       { rel: "apple-touch-icon", href: "/favicon-white-button.svg" },
+      ...(buildCanonicalLink("/") ? [buildCanonicalLink("/")!] : []),
     ],
   }),
   shellComponent: RootShell,
@@ -63,6 +78,7 @@ function RootComponent() {
     <QueryClientProvider client={qc}>
       <AuthProvider>
         <CartProvider>
+          <SeoJsonLd data={buildOrganizationSchema()} />
           <Outlet />
           <Toaster />
         </CartProvider>

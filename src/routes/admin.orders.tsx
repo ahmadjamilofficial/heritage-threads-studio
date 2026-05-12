@@ -11,10 +11,16 @@ import {
 } from "@/components/site/AdminFrame";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { formatPKR } from "@/lib/constants";
+import { buildRobotsContent } from "@/lib/seo";
 import { deleteStoredOrder, readStoredOrders, updateStoredOrder, type StoredOrder } from "@/lib/order-store";
 
 export const Route = createFileRoute("/admin/orders")({
-  head: () => ({ meta: [{ title: "Admin Orders | Janjua Tailors" }] }),
+  head: () => ({
+    meta: [
+      { title: "Admin Orders | Janjua Tailors" },
+      { name: "robots", content: buildRobotsContent(false) },
+    ],
+  }),
   component: AdminOrdersPage,
 });
 
@@ -62,6 +68,7 @@ function AdminOrdersPage() {
                 <th className="border-b border-[#e8e2d9] px-4 py-3">Items</th>
                 <th className="border-b border-[#e8e2d9] px-4 py-3">Total</th>
                 <th className="border-b border-[#e8e2d9] px-4 py-3">Phase</th>
+                <th className="border-b border-[#e8e2d9] px-4 py-3">Tracking</th>
                 <th className="border-b border-[#e8e2d9] px-4 py-3">Actions</th>
               </tr>
             </thead>
@@ -119,6 +126,14 @@ function AdminOrdersPage() {
                       </AdminSelect>
                     </td>
                     <td className="border-b border-[#e8e2d9] px-4 py-3">
+                      <a
+                        href={`/order/${encodeURIComponent(order.orderNumber)}${order.browserAccessKey ? `?key=${encodeURIComponent(order.browserAccessKey)}` : ""}`}
+                        className="text-[11px] uppercase tracking-[0.14em] text-[#1a1614] underline underline-offset-4"
+                      >
+                        Open status
+                      </a>
+                    </td>
+                    <td className="border-b border-[#e8e2d9] px-4 py-3">
                       <AdminDangerButton
                         type="button"
                         onClick={() => {
@@ -133,7 +148,7 @@ function AdminOrdersPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-[12px] text-[#6b6560]">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[12px] text-[#6b6560]">
                     No local orders yet. Place one through checkout to populate the admin board.
                   </td>
                 </tr>

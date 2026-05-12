@@ -5,6 +5,7 @@ import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { CITIES, formatPKR } from "@/lib/constants";
+import { buildRobotsContent } from "@/lib/seo";
 import {
   appendStoredOrder,
   buildOrderNumber,
@@ -14,7 +15,12 @@ import {
 } from "@/lib/order-store";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Checkout | Janjua Tailors" }] }),
+  head: () => ({
+    meta: [
+      { title: "Checkout | Janjua Tailors" },
+      { name: "robots", content: buildRobotsContent(false) },
+    ],
+  }),
   component: CheckoutPage,
 });
 
@@ -27,10 +33,6 @@ function CheckoutPage() {
   const total = subtotal + shipping;
   const [submitting, setSubmitting] = useState(false);
   const [rememberInBrowser, setRememberInBrowser] = useState(true);
-  const [confirmation, setConfirmation] = useState<{
-    orderNumber: string;
-    browserAccessKey: string;
-  } | null>(null);
   const [form, setForm] = useState({
     customerName: "",
     customerEmail: user?.email ?? "",
@@ -120,19 +122,11 @@ function CheckoutPage() {
 
     clear();
     setSubmitting(false);
-    setConfirmation({ orderNumber, browserAccessKey });
     setForm((current) => ({ ...current, notes: "" }));
     toast.success(`Order ${orderNumber} placed`);
-  };
-
-  const copyValue = async (value: string, label: string) => {
-    if (!value) return;
-    try {
-      await navigator.clipboard.writeText(value);
-      toast.success(`${label} copied`);
-    } catch {
-      toast.error(`Could not copy ${label.toLowerCase()}`);
-    }
+    window.location.assign(
+      `/order/${encodeURIComponent(orderNumber)}${browserAccessKey ? `?key=${encodeURIComponent(browserAccessKey)}` : ""}`,
+    );
   };
 
   if (!authLoading && effectiveAdmin) return null;
@@ -187,31 +181,8 @@ function CheckoutPage() {
           </div>
         </SectionCard>
 
-        <SectionCard title={confirmation ? "Order placed" : "Summary"}>
+        <SectionCard title="Summary">
           <div className="space-y-4">
-            {confirmation ? (
-              <div className="rounded-[1.5rem] border border-[#e5e5e5] bg-white p-5 text-sm text-[#3f372d]">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#8b6f42]">Keep these details</p>
-                <div className="mt-3 space-y-3">
-                  <CopyRow label="Order ID" value={confirmation.orderNumber} onCopy={() => copyValue(confirmation.orderNumber, "Order ID")} />
-                  {confirmation.browserAccessKey ? (
-                    <CopyRow label="Browser key" value={confirmation.browserAccessKey} onCopy={() => copyValue(confirmation.browserAccessKey, "Browser key")} />
-                  ) : null}
-                </div>
-                <p className="mt-4 text-xs leading-6 text-[#5f574d]">
-                  Paste the order ID on the tracking page. If browser memory stayed enabled, this same device will also unlock your saved order data automatically.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <a href={`/track?order=${encodeURIComponent(confirmation.orderNumber)}`} className="inline-flex rounded-full bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ivory hover:bg-clay hover:text-ink">
-                    Track this order
-                  </a>
-                  <button type="button" onClick={() => nav({ to: "/shop" })} className="inline-flex rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-[0.22em] text-ink hover:border-clay hover:text-clay">
-                    Continue shopping
-                  </button>
-                </div>
-              </div>
-            ) : null}
-
             {items.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-4 rounded-[1.2rem] border border-border/70 bg-parchment px-4 py-3 text-sm">
                 <span className="text-ink">
@@ -244,28 +215,6 @@ function CheckoutPage() {
         </SectionCard>
       </form>
     </PageShell>
-  );
-}
-
-function CopyRow({
-  label,
-  value,
-  onCopy,
-}: {
-  label: string;
-  value: string;
-  onCopy: () => void;
-}) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.2rem] border border-[#e5e5e5] bg-white px-4 py-3">
-      <div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-[#8b6f42]">{label}</p>
-        <p className="mt-1 font-medium tracking-[0.08em] text-ink">{value}</p>
-      </div>
-      <button type="button" onClick={onCopy} className="rounded-full border border-[#d9d9d9] px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-ink hover:border-clay hover:text-clay">
-        Copy
-      </button>
-    </div>
   );
 }
 

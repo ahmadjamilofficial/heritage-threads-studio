@@ -186,3 +186,8 @@ export function findStoredOrder(params: {
     return false;
   });
 }
+
+export function findStoredOrderByNumber(orderNumber: string) {
+  const normalized = orderNumber.trim().toLowerCase();
+  return readStoredOrders().find((order) => order.orderNumber.trim().toLowerCase() === normalized) ?? null;
+}

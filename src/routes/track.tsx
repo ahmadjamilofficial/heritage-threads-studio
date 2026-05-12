@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { OrderTimeline } from "@/components/commerce/OrderTimeline";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { formatPKR } from "@/lib/constants";
+import { buildRobotsContent } from "@/lib/seo";
 import {
   findStoredOrder,
   readBrowserAccessKey,
@@ -13,7 +14,12 @@ import {
 } from "@/lib/order-store";
 
 export const Route = createFileRoute("/track")({
-  head: () => ({ meta: [{ title: "Track Order | Janjua Tailors" }] }),
+  head: () => ({
+    meta: [
+      { title: "Track Order | Janjua Tailors" },
+      { name: "robots", content: buildRobotsContent(false) },
+    ],
+  }),
   component: TrackPage,
 });
 
@@ -94,6 +100,12 @@ function TrackPage() {
           <SectionCard title={match.orderNumber} copy={`Placed for ${match.customerName} in ${match.city}. Current total ${formatPKR(match.total)}.`}>
             <div className="space-y-5">
               <OrderTimeline phase={match.phase} />
+              <a
+                href={`/order/${encodeURIComponent(match.orderNumber)}${browserAccessKey ? `?key=${encodeURIComponent(browserAccessKey)}` : ""}`}
+                className="inline-flex border border-ink px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-ink hover:text-ivory"
+              >
+                Open Order Status Page
+              </a>
               <div className="grid gap-3 md:grid-cols-2">
                 {match.items.map((item) => (
                   <div key={item.id} className="rounded-[1.2rem] border border-border/80 bg-parchment px-4 py-3 text-sm text-ink">

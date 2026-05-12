@@ -1,5 +1,4 @@
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { SiteSale } from "@/lib/site-data";
 
@@ -10,12 +9,12 @@ export function HomeSalesSlider({
   sales: SiteSale[];
   fallbackImage: string;
 }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: sales.length > 1, align: "start" });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: sales.length > 1, align: "start", watchDrag: true });
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (!emblaApi || sales.length < 2) return;
-    const timer = window.setInterval(() => emblaApi.scrollNext(), 5000);
+    const timer = window.setInterval(() => emblaApi.scrollNext(), 10000);
     return () => window.clearInterval(timer);
   }, [emblaApi, sales.length]);
 
@@ -56,7 +55,7 @@ export function HomeSalesSlider({
   );
 
   return (
-    <article className="group relative overflow-hidden bg-[#120f0c]">
+    <article className="group relative overflow-hidden bg-[#120f0c] cursor-grab active:cursor-grabbing select-none">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {slides.map((sale) => {
@@ -136,22 +135,6 @@ export function HomeSalesSlider({
 
       {slides.length > 1 ? (
         <>
-          <button
-            type="button"
-            onClick={() => emblaApi?.scrollPrev()}
-            className="absolute left-5 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#171411] opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-200 ease-out group-hover:opacity-100 hover:scale-105 hover:bg-white md:left-5"
-            aria-label="Previous sale"
-          >
-            <ChevronLeft size={16} strokeWidth={1.7} />
-          </button>
-          <button
-            type="button"
-            onClick={() => emblaApi?.scrollNext()}
-            className="absolute right-5 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#171411] opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-200 ease-out group-hover:opacity-100 hover:scale-105 hover:bg-white md:right-5"
-            aria-label="Next sale"
-          >
-            <ChevronRight size={16} strokeWidth={1.7} />
-          </button>
           <div className="pointer-events-none absolute bottom-8 left-6 z-20 flex gap-2 md:left-16">
             {slides.map((sale, index) => (
               <button

@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { HomeSalesSlider } from "@/components/site/HomeSalesSlider";
 import { PageShell } from "@/components/site/PageShell";
 import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
 import { formatPKR } from "@/lib/constants";
+import { buildCanonicalLink, buildRobotsContent, toAbsoluteUrl } from "@/lib/seo";
 import { articles, categories, collections, products, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
@@ -15,7 +17,18 @@ export const Route = createFileRoute("/")({
         content:
           "Janjua Tailors menswear storefront with suits, dress shirts, dress pants, unstitched cloth, eastern wear, and customized tailoring across Pakistan.",
       },
+      { name: "robots", content: buildRobotsContent(true) },
+      { property: "og:title", content: "Janjua Tailors | Menswear, Customized Stitching, Formal and Ethnic Wear" },
+      {
+        property: "og:description",
+        content:
+          "Pakistani menswear storefront with suits, sherwanis, kurtas, dress shirts, and bespoke tailoring across Pakistan.",
+      },
+      ...(toAbsoluteUrl("/")
+        ? [{ property: "og:url", content: toAbsoluteUrl("/") }, { property: "og:image", content: toAbsoluteUrl("/janjua%20tailors%20vc.JPG.jpeg") }]
+        : []),
     ],
+    links: [...(buildCanonicalLink("/") ? [buildCanonicalLink("/")!] : [])],
   }),
   component: Home,
 });
@@ -88,6 +101,16 @@ function Home() {
   return (
     <PageShell>
       <div className="bg-white">
+        <SeoJsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Janjua Tailors Home",
+            description:
+              "Pakistani menswear storefront with suits, sherwanis, kurtas, dress shirts, and bespoke tailoring across Pakistan.",
+            ...(toAbsoluteUrl("/") ? { url: toAbsoluteUrl("/") } : {}),
+          }}
+        />
         <section className="w-full">
           <HomeSalesSlider sales={featuredSales} fallbackImage={hero.image} />
         </section>

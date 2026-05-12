@@ -203,7 +203,7 @@ export function SiteHeader() {
           />
           <div
             id="mobile-nav-drawer"
-            className="fixed inset-x-0 top-[58px] z-50 max-h-[calc(100dvh-58px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] lg:hidden"
+            className="fixed inset-x-0 top-[98px] z-50 max-h-[calc(100dvh-98px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] lg:hidden"
           >
             <div className="mx-auto max-w-[1200px] px-4 py-3 lg:hidden">
               <MobileMenuSection
