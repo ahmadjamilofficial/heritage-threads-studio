@@ -26,6 +26,7 @@ export function SiteHeader() {
   const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const accountHref = effectiveAdmin ? "/admin" : user ? "/account" : "/auth";
   const [open, setOpen] = useState(false);
+  const [promoHidden, setPromoHidden] = useState(false);
   const [collections, setCollections] = useState<SiteCollection[]>([]);
   const [sales, setSales] = useState<SiteSale[]>([]);
   const [expanded, setExpanded] = useState<Record<MobileSectionKey, boolean>>({
@@ -46,6 +47,15 @@ export function SiteHeader() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setPromoHidden(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const latestSale = useMemo(
     () => [...sales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
@@ -77,7 +87,11 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="border-b border-[#e0e0e0] bg-[#f5f5f5] px-4 md:px-8">
+      <div
+        className={`overflow-hidden border-[#e0e0e0] bg-[#f5f5f5] px-4 transition-all duration-300 md:px-8 ${
+          promoHidden ? "max-h-0 border-b-0 py-0 opacity-0" : "max-h-10 border-b opacity-100"
+        }`}
+      >
         <div className="site-shell flex h-10 items-center justify-center text-center text-[9px] tracking-[0.04em] text-[#4d4d4d]">
           <span>
             {latestSale
@@ -203,7 +217,9 @@ export function SiteHeader() {
           />
           <div
             id="mobile-nav-drawer"
-            className="fixed inset-x-0 top-[98px] z-50 max-h-[calc(100dvh-98px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] lg:hidden"
+            className={`fixed inset-x-0 z-50 overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] transition-all duration-300 lg:hidden ${
+              promoHidden ? "top-[58px] max-h-[calc(100dvh-58px)]" : "top-[98px] max-h-[calc(100dvh-98px)]"
+            }`}
           >
             <div className="mx-auto max-w-[1200px] px-4 py-3 lg:hidden">
               <MobileMenuSection

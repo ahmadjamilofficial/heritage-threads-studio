@@ -1,5 +1,5 @@
 import useEmblaCarousel from "embla-carousel-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import type { SiteSale } from "@/lib/site-data";
 
 export function HomeSalesSlider({
@@ -10,25 +10,12 @@ export function HomeSalesSlider({
   fallbackImage: string;
 }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: sales.length > 1, align: "start", watchDrag: true });
-  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (!emblaApi || sales.length < 2) return;
     const timer = window.setInterval(() => emblaApi.scrollNext(), 10000);
     return () => window.clearInterval(timer);
   }, [emblaApi, sales.length]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => setActiveIndex(emblaApi.selectedScrollSnap());
-    onSelect();
-    emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
-    return () => {
-      emblaApi.off("select", onSelect);
-      emblaApi.off("reInit", onSelect);
-    };
-  }, [emblaApi]);
 
   const slides = useMemo(
     () =>
@@ -133,23 +120,6 @@ export function HomeSalesSlider({
         </div>
       </div>
 
-      {slides.length > 1 ? (
-        <>
-          <div className="pointer-events-none absolute bottom-8 left-6 z-20 flex gap-2 md:left-16">
-            {slides.map((sale, index) => (
-              <button
-                key={sale.id}
-                type="button"
-                onClick={() => emblaApi?.scrollTo(index)}
-                className={`pointer-events-auto h-2.5 w-10 border transition hover:bg-white/40 ${
-                  activeIndex === index ? "border-white bg-white" : "border-white/40 bg-white/20"
-                }`}
-                aria-label={`Go to sale ${index + 1}`}
-              />
-            ))}
-          </div>
-        </>
-      ) : null}
     </article>
   );
 }

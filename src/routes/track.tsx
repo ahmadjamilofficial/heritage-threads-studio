@@ -1,15 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { OrderTimeline } from "@/components/commerce/OrderTimeline";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { formatPKR } from "@/lib/constants";
 import { buildRobotsContent } from "@/lib/seo";
 import {
-  findStoredOrder,
-  readBrowserAccessKey,
+  findStoredOrderByNumber,
   readLastOrderNumber,
-  readStoredCustomerProfile,
   type StoredOrder,
 } from "@/lib/order-store";
 
@@ -24,29 +22,16 @@ export const Route = createFileRoute("/track")({
 });
 
 function TrackPage() {
-  const [email, setEmail] = useState("");
   const [orderNumber, setOrderNumber] = useState("");
-  const [browserAccessKey, setBrowserAccessKey] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [match, setMatch] = useState<StoredOrder | null>(null);
 
   useEffect(() => {
-    const profile = readStoredCustomerProfile();
     const lastOrderNumber = readLastOrderNumber();
     const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
     const queryOrder = params?.get("order") ?? "";
-    setEmail(profile?.customerEmail ?? "");
-    setBrowserAccessKey(readBrowserAccessKey());
     setOrderNumber(queryOrder || lastOrderNumber);
   }, []);
-
-  const autoHint = useMemo(
-    () =>
-      browserAccessKey
-        ? "This browser already has a saved key. You can track with order ID only."
-        : "Add either your email or browser key with the order ID.",
-    [browserAccessKey],
-  );
 
   const lookupOrder = (event: React.FormEvent) => {
     event.preventDefault();
@@ -56,11 +41,7 @@ function TrackPage() {
       return;
     }
 
-    const found = findStoredOrder({
-      orderNumber: trimmedOrder,
-      customerEmail: email,
-      browserAccessKey,
-    });
+    const found = findStoredOrderByNumber(trimmedOrder);
 
     setSubmitted(true);
     setMatch(found ?? null);
@@ -75,20 +56,14 @@ function TrackPage() {
       <PageHero
         eyebrow="Tracking"
         title="Follow your order through the atelier"
-        copy="Paste the order ID issued at checkout. If you saved this browser, the local browser key acts as your fast lookup layer for future visits."
+        copy="Paste the order ID issued at checkout to view the current atelier stage, suit progress, and order details."
       />
 
       <section className="mx-auto grid max-w-[1400px] gap-8 px-5 py-12 md:px-10 lg:grid-cols-[0.7fr_1.3fr]">
-        <SectionCard title="Order lookup" copy={autoHint}>
+        <SectionCard title="Order lookup" copy="Only the order ID is required.">
           <form onSubmit={lookupOrder} className="space-y-5">
             <Field label="Order ID">
               <input value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </Field>
-            <Field label="Email">
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </Field>
-            <Field label="Browser access key">
-              <input value={browserAccessKey} onChange={(e) => setBrowserAccessKey(e.target.value.toUpperCase())} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 uppercase outline-none focus:border-clay" />
             </Field>
             <button className="inline-flex w-full items-center justify-center rounded-full bg-ink px-6 py-4 text-[11px] uppercase tracking-[0.24em] text-ivory btn-press hover:bg-clay hover:text-ink">
               Track order
@@ -101,7 +76,7 @@ function TrackPage() {
             <div className="space-y-5">
               <OrderTimeline phase={match.phase} />
               <a
-                href={`/order/${encodeURIComponent(match.orderNumber)}${browserAccessKey ? `?key=${encodeURIComponent(browserAccessKey)}` : ""}`}
+                href={`/order/${encodeURIComponent(match.orderNumber)}`}
                 className="inline-flex border border-ink px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-ink hover:text-ivory"
               >
                 Open Order Status Page
@@ -126,7 +101,7 @@ function TrackPage() {
             title={submitted ? "No order found" : "Awaiting lookup"}
             copy={
               submitted
-                ? "No local order matched that order ID with the supplied email or browser key. Confirm the details copied at checkout."
+                ? "No local order matched that order ID. Confirm the order number copied at checkout."
                 : "Once you submit the lookup form, the current phase timeline and order details will appear here."
             }
           />
