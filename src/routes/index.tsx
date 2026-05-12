@@ -10,7 +10,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Janjua Tailors | Menswear, Customized Stitching, Formal and Ethnic Wear" },
-      { name: "description", content: "Janjua Tailors menswear storefront with suits, dress shirts, dress pants, unstitched cloth, eastern wear, and customized tailoring across Pakistan." },
+      {
+        name: "description",
+        content:
+          "Janjua Tailors menswear storefront with suits, dress shirts, dress pants, unstitched cloth, eastern wear, and customized tailoring across Pakistan.",
+      },
     ],
   }),
   component: Home,
@@ -22,7 +26,9 @@ function Home() {
   const [liveSales, setLiveSales] = useState<SiteSale[]>([]);
 
   useEffect(() => {
-    setLiveProducts(readCatalogProducts().filter((product) => product.status !== "Draft" && product.status !== "Scheduled"));
+    setLiveProducts(
+      readCatalogProducts().filter((product) => product.status !== "Draft" && product.status !== "Scheduled"),
+    );
     setLiveCollections(
       readCatalogCollections()
         .filter((item) => item.active)
@@ -41,24 +47,17 @@ function Home() {
     [liveSales],
   );
   const categoryTiles = categories.slice(0, 6);
-  const categoryLinks = [
-    { label: "Unstitched", href: "/shop?cat=unstitched" },
-    { label: "Complete Suits", href: "/shop?cat=suits" },
-    { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
-    { label: "Dress Pants", href: "/shop?cat=dress-pants" },
-    { label: "Bespoke", href: "/bespoke" },
-  ];
-  const trendTabs = ["Complete Suits", "Unstitched", "Dress Shirts"];
+  const readyToWearProduct = liveProducts[1] ?? products[1];
   const splitFeature = [
     {
-      title: liveCollections[0]?.heroTitle ?? liveCollections[0]?.name ?? "Seasonal Page",
+      title: liveCollections[0]?.heroTitle ?? liveCollections[0]?.name ?? "Festive Edit",
       eyebrow: liveCollections[0]?.heroEyebrow ?? "Curated Page",
       image: liveProducts[1]?.image ?? products[1].image,
       href: liveCollections[0] ? `/collections/${liveCollections[0].slug}` : "/shop?cat=suits",
     },
     {
-      title: liveCollections[1]?.heroTitle ?? liveCollections[1]?.name ?? "Collection Page",
-      eyebrow: liveCollections[1]?.heroEyebrow ?? "Collection Page",
+      title: liveCollections[1]?.heroTitle ?? liveCollections[1]?.name ?? "Summer Wear",
+      eyebrow: liveCollections[1]?.heroEyebrow ?? "Seasonal Page",
       image: liveProducts[4]?.image ?? products[4].image,
       href: liveCollections[1] ? `/collections/${liveCollections[1].slug}` : "/shop?cat=unstitched",
     },
@@ -66,23 +65,24 @@ function Home() {
   const lowerTiles = [
     {
       title: "Artisanal",
+      eyebrow: "GT Road Heritage",
       image: articles[0]?.image ?? hero.image,
       href: "/journal",
-      span: "md:col-span-1",
     },
     {
       title: "Dress Shirts",
+      eyebrow: "Premium Cotton & Poplin",
       image: liveProducts[2]?.image ?? products[2].image,
       href: "/shop?cat=dress-shirts",
-      span: "md:col-span-1",
     },
     {
       title: "Kurtas",
+      eyebrow: "Eastern Heritage",
       image: liveProducts[5]?.image ?? products[5].image,
       href: "/shop?cat=kurta",
-      span: "md:col-span-1",
     },
   ];
+  const trendTabs = ["Complete Suits", "Unstitched", "Dress Shirts"];
   const locatorImage = articles[0]?.image ?? hero.image;
 
   return (
@@ -90,80 +90,101 @@ function Home() {
       <div className="bg-white">
         <section className="w-full">
           <HomeSalesSlider sales={featuredSales} fallbackImage={hero.image} />
-          <div className="site-shell bg-[#120f0c] px-4 py-4 md:px-6 lg:px-10">
-            <div className="flex flex-wrap gap-3">
-              {categoryLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="border border-white/30 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-white hover:text-[#171411]"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
         </section>
 
-        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
-          <div className="border-t border-border pt-3">
-            <div className="text-[16px] font-semibold uppercase tracking-[0.03em] text-ink">Shop By Category</div>
+        <section className="site-shell px-4 py-8 md:px-6 md:py-10 lg:px-10">
+          <div className="flex items-center justify-between border-b border-border pb-4">
+            <div>
+              <div className="eyebrow">Shop By Category</div>
+              <h2 className="mt-2 text-3xl font-semibold text-ink md:text-4xl">Core departments</h2>
+            </div>
+            <a href="/shop" className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-stone hover:text-ink md:inline-flex">
+              View All
+            </a>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-px bg-border md:grid-cols-3 xl:grid-cols-6">
-            {categoryTiles.map((category) => (
-              <a key={category.slug} href={`/shop?cat=${category.slug}`} className="bg-white">
-                <img src={category.image} alt={category.name} className="h-[160px] w-full object-cover md:h-[210px]" />
-                <div className="border-t border-border px-3 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
-                  {category.name}
+          <div className="mt-5 grid grid-cols-2 gap-px bg-border md:grid-cols-3 xl:grid-cols-6">
+            {categoryTiles.map((category, index) => (
+              <a
+                key={category.slug}
+                href={`/shop?cat=${category.slug}`}
+                className="group relative overflow-hidden bg-white"
+                style={{ ["--reveal-delay" as string]: `${index * 70}ms` }}
+              >
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <img
+                    src={category.image}
+                    alt={category.name}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,29,26,0.08)_0%,rgba(31,29,26,0.6)_100%)]" />
+                  <div className="absolute inset-x-0 bottom-0 p-3 text-center text-white">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.16em]">{category.name}</div>
+                    <div className="mt-1 text-[9px] uppercase tracking-[0.12em] text-white/70">{category.countLabel}</div>
+                  </div>
                 </div>
               </a>
             ))}
           </div>
         </section>
 
-        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
+        <section className="site-shell px-4 pb-8 md:px-6 md:pb-10 lg:px-10">
           <Link
             to="/product/$slug"
-            params={{ slug: liveProducts[1]?.slug ?? products[1].slug }}
-            className="group relative block min-h-[250px] overflow-hidden border border-border md:min-h-[350px]"
+            params={{ slug: readyToWearProduct.slug }}
+            className="group relative block min-h-[300px] overflow-hidden border border-border md:min-h-[420px]"
           >
             <img
-              src={liveProducts[1]?.image ?? products[1].image}
-              alt={liveProducts[1]?.name ?? products[1].name}
+              src={readyToWearProduct.image}
+              alt={readyToWearProduct.name}
               className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(31,29,26,0.58)_0%,rgba(31,29,26,0.16)_58%,rgba(31,29,26,0.08)_100%)]" />
-            <div className="absolute bottom-0 left-0 right-0 p-4 text-white md:left-5 md:bottom-5 md:right-auto md:max-w-[300px] md:p-0">
-              <div className="text-4xl font-light leading-none md:text-5xl">{liveCollections[0]?.heroTitle ?? liveCollections[0]?.name ?? "Complete Suits"}</div>
-              <div className="mt-2 text-[10px] uppercase tracking-[0.16em] text-white/78">{liveCollections[0]?.heroEyebrow ?? "Collection Page"}</div>
-              <span className="mt-4 inline-flex border border-white px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em]">
-                Shop Now
-              </span>
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,15,12,0.92)_0%,rgba(18,15,12,0.5)_42%,rgba(18,15,12,0.15)_100%)]" />
+            <div className="relative z-10 flex min-h-[300px] items-center px-5 py-10 md:min-h-[420px] md:px-10">
+              <div className="max-w-[420px] text-white">
+                <div className="eyebrow !text-white/70">Ready To Wear</div>
+                <h2 className="mt-3 text-4xl font-semibold leading-none md:text-6xl">
+                  {liveCollections[0]?.heroTitle ?? "Seasonal tailoring"}
+                </h2>
+                <p className="mt-4 text-sm leading-6 text-white/78 md:text-base">
+                  {liveCollections[0]?.heroCopy ??
+                    "Ceremonial menswear and refined tailoring arranged into a cleaner seasonal landing experience."}
+                </p>
+                <span className="mt-6 inline-flex border border-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em]">
+                  Shop Now
+                </span>
+              </div>
             </div>
           </Link>
         </section>
 
-        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
-          <div className="flex items-center justify-between border-t border-border pt-3">
-            <div className="text-[16px] font-semibold uppercase tracking-[0.03em] text-ink">Trending</div>
+        <section className="site-shell px-4 pb-8 md:px-6 md:pb-10 lg:px-10">
+          <div className="flex flex-col gap-4 border-b border-border pb-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="eyebrow">Trending</div>
+              <h2 className="mt-2 text-3xl font-semibold text-ink md:text-4xl">Current selection</h2>
+            </div>
+            <div className="flex flex-wrap gap-4 text-[10px] uppercase tracking-[0.14em] text-stone">
+              {trendTabs.map((tab, index) => (
+                <span key={tab} className={index === 0 ? "font-semibold text-ink" : ""}>
+                  {tab}
+                </span>
+              ))}
+            </div>
             <a href="/shop" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone hover:text-ink">
               See All
             </a>
           </div>
-          <div className="mt-2 flex flex-wrap justify-center gap-4 text-[10px] uppercase tracking-[0.12em] text-stone">
-            {trendTabs.map((tab, index) => (
-              <span key={tab} className={index === 0 ? "text-ink" : ""}>
-                {tab}
-              </span>
-            ))}
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-px bg-border md:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-5 grid grid-cols-2 gap-px bg-border md:grid-cols-3 xl:grid-cols-6">
             {featured.map((product) => (
               <Link key={product.id} to="/product/$slug" params={{ slug: product.slug }} className="group bg-white">
                 <div className="relative overflow-hidden bg-[#f3eee7]">
                   {product.salePrice ? (
-                    <div className="absolute left-0 top-0 z-10 bg-clay px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-ink">
+                    <div className="absolute left-3 top-3 z-10 bg-clay px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-ink">
                       -{Math.round((1 - product.salePrice / product.price) * 100)}%
+                    </div>
+                  ) : product.badge ? (
+                    <div className="absolute left-3 top-3 z-10 bg-ink px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-ivory">
+                      {product.badge}
                     </div>
                   ) : null}
                   <img
@@ -172,19 +193,14 @@ function Home() {
                     className="aspect-[0.72] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="border-t border-border px-2 py-2.5">
+                <div className="border-t border-border px-3 py-3">
                   <div className="min-h-[34px] text-[9px] font-semibold uppercase leading-4 tracking-[0.08em] text-ink">
                     {product.name}
                   </div>
-                  <div className="mt-1 text-[9px] uppercase tracking-[0.08em] text-stone">
-                    {product.fabric}
-                  </div>
-                  <div className="mt-1.5 text-[10px] text-stone">
+                  <div className="mt-1 text-[9px] uppercase tracking-[0.08em] text-stone">{product.fabric}</div>
+                  <div className="mt-2 text-[10px] text-stone">
                     <span className="font-semibold text-ink">{formatPKR(product.salePrice ?? product.price)}</span>
                     {product.salePrice ? <span className="ml-2 line-through">{formatPKR(product.price)}</span> : null}
-                  </div>
-                  <div className="mt-1 text-[9px] uppercase tracking-[0.12em] text-ink">
-                    View Details
                   </div>
                 </div>
               </Link>
@@ -192,46 +208,55 @@ function Home() {
           </div>
         </section>
 
-        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
+        <section className="site-shell px-4 pb-8 md:px-6 md:pb-10 lg:px-10">
           <div className="grid gap-px bg-border md:grid-cols-2">
             {splitFeature.map((item) => (
-              <a key={item.title} href={item.href} className="group relative min-h-[300px] overflow-hidden bg-white md:min-h-[430px]">
+              <a key={item.title} href={item.href} className="group relative min-h-[320px] overflow-hidden bg-white md:min-h-[460px]">
                 <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,29,26,0.05)_0%,rgba(31,29,26,0.54)_100%)]" />
-                <div className="absolute bottom-0 left-0 p-4 text-white md:p-6">
-                  <div className="text-3xl font-medium uppercase md:text-4xl">{item.title}</div>
-                  <div className="mt-2 text-[10px] uppercase tracking-[0.16em] text-white/76">{item.eyebrow}</div>
-                  <span className="mt-4 inline-flex text-[9px] font-semibold uppercase tracking-[0.16em]">Shop Now</span>
-                </div>
-              </a>
-            ))}
-          </div>
-          <div className="grid gap-px bg-border pt-px md:grid-cols-3">
-            {lowerTiles.map((item) => (
-              <a key={item.title} href={item.href} className={`group relative min-h-[220px] overflow-hidden bg-white md:min-h-[320px] ${item.span}`}>
-                <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,29,26,0.12)_0%,rgba(31,29,26,0.6)_100%)]" />
-                <div className="absolute bottom-0 left-0 p-4 text-white md:p-5">
-                  <div className="text-2xl font-medium uppercase md:text-3xl">{item.title}</div>
-                  <span className="mt-3 inline-flex text-[9px] font-semibold uppercase tracking-[0.16em]">Shop Now</span>
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,29,26,0.04)_0%,rgba(31,29,26,0.68)_100%)]" />
+                <div className="absolute bottom-0 left-0 p-5 text-white md:p-8">
+                  <div className="eyebrow !text-white/75">{item.eyebrow}</div>
+                  <div className="mt-3 text-4xl font-semibold leading-none md:text-5xl">{item.title}</div>
+                  <span className="mt-5 inline-flex border border-white px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em]">
+                    Shop Now
+                  </span>
                 </div>
               </a>
             ))}
           </div>
         </section>
 
-        <section className="site-shell section-space px-4 md:px-6 lg:px-10">
+        <section className="site-shell px-4 pb-8 md:px-6 md:pb-10 lg:px-10">
+          <div className="grid gap-px bg-border md:grid-cols-3">
+            {lowerTiles.map((item) => (
+              <a key={item.title} href={item.href} className="group relative min-h-[260px] overflow-hidden bg-white md:min-h-[360px]">
+                <img src={item.image} alt={item.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(31,29,26,0.12)_0%,rgba(31,29,26,0.72)_100%)]" />
+                <div className="absolute bottom-0 left-0 p-5 text-white md:p-7">
+                  <div className="eyebrow !text-white/72">{item.eyebrow}</div>
+                  <div className="mt-3 text-3xl font-semibold leading-none md:text-4xl">{item.title}</div>
+                  <span className="mt-5 inline-flex border border-white px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em]">
+                    Shop Now
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="site-shell px-4 pb-10 md:px-6 md:pb-14 lg:px-10">
           <div className="relative overflow-hidden border border-border">
             <img src={locatorImage} alt="Store locator" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.82)_0%,rgba(255,255,255,0.78)_100%)]" />
-            <div className="relative z-10 flex min-h-[210px] flex-col items-center justify-center px-5 py-8 text-center md:min-h-[270px]">
-              <div className="text-3xl font-semibold uppercase tracking-[0.01em] text-ink md:text-5xl">Store Locator</div>
-              <p className="mt-3 max-w-[500px] text-[13px] leading-5 text-stone md:text-sm">
-                Visit the house in person for fittings, measurements, and current seasonal arrivals.
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,15,12,0.8)_0%,rgba(18,15,12,0.72)_100%)]" />
+            <div className="relative z-10 flex min-h-[260px] flex-col items-center justify-center px-5 py-10 text-center text-white md:min-h-[340px]">
+              <div className="eyebrow !text-white/72">Visit Us In Person</div>
+              <div className="mt-3 text-4xl font-semibold uppercase tracking-[0.04em] md:text-6xl">Store Locator</div>
+              <p className="mt-4 max-w-[560px] text-sm leading-6 text-white/76 md:text-base">
+                GT Road, Gondawala Chowk, Gujranwala. Visit for fittings, measurements, and current seasonal arrivals.
               </p>
               <a
                 href="/stores"
-                className="mt-5 inline-flex border border-ink px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink hover:bg-ink hover:text-ivory"
+                className="mt-6 inline-flex border border-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-white hover:text-ink"
               >
                 View Stores
               </a>
