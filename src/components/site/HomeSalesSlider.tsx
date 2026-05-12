@@ -76,20 +76,20 @@ export function HomeSalesSlider({
                         : "bg-[linear-gradient(90deg,rgba(236,226,212,0.88)_0%,rgba(236,226,212,0.4)_42%,rgba(236,226,212,0.12)_100%)]"
                     }`}
                   />
-                  <div className="relative z-10 flex h-full items-center px-5 py-8 sm:px-6 md:px-10 lg:px-14 xl:px-16">
+                  <div className="relative z-10 flex h-full items-center px-5 py-6 sm:px-6 md:px-8 lg:px-12 xl:px-14">
                     <div
-                      className={`w-full max-w-[360px] sm:max-w-[390px] md:max-w-[420px] xl:max-w-[460px] ${dark ? "text-white" : "text-[#171411]"}`}
+                      className={`w-full max-w-[320px] sm:max-w-[360px] md:max-w-[390px] xl:max-w-[420px] ${dark ? "text-white" : "text-[#171411]"}`}
                     >
                       <div
                         className={`text-[9px] uppercase tracking-[0.28em] ${dark ? "text-white/65" : "text-[#5a5148]"}`}
                       >
                         Seasonal Campaign
                       </div>
-                      <h1 className="mt-3 max-w-[10ch] font-sans-jt text-[2.35rem] font-bold uppercase leading-[0.88] tracking-[0.08em] sm:text-[2.55rem] md:text-[3rem] lg:text-[3.45rem] xl:text-[3.75rem]">
+                      <h1 className="mt-2.5 max-w-[10ch] font-sans-jt text-[2rem] font-bold uppercase leading-[0.9] tracking-[0.08em] sm:text-[2.2rem] md:text-[2.6rem] lg:text-[3rem] xl:text-[3.25rem]">
                         {sale.title}
                       </h1>
-                      <div className="mt-3 flex items-end gap-2.5 md:gap-3">
-                        <span className="text-[3.2rem] font-light leading-none sm:text-[3.5rem] md:text-[4rem] xl:text-[4.2rem]">
+                      <div className="mt-2.5 flex items-end gap-2.5 md:gap-3">
+                        <span className="text-[2.6rem] font-light leading-none sm:text-[2.9rem] md:text-[3.3rem] xl:text-[3.5rem]">
                           {sale.discountPercent}%
                         </span>
                         <span
@@ -98,27 +98,25 @@ export function HomeSalesSlider({
                           Off
                         </span>
                       </div>
-                      <p
-                        className={`mt-3 max-w-[32ch] text-[13px] leading-6 md:text-[13px] ${dark ? "text-white/78" : "text-[#3f372f]"}`}
-                      >
+                      <p className={`mt-2.5 max-w-[32ch] text-[12px] leading-5 md:text-[13px] ${dark ? "text-white/78" : "text-[#3f372f]"}`}>
                         {sale.description}
                       </p>
                       <p
-                        className={`mt-3 max-w-[34ch] text-[9px] uppercase tracking-[0.14em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}
+                        className={`mt-2.5 max-w-[34ch] text-[8.5px] uppercase tracking-[0.14em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}
                       >
                         Refined Pakistani menswear for contemporary wardrobes.
                       </p>
                       <div
-                        className={`mt-4 inline-flex border px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}
+                        className={`mt-3 inline-flex border px-3 py-2 text-[8.5px] font-semibold uppercase tracking-[0.14em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}
                       >
                         {sale.startDate && sale.endDate
                           ? `${sale.startDate} - ${sale.endDate}`
                           : "Available now"}
                       </div>
-                      <div className="mt-4">
+                      <div className="mt-3">
                         <a
                           href={sale.ctaHref || "/shop?sale=1"}
-                          className={`inline-flex items-center border px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] transition hover:-translate-y-[1px] ${
+                          className={`inline-flex items-center border px-4 py-2 text-[8.5px] font-semibold uppercase tracking-[0.16em] transition hover:-translate-y-[1px] ${
                             dark
                               ? "border-white bg-white text-[#120f0c] hover:bg-transparent hover:text-white"
                               : "border-[#171411] bg-[#171411] text-white hover:bg-transparent hover:text-[#171411]"

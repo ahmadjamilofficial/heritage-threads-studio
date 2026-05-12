@@ -52,9 +52,9 @@
 
 :root {
   --radius: 0;
-  --site-header-topbar: 48px;
-  --site-header-main: 84px;
-  --site-header-subnav: 44px;
+  --site-header-topbar: 40px;
+  --site-header-main: 68px;
+  --site-header-subnav: 38px;
   --site-header-total: calc(
     var(--site-header-topbar) + var(--site-header-main) + var(--site-header-subnav)
   );
@@ -184,21 +184,21 @@
   }
 
   .hero-frame {
-    height: clamp(540px, 46vw, 720px);
-    min-height: 540px;
+    height: clamp(440px, 38vw, 600px);
+    min-height: 440px;
   }
 
   @media (max-width: 1279px) {
     .hero-frame {
-      height: clamp(500px, 52vw, 640px);
-      min-height: 500px;
+      height: clamp(420px, 46vw, 540px);
+      min-height: 420px;
     }
   }
 
   @media (max-width: 767px) {
     .hero-frame {
-      height: clamp(420px, 118vw, 540px);
-      min-height: 420px;
+      height: clamp(360px, 96vw, 460px);
+      min-height: 360px;
     }
   }
 

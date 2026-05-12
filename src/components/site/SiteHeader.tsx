@@ -78,7 +78,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-white">
       <div className="border-b border-[#e0e0e0] bg-[#f5f5f5] px-4 md:px-8">
-        <div className="site-shell flex h-12 items-center justify-center text-center text-[10px] tracking-[0.04em] text-[#4d4d4d]">
+        <div className="site-shell flex h-10 items-center justify-center text-center text-[9px] tracking-[0.04em] text-[#4d4d4d]">
           <span>
             {latestSale
               ? `${latestSale.title} ${latestSale.discountPercent}% Off`
@@ -106,7 +106,7 @@ export function SiteHeader() {
             <span className="text-[10px] uppercase tracking-[0.16em]">Menu</span>
           </button>
 
-          <div className="hidden lg:flex lg:min-h-[68px] lg:items-center lg:gap-4 lg:text-[9px] lg:font-light lg:uppercase lg:tracking-[0.12em] lg:text-[#4f4f4f] xl:gap-7 xl:text-[10px] xl:tracking-[0.14em]">
+          <div className="hidden lg:flex lg:min-h-[58px] lg:items-center lg:gap-4 lg:text-[9px] lg:font-light lg:uppercase lg:tracking-[0.12em] lg:text-[#4f4f4f] xl:gap-7 xl:text-[10px] xl:tracking-[0.14em]">
             <a href={accountHref} className="transition hover:text-[#111]">
               {user ? "Account" : "Sign In"}
             </a>
@@ -118,7 +118,7 @@ export function SiteHeader() {
             </a>
           </div>
 
-          <nav className="hidden lg:flex lg:min-h-[68px] lg:items-center lg:justify-end lg:gap-4 xl:gap-7">
+          <nav className="hidden lg:flex lg:min-h-[58px] lg:items-center lg:justify-end lg:gap-4 xl:gap-7">
             {leftPrimaryNav.map((item) => (
               <a
                 key={item.href}
@@ -130,11 +130,11 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="min-w-0 px-2 py-2 text-center md:py-2.5">
+          <div className="min-w-0 px-2 py-1.5 text-center md:py-2">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <nav className="hidden lg:flex lg:min-h-[68px] lg:items-center lg:gap-4 xl:gap-7">
+          <nav className="hidden lg:flex lg:min-h-[58px] lg:items-center lg:gap-4 xl:gap-7">
             {rightPrimaryNav.map((item) => (
               <a
                 key={item.href}
@@ -146,7 +146,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] lg:min-h-[68px] lg:gap-3 xl:gap-4">
+          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] lg:min-h-[58px] lg:gap-3 xl:gap-4">
             <Link to="/shop" aria-label="Search">
               <Search size={18} strokeWidth={1.5} />
             </Link>
@@ -162,7 +162,7 @@ export function SiteHeader() {
       </div>
 
       <div className="hidden border-b border-[#ececec] px-4 lg:block lg:px-8">
-        <div className="site-shell flex items-center gap-5 overflow-x-auto py-3">
+        <div className="site-shell flex items-center gap-5 overflow-x-auto py-2.5">
           <button
             type="button"
             className="shrink-0 text-[10px] font-light uppercase tracking-[0.16em] text-[#535353]"
@@ -203,7 +203,7 @@ export function SiteHeader() {
           />
           <div
             id="mobile-nav-drawer"
-            className="fixed inset-x-0 top-[68px] z-50 max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] lg:hidden"
+            className="fixed inset-x-0 top-[58px] z-50 max-h-[calc(100dvh-58px)] overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] lg:hidden"
           >
             <div className="mx-auto max-w-[1200px] px-4 py-3 lg:hidden">
               <MobileMenuSection
