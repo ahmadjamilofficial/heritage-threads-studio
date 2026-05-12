@@ -39,7 +39,8 @@ export function HomeSalesSlider({
             {
               id: "fallback-sale",
               title: "Current Collection",
-              description: "Premium unstitched and tailored menswear crafted for modern eastern wardrobes.",
+              description:
+                "Premium unstitched and tailored menswear crafted for modern eastern wardrobes.",
               discountPercent: 25,
               startDate: "",
               endDate: "",
@@ -75,22 +76,44 @@ export function HomeSalesSlider({
                         : "bg-[linear-gradient(90deg,rgba(236,226,212,0.88)_0%,rgba(236,226,212,0.4)_42%,rgba(236,226,212,0.12)_100%)]"
                     }`}
                   />
-                  <div className="relative z-10 flex h-full flex-col justify-center px-6 py-8 md:px-14 md:py-8 lg:px-16">
-                    <div className={`max-w-[390px] md:max-w-[410px] ${dark ? "text-white" : "text-[#171411]"}`}>
-                      <div className={`text-[9px] uppercase tracking-[0.28em] ${dark ? "text-white/65" : "text-[#5a5148]"}`}>Seasonal Campaign</div>
-                      <h1 className="mt-3 max-w-[390px] font-sans-jt text-[2.4rem] font-bold uppercase leading-[0.88] tracking-[0.09em] md:text-[3.1rem] lg:text-[3.75rem]">
+                  <div className="relative z-10 flex h-full items-center px-5 py-8 sm:px-6 md:px-10 lg:px-14 xl:px-16">
+                    <div
+                      className={`w-full max-w-[360px] sm:max-w-[390px] md:max-w-[420px] xl:max-w-[460px] ${dark ? "text-white" : "text-[#171411]"}`}
+                    >
+                      <div
+                        className={`text-[9px] uppercase tracking-[0.28em] ${dark ? "text-white/65" : "text-[#5a5148]"}`}
+                      >
+                        Seasonal Campaign
+                      </div>
+                      <h1 className="mt-3 max-w-[10ch] font-sans-jt text-[2.35rem] font-bold uppercase leading-[0.88] tracking-[0.08em] sm:text-[2.55rem] md:text-[3rem] lg:text-[3.45rem] xl:text-[3.75rem]">
                         {sale.title}
                       </h1>
-                      <div className="mt-3 flex items-end gap-3">
-                        <span className="text-[3.5rem] font-light leading-none md:text-[4.2rem]">{sale.discountPercent}%</span>
-                        <span className={`pb-2 text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/72" : "text-[#5a5148]"}`}>Off</span>
+                      <div className="mt-3 flex items-end gap-2.5 md:gap-3">
+                        <span className="text-[3.2rem] font-light leading-none sm:text-[3.5rem] md:text-[4rem] xl:text-[4.2rem]">
+                          {sale.discountPercent}%
+                        </span>
+                        <span
+                          className={`pb-2 text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/72" : "text-[#5a5148]"}`}
+                        >
+                          Off
+                        </span>
                       </div>
-                      <p className={`mt-3 max-w-[320px] text-[13px] leading-6 md:max-w-[340px] md:text-[13px] ${dark ? "text-white/78" : "text-[#3f372f]"}`}>{sale.description}</p>
-                      <p className={`mt-3 max-w-[320px] text-[9px] uppercase tracking-[0.14em] md:max-w-[340px] ${dark ? "text-white/60" : "text-[#6a6158]"}`}>
+                      <p
+                        className={`mt-3 max-w-[32ch] text-[13px] leading-6 md:text-[13px] ${dark ? "text-white/78" : "text-[#3f372f]"}`}
+                      >
+                        {sale.description}
+                      </p>
+                      <p
+                        className={`mt-3 max-w-[34ch] text-[9px] uppercase tracking-[0.14em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}
+                      >
                         Refined Pakistani menswear for contemporary wardrobes.
                       </p>
-                      <div className={`mt-4 inline-flex border px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}>
-                        {sale.startDate && sale.endDate ? `${sale.startDate} - ${sale.endDate}` : "Available now"}
+                      <div
+                        className={`mt-4 inline-flex border px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}
+                      >
+                        {sale.startDate && sale.endDate
+                          ? `${sale.startDate} - ${sale.endDate}`
+                          : "Available now"}
                       </div>
                       <div className="mt-4">
                         <a

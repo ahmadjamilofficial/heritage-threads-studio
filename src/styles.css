@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&family=Cinzel:wght@400;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&family=Cinzel:wght@400;700&display=swap");
 @source "../src";
 @import "tw-animate-css";
 
@@ -45,9 +45,9 @@
   --color-stone: var(--stone);
   --color-ivory: var(--ivory);
 
-  --font-display: 'Playfair Display', serif;
-  --font-serif: 'Playfair Display', 'Times New Roman', serif;
-  --font-sans: 'Lato', system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-serif: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "Lato", system-ui, sans-serif;
 }
 
 :root {
@@ -55,7 +55,9 @@
   --site-header-topbar: 48px;
   --site-header-main: 84px;
   --site-header-subnav: 44px;
-  --site-header-total: calc(var(--site-header-topbar) + var(--site-header-main) + var(--site-header-subnav));
+  --site-header-total: calc(
+    var(--site-header-topbar) + var(--site-header-main) + var(--site-header-subnav)
+  );
   --ink: oklch(0.16 0.012 60);
   --parchment: oklch(0.992 0.002 85);
   --ivory: oklch(1 0 0);
@@ -182,13 +184,20 @@
   }
 
   .hero-frame {
-    height: clamp(500px, calc(100dvh - var(--site-header-total)), 640px);
-    min-height: 500px;
+    height: clamp(540px, 46vw, 720px);
+    min-height: 540px;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1279px) {
     .hero-frame {
-      height: clamp(420px, calc(100dvh - 132px), 560px);
+      height: clamp(500px, 52vw, 640px);
+      min-height: 500px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-frame {
+      height: clamp(420px, 118vw, 540px);
       min-height: 420px;
     }
   }

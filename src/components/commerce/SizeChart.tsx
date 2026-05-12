@@ -24,13 +24,16 @@ export function SizeChart({
 
   return (
     <div className="space-y-4">
-      <Tabs value={activeCategory} onValueChange={(value) => setActiveCategory(value as SizeGuideCategory)}>
-        <TabsList className="h-auto flex-wrap justify-start gap-2 rounded-none bg-transparent p-0">
+      <Tabs
+        value={activeCategory}
+        onValueChange={(value) => setActiveCategory(value as SizeGuideCategory)}
+      >
+        <TabsList className="h-auto w-full justify-start gap-2 overflow-x-auto rounded-none bg-transparent p-0 pb-1">
           {SIZE_GUIDE_ORDER.map((category) => (
             <TabsTrigger
               key={category}
               value={category}
-              className="rounded-full border border-[#d8d1c8] bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5b5853] data-[state=active]:border-[#1f1d1a] data-[state=active]:bg-[#1f1d1a] data-[state=active]:text-white data-[state=active]:shadow-none"
+              className="shrink-0 rounded-full border border-[#d8d1c8] bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5b5853] data-[state=active]:border-[#1f1d1a] data-[state=active]:bg-[#1f1d1a] data-[state=active]:text-white data-[state=active]:shadow-none"
             >
               {category}
             </TabsTrigger>
@@ -46,7 +49,30 @@ export function SizeChart({
                 {chart.tip}
               </p>
 
-              <div className="overflow-x-auto border border-[#e6e0d8] bg-white">
+              <div className="space-y-3 md:hidden">
+                {chart.rows.map(([label, ...values], rowIndex) => (
+                  <article
+                    key={label}
+                    className={`border border-[#e6e0d8] ${rowIndex % 2 === 0 ? "bg-white" : "bg-[#fcfaf7]"}`}
+                  >
+                    <div className="border-b border-[#f0ebe4] px-4 py-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#5d594f]">
+                      {label}
+                    </div>
+                    <div className="grid grid-cols-2 gap-px bg-[#f0ebe4]">
+                      {["S", "M", "L", "XL"].map((size, index) => (
+                        <div key={`${label}-${size}`} className="bg-white px-4 py-3">
+                          <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#8b6f42]">
+                            {size}
+                          </div>
+                          <div className="mt-1 text-sm text-[#1f1d1a]">{values[index]}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="hidden overflow-x-auto border border-[#e6e0d8] bg-white md:block">
                 <table className="min-w-full border-collapse">
                   <thead>
                     <tr className="bg-[#f8f5f0]">
@@ -66,9 +92,14 @@ export function SizeChart({
                   <tbody>
                     {chart.rows.map(([label, ...values], rowIndex) => (
                       <tr key={label} className={rowIndex % 2 === 0 ? "bg-white" : "bg-[#fcfaf7]"}>
-                        <td className="border-b border-[#f0ebe4] px-4 py-3 text-sm font-medium text-[#1f1d1a]">{label}</td>
+                        <td className="border-b border-[#f0ebe4] px-4 py-3 text-sm font-medium text-[#1f1d1a]">
+                          {label}
+                        </td>
                         {values.map((value) => (
-                          <td key={`${label}-${value}`} className="border-b border-[#f0ebe4] px-4 py-3 text-center text-sm text-[#5b5853]">
+                          <td
+                            key={`${label}-${value}`}
+                            className="border-b border-[#f0ebe4] px-4 py-3 text-center text-sm text-[#5b5853]"
+                          >
                             {value}
                           </td>
                         ))}
@@ -82,7 +113,9 @@ export function SizeChart({
         })}
       </Tabs>
 
-      <p className={`${compact ? "text-[11px]" : "text-xs"} italic text-[#7a746c]`}>{SIZE_GUIDE_NOTE}</p>
+      <p className={`${compact ? "text-[11px]" : "text-xs"} italic text-[#7a746c]`}>
+        {SIZE_GUIDE_NOTE}
+      </p>
     </div>
   );
 }
