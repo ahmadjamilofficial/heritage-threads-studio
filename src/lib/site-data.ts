@@ -76,6 +76,13 @@ export type SiteSale = {
   showOnHomepage: boolean;
 };
 
+export type SiteTopBarSettings = {
+  enabled: boolean;
+  message: string;
+  ctaLabel: string;
+  ctaHref: string;
+};
+
 export const mainNav = [
   { label: "New", href: "/shop?cat=new" },
   { label: "Suits", href: "/shop?cat=suits" },
@@ -386,6 +393,13 @@ export const sales: SiteSale[] = [
     showOnHomepage: true,
   },
 ];
+
+export const defaultTopBarSettings: SiteTopBarSettings = {
+  enabled: false,
+  message: "",
+  ctaLabel: "Discover Now",
+  ctaHref: "/shop",
+};
 
 export const atelierFacts = [
   { value: "1978", label: "Serving from GT road, gondawala chowk, Gujranwala" },

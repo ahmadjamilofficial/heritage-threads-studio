@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&family=Cinzel:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
 @source "../src";
 @import "tw-animate-css";
 
@@ -7,8 +7,8 @@
 
 /*
  * JANJUA TAILORS DESIGN SYSTEM
- * Palette: white surfaces, off-black text, and the house clay taken from the supplied logo.
- * Typography: Outfit for UI discipline, Cormorant Garamond for editorial lift.
+ * Palette: light neutral surfaces with restrained contrast.
+ * Typography: geometric sans for editorial ecommerce hierarchy.
  */
 
 @theme inline {
@@ -45,15 +45,15 @@
   --color-stone: var(--stone);
   --color-ivory: var(--ivory);
 
-  --font-display: "Playfair Display", serif;
-  --font-serif: "Playfair Display", "Times New Roman", serif;
-  --font-sans: "Lato", system-ui, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-serif: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
 }
 
 :root {
   --radius: 0;
-  --site-header-topbar: 40px;
-  --site-header-main: 58px;
+  --site-header-topbar: 32px;
+  --site-header-main: 72px;
   --site-header-subnav: 0px;
   --site-header-total: calc(
     var(--site-header-topbar) + var(--site-header-main) + var(--site-header-subnav)
@@ -67,7 +67,7 @@
   --bronze: oklch(0.45 0.08 55);
   --stone: oklch(0.52 0.015 60);
 
-  --background: var(--ivory);
+  --background: #f7f7f7;
   --foreground: var(--ink);
   --card: var(--ivory);
   --card-foreground: var(--ink);
@@ -161,6 +161,7 @@
   h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+    text-transform: uppercase;
   }
 }
 
@@ -179,24 +180,23 @@
 
   .site-shell {
     margin-inline: auto;
-    width: 100%;
+    width: min(92%, 1440px);
     max-width: 1440px;
   }
 
   .hero-frame {
-    height: calc(100dvh - var(--site-header-total));
-    min-height: 360px;
+    height: 240px;
   }
 
-  @media (max-width: 1279px) {
+  @media (min-width: 768px) {
     .hero-frame {
-      min-height: 360px;
+      height: 380px;
     }
   }
 
-  @media (max-width: 767px) {
+  @media (min-width: 1024px) {
     .hero-frame {
-      min-height: 360px;
+      height: 520px;
     }
   }
 
@@ -207,7 +207,7 @@
   }
 
   .section-space {
-    padding-block: 28px;
+    padding-block: 24px;
   }
 
   @media (min-width: 768px) {
@@ -216,13 +216,19 @@
     }
   }
 
+  @media (min-width: 1024px) {
+    .section-space {
+      padding-block: 64px;
+    }
+  }
+
   .eyebrow {
     font-family: var(--font-sans);
     font-weight: 500;
-    letter-spacing: 0.34em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     font-size: 11px;
-    color: var(--color-clay);
+    color: #555;
   }
 
   .kicker {
@@ -236,18 +242,18 @@
 
   .display-xl {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 0.92;
-    letter-spacing: -0.025em;
-    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
   }
 
   .display-lg {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 0.95;
-    letter-spacing: -0.02em;
-    font-size: clamp(2.75rem, 6vw, 5rem);
+    letter-spacing: -0.03em;
+    font-size: clamp(2.25rem, 5vw, 3rem);
   }
 
   .display-md {
@@ -328,10 +334,12 @@
 
   .btn-press {
     transition:
-      transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 0.2s,
-      color 0.2s,
-      border-color 0.2s;
+      transform 250ms ease,
+      background-color 250ms ease,
+      color 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease,
+      opacity 250ms ease;
   }
 
   .btn-press:active {

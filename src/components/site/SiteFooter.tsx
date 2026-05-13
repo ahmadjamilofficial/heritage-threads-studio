@@ -1,80 +1,108 @@
-import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+
+const topFooterLinks = [
+  { label: "New Arrivals", href: "/shop?cat=new" },
+  { label: "Suits", href: "/shop?cat=suits" },
+  { label: "Sherwanis", href: "/shop?cat=sherwanis" },
+  { label: "Kurtas", href: "/shop?cat=kurta" },
+  { label: "Unstitched", href: "/shop?cat=unstitched" },
+  { label: "Sale", href: "/shop?sale=1" },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#e6e0d8] bg-white">
-      <div className="site-shell grid gap-8 px-5 py-10 md:grid-cols-2 md:px-8 xl:grid-cols-[1.25fr_1fr_1fr_1.1fr]">
-        <div>
-          <BrandLogo compact className="inline-block" />
-          <p className="mt-4 max-w-xs text-[11px] leading-5 text-[#716c64]">
-            Janjua Tailors designs menswear rooted in Pakistani tailoring, from ceremonial silhouettes to premium shirts, polos, suiting, and customized stitching.
-          </p>
-          <p className="mt-4 max-w-xs text-[10px] uppercase tracking-[0.12em] text-[#8a847c]">
-            Refined Pakistani menswear for contemporary wardrobes.
-          </p>
-        </div>
-
-        <div>
-          <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#111]">Explore</div>
-          {[
-            { label: "About Us", to: "/about" as const },
-            { label: "Experience", to: "/experience" as const },
-            { label: "Vision", to: "/vision" as const },
-            { label: "Journal", to: "/journal" as const },
-            { label: "Contact", to: "/contact" as const },
-          ].map((item) => (
-            <Link key={item.label} to={item.to} className="mb-1.5 block text-[10px] uppercase tracking-[0.08em] text-[#6e6962] hover:text-[#111]">
+    <footer className="border-t border-black/8 bg-[#f7f7f7]">
+      <div className="border-b border-black/8">
+        <div className="site-shell flex flex-wrap items-center justify-center gap-x-8 gap-y-3 px-4 py-4 md:px-0">
+          {topFooterLinks.map((item) => (
+            <a key={item.href} href={item.href} className="text-[11px] font-light uppercase tracking-[0.14em] text-black/56 transition duration-[250ms] ease-out hover:text-black">
               {item.label}
-            </Link>
+            </a>
           ))}
-        </div>
-
-        <div>
-          <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#111]">Help</div>
-          {[
-            { label: "Shipping Policy", to: "/shipping" as const },
-            { label: "Returns & Exchanges", to: "/returns" as const },
-            { label: "Size Guide", to: "/size-guide" as const },
-            { label: "Track My Order", to: "/track" as const },
-            { label: "Store Locator", to: "/stores" as const },
-            { label: "Bespoke Tailoring", to: "/bespoke" as const },
-          ].map((item) => (
-            <Link key={item.label} to={item.to} className="mb-1.5 block text-[10px] uppercase tracking-[0.08em] text-[#6e6962] hover:text-[#111]">
-              {item.label}
-            </Link>
-          ))}
-        </div>
-
-        <div>
-          <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.12em] text-[#111]">Newsletter</div>
-          <div className="flex border border-[#d7d1c8]">
-            <input className="flex-1 px-3 py-2.5 text-[10px] uppercase tracking-[0.12em] outline-none" placeholder="Email Address" />
-            <button className="bg-[#1f1d1a] px-4 text-white">+</button>
-          </div>
-          <p className="mt-3 text-[9px] leading-4 text-[#8a847c]">
-            By providing your email, you agree to receive marketing email and accept our privacy policy and terms.
-          </p>
-          <div className="mt-4 space-y-1.5 text-[10px] uppercase tracking-[0.08em] text-[#6e6962]">
-            <p>+92 322 3213800</p>
-            <p>GT road, gondawala chowk, Gujranwala</p>
-            <p>Janjuatailorss@gmail.com</p>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {["VISA", "MC", "AMEX", "UBL", "HBL", "MCB"].map((item) => (
-              <span key={item} className="bg-[#f0ece6] px-2 py-1 text-[9px] font-bold text-[#666]">{item}</span>
-            ))}
-          </div>
         </div>
       </div>
 
-      <div className="site-shell flex flex-col gap-2 border-t border-[#e6e0d8] px-5 py-3 text-[9px] uppercase tracking-[0.12em] text-[#8a847c] md:flex-row md:items-center md:justify-between md:px-8">
-        <span>2026 Janjua Tailors. All Rights Reserved</span>
-        <div className="flex gap-5">
-          <Link to="/terms">Terms & Conditions</Link>
-          <Link to="/privacy">Privacy Policy</Link>
+      <div className="site-shell grid gap-y-10 px-4 py-16 md:grid-cols-2 md:gap-x-10 md:px-0 xl:grid-cols-5 xl:gap-x-10">
+        <div className="xl:pr-8">
+          <BrandLogo compact className="inline-block" />
+          <p className="mt-5 max-w-[28ch] text-[12px] leading-6 text-black/56">
+            A campaign-led South Asian menswear storefront shaped around imagery, spacious composition, and refined product discovery.
+          </p>
+        </div>
+
+        <FooterColumn
+          title="Shop"
+          links={[
+            { label: "All Products", href: "/shop" },
+            { label: "Suits", href: "/shop?cat=suits" },
+            { label: "Sherwanis", href: "/shop?cat=sherwanis" },
+            { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
+          ]}
+        />
+
+        <FooterColumn
+          title="Collections"
+          links={[
+            { label: "Festive Edit", href: "/collections/festive-edit" },
+            { label: "Summer Wear", href: "/collections/summer-light" },
+            { label: "Minimal Line", href: "/collections/minimal-line" },
+            { label: "Wedding House", href: "/collections/wedding-house" },
+          ]}
+        />
+
+        <FooterColumn
+          title="Support"
+          links={[
+            { label: "Stores", href: "/stores" },
+            { label: "Track Order", href: "/track" },
+            { label: "Shipping", href: "/shipping" },
+            { label: "Returns", href: "/returns" },
+          ]}
+        />
+
+        <div>
+          <div className="mb-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-black/82">Newsletter</div>
+          <div className="flex h-11 items-stretch border border-black/12 bg-white">
+            <input
+              className="min-w-0 flex-1 px-4 text-[12px] font-light uppercase tracking-[0.12em] text-black/72 outline-none"
+              placeholder="Email Address"
+            />
+            <button className="border-l border-black/12 px-5 text-[11px] uppercase tracking-[0.16em] text-black/78 transition duration-[250ms] ease-out hover:bg-black hover:text-white">
+              Join
+            </button>
+          </div>
+          <p className="mt-4 text-[12px] leading-6 text-black/48">
+            Product launches, seasonal edits, and limited campaign releases.
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-black/8">
+        <div className="site-shell flex h-12 items-center justify-center px-4 text-center text-[10px] uppercase tracking-[0.14em] text-black/44 md:px-0">
+          2026 Janjua Tailors. All Rights Reserved.
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: { label: string; href: string }[];
+}) {
+  return (
+    <div>
+      <div className="mb-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-black/82">{title}</div>
+      <div className="space-y-2.5">
+        {links.map((item) => (
+          <a key={item.href} href={item.href} className="block text-[12px] font-light text-black/58 transition duration-[250ms] ease-out hover:text-black">
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -42,7 +42,7 @@ export function HomeSalesSlider({
   );
 
   return (
-    <article className="group relative overflow-hidden bg-[#120f0c] cursor-grab active:cursor-grabbing select-none">
+    <article className="group relative overflow-hidden bg-[#11100f] cursor-grab active:cursor-grabbing select-none">
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex">
           {slides.map((sale) => {
@@ -53,59 +53,48 @@ export function HomeSalesSlider({
                   <img
                     src={sale.bannerImage || fallbackImage}
                     alt={sale.title}
-                    className="absolute inset-0 h-full w-full object-cover object-[68%_center] md:object-[center_center]"
+                    loading="eager"
+                    className="absolute inset-0 h-full w-full object-cover object-center"
                   />
                   <div
                     className={`absolute inset-0 ${
                       dark
-                        ? "bg-[linear-gradient(90deg,rgba(13,10,8,0.86)_0%,rgba(13,10,8,0.36)_42%,rgba(13,10,8,0.12)_100%)]"
-                        : "bg-[linear-gradient(90deg,rgba(236,226,212,0.88)_0%,rgba(236,226,212,0.4)_42%,rgba(236,226,212,0.12)_100%)]"
+                        ? "bg-[linear-gradient(180deg,rgba(12,12,11,0.32)_0%,rgba(12,12,11,0.38)_38%,rgba(12,12,11,0.68)_100%)]"
+                        : "bg-[linear-gradient(180deg,rgba(246,243,238,0.1)_0%,rgba(246,243,238,0.18)_38%,rgba(246,243,238,0.48)_100%)]"
                     }`}
                   />
-                  <div className="relative z-10 flex h-full items-center px-5 py-6 sm:px-6 md:px-8 lg:px-12 xl:px-14">
+                  <div className="relative z-10 flex h-full items-center justify-center px-4 py-8 sm:px-6 md:px-8">
                     <div
-                      className={`w-full max-w-[320px] sm:max-w-[360px] md:max-w-[390px] xl:max-w-[420px] ${dark ? "text-white" : "text-[#171411]"}`}
+                      className={`w-full max-w-[780px] text-center ${dark ? "text-white" : "text-[#171411]"}`}
                     >
                       <div
-                        className={`text-[9px] uppercase tracking-[0.28em] ${dark ? "text-white/65" : "text-[#5a5148]"}`}
+                        className={`text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/68" : "text-[#5a5148]"}`}
                       >
                         Seasonal Campaign
                       </div>
-                      <h1 className="mt-2.5 max-w-[10ch] font-sans-jt text-[2rem] font-bold uppercase leading-[0.9] tracking-[0.08em] sm:text-[2.2rem] md:text-[2.6rem] lg:text-[3rem] xl:text-[3.25rem]">
+                      <h1 className="mx-auto mt-4 max-w-[12ch] font-sans-jt text-[2.1rem] font-bold uppercase leading-[0.9] tracking-[-0.05em] sm:text-[2.7rem] md:text-[3.3rem] lg:text-[4.5rem]">
                         {sale.title}
                       </h1>
-                      <div className="mt-2.5 flex items-end gap-2.5 md:gap-3">
-                        <span className="text-[2.6rem] font-light leading-none sm:text-[2.9rem] md:text-[3.3rem] xl:text-[3.5rem]">
-                          {sale.discountPercent}%
-                        </span>
-                        <span
-                          className={`pb-2 text-[11px] uppercase tracking-[0.18em] ${dark ? "text-white/72" : "text-[#5a5148]"}`}
-                        >
-                          Off
-                        </span>
+                      <div className={`mt-4 text-[15px] uppercase tracking-[0.16em] md:text-[18px] ${dark ? "text-white/76" : "text-[#3f372f]"}`}>
+                        {sale.discountPercent}% Off
                       </div>
-                      <p className={`mt-2.5 max-w-[32ch] text-[12px] leading-5 md:text-[13px] ${dark ? "text-white/78" : "text-[#3f372f]"}`}>
+                      <p className={`mx-auto mt-4 max-w-[46ch] text-[13px] leading-6 md:text-[14px] ${dark ? "text-white/78" : "text-[#3f372f]"}`}>
                         {sale.description}
                       </p>
-                      <p
-                        className={`mt-2.5 max-w-[34ch] text-[8.5px] uppercase tracking-[0.14em] ${dark ? "text-white/60" : "text-[#6a6158]"}`}
-                      >
-                        Refined Pakistani menswear for contemporary wardrobes.
-                      </p>
                       <div
-                        className={`mt-3 inline-flex border px-3 py-2 text-[8.5px] font-semibold uppercase tracking-[0.14em] ${dark ? "border-white/35 bg-black/15 text-white" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}
+                        className={`mt-5 inline-flex border px-3 py-2 text-[10px] uppercase tracking-[0.14em] ${dark ? "border-white/26 bg-black/12 text-white/82" : "border-[#8f8271] bg-white/60 text-[#171411]"}`}
                       >
                         {sale.startDate && sale.endDate
                           ? `${sale.startDate} - ${sale.endDate}`
                           : "Available now"}
                       </div>
-                      <div className="mt-3">
+                      <div className="mt-5 flex justify-center">
                         <a
                           href={sale.ctaHref || "/shop?sale=1"}
-                          className={`inline-flex items-center border px-4 py-2 text-[8.5px] font-semibold uppercase tracking-[0.16em] transition hover:-translate-y-[1px] ${
+                          className={`inline-flex h-11 w-[140px] items-center justify-center border text-[10px] font-medium uppercase tracking-[0.18em] transition duration-[250ms] ease-out hover:-translate-y-[1px] ${
                             dark
-                              ? "border-white bg-white text-[#120f0c] hover:bg-transparent hover:text-white"
-                              : "border-[#171411] bg-[#171411] text-white hover:bg-transparent hover:text-[#171411]"
+                              ? "border-white bg-transparent text-white hover:bg-white hover:text-[#120f0c]"
+                              : "border-[#171411] bg-transparent text-[#171411] hover:bg-[#171411] hover:text-white"
                           }`}
                         >
                           {sale.ctaLabel || "Shop Sale"}

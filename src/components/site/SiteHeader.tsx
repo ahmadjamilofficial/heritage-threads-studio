@@ -1,24 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
-import { readCatalogCollections, readCatalogSales } from "@/lib/catalog-store";
+import { readCatalogCollections, readCatalogSales, readCatalogTopBarSettings } from "@/lib/catalog-store";
 import { mainNav, type SiteCollection, type SiteSale } from "@/lib/site-data";
 
-const subCategoryLinks = [
-  { label: "New In", href: "/shop?cat=new" },
-  { label: "Ready To Wear", href: "/shop?cat=suits" },
-  { label: "Unstitched", href: "/shop?cat=unstitched" },
-  { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
-  { label: "Dress Pants", href: "/shop?cat=dress-pants" },
-  { label: "Kurta", href: "/shop?cat=kurta" },
-  { label: "Sherwanis", href: "/shop?cat=sherwanis" },
-  { label: "Bespoke", href: "/bespoke" },
-];
+type MobileSectionKey = "categories" | "collections" | "support";
 
-type MobileSectionKey = "departments" | "featured" | "collections" | "support";
+const utilityLinks = [
+  { label: "Store Locator", href: "/stores" },
+  { label: "Track Order", href: "/track" },
+];
 
 export function SiteHeader() {
   const { count } = useCart();
@@ -26,19 +20,23 @@ export function SiteHeader() {
   const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const accountHref = effectiveAdmin ? "/admin" : user ? "/account" : "/auth";
   const [open, setOpen] = useState(false);
-  const [promoHidden, setPromoHidden] = useState(false);
   const [collections, setCollections] = useState<SiteCollection[]>([]);
   const [sales, setSales] = useState<SiteSale[]>([]);
+  const [topBar, setTopBar] = useState(() => readCatalogTopBarSettings());
   const [expanded, setExpanded] = useState<Record<MobileSectionKey, boolean>>({
-    departments: true,
-    featured: true,
+    categories: true,
     collections: true,
     support: true,
   });
 
   useEffect(() => {
-    setCollections(readCatalogCollections().filter((item) => item.active));
+    setCollections(
+      readCatalogCollections()
+        .filter((item) => item.active)
+        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    );
     setSales(readCatalogSales().filter((item) => item.active));
+    setTopBar(readCatalogTopBarSettings());
   }, []);
 
   useEffect(() => {
@@ -48,271 +46,168 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  useEffect(() => {
-    const onScroll = () => {
-      setPromoHidden(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const latestSale = useMemo(
     () => [...sales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
     [sales],
   );
 
-  const departmentLinks = useMemo(
+  const categoryNav = useMemo(
     () =>
-      [...collections]
+      mainNav.slice(0, 6).map((item) => ({
+        label: item.label,
+        href: item.href,
+      })),
+    [],
+  );
+
+  const collectionLinks = useMemo(
+    () =>
+      collections
         .filter((item) => item.showInNavbar !== false)
-        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
         .map((item) => ({
           label: item.navLabel || item.name,
           href: `/collections/${item.slug}`,
         })),
     [collections],
   );
-  const splitIndex = Math.ceil(departmentLinks.length / 2);
-  const primarySplitIndex = Math.ceil(mainNav.length / 2);
-  const leftPrimaryNav = mainNav.slice(0, primarySplitIndex);
-  const rightPrimaryNav = mainNav.slice(primarySplitIndex);
-  const featuredCollections = departmentLinks.slice(0, Math.max(splitIndex + 1, 4));
+
+  const announcementMessage =
+    topBar.enabled && topBar.message
+      ? topBar.message
+      : latestSale
+        ? `${latestSale.title} ${latestSale.discountPercent}% Off`
+        : "New season arrivals are now live";
+  const announcementHref =
+    topBar.enabled && topBar.ctaHref ? topBar.ctaHref : latestSale ? "/shop?sale=1" : "/shop";
+  const announcementCta =
+    topBar.enabled && topBar.ctaLabel ? topBar.ctaLabel : "Discover";
 
   const toggleSection = (section: MobileSectionKey) => {
     setExpanded((current) => ({ ...current, [section]: !current[section] }));
   };
 
-  const closeMenu = () => setOpen(false);
-
   return (
-    <header className="sticky top-0 z-50 bg-white">
-      <div
-        className={`overflow-hidden border-[#e0e0e0] bg-[#f5f5f5] px-4 transition-all duration-300 md:px-8 ${
-          promoHidden ? "max-h-0 border-b-0 py-0 opacity-0" : "max-h-10 border-b opacity-100"
-        }`}
-      >
-        <div className="site-shell flex h-10 items-center justify-center text-center text-[9px] tracking-[0.04em] text-[#4d4d4d]">
-          <span>
-            {latestSale
-              ? `${latestSale.title} ${latestSale.discountPercent}% Off`
-              : "Seasonal arrivals are now live"}{" "}
-            <a
-              href={latestSale ? "/shop?sale=1" : "/shop"}
-              className="font-semibold text-[#b73a35]"
-            >
-              Discover Now
+    <header className="sticky top-0 z-50 bg-[#f7f7f7]">
+      <div className="border-b border-black/6 bg-[#efefef]">
+        <div className="site-shell grid h-8 grid-cols-[1fr_auto_1fr] items-center px-4 md:px-0">
+          <div className="hidden items-center gap-5 md:flex">
+            {utilityLinks.map((item) => (
+              <a key={item.href} href={item.href} className="text-[11px] font-light uppercase tracking-[0.12em] text-black/48 transition hover:text-black/80">
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <div className="truncate text-center text-[11px] font-light uppercase tracking-[0.12em] text-black/64">
+            {announcementMessage}{" "}
+            <a href={announcementHref} className="text-black/82 transition hover:text-black">
+              {announcementCta}
             </a>
-          </span>
+          </div>
+          <div className="hidden justify-end md:flex">
+            <a href={accountHref} className="text-[11px] font-light uppercase tracking-[0.12em] text-black/48 transition hover:text-black/80">
+              {user ? "Account" : "Sign In"}
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="border-b border-[#ececec] px-4 py-2 md:px-8 md:py-0">
-        <div className="site-shell grid grid-cols-[92px_minmax(0,1fr)_92px] items-center gap-2 lg:grid-cols-[minmax(160px,1fr)_minmax(0,1.2fr)_auto_minmax(0,1.2fr)_minmax(120px,1fr)] lg:gap-4 xl:grid-cols-[minmax(180px,1fr)_minmax(0,1.35fr)_auto_minmax(0,1.35fr)_minmax(140px,1fr)] xl:gap-6">
+      <div className="border-b border-black/8 bg-[#f7f7f7]">
+        <div className="site-shell grid h-[72px] grid-cols-[48px_1fr_48px] items-center gap-2 px-4 md:grid-cols-[1fr_auto_1fr] md:px-0">
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
+            className="inline-flex h-10 w-10 items-center justify-center md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav-drawer"
-            className="relative z-20 flex items-center gap-2 text-[#3a3835] lg:hidden"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           >
-            {open ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
-            <span className="text-[10px] uppercase tracking-[0.16em]">Menu</span>
+            {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
           </button>
 
-          <div className="hidden lg:flex lg:min-h-[58px] lg:items-center lg:gap-4 lg:text-[9px] lg:font-light lg:uppercase lg:tracking-[0.12em] lg:text-[#4f4f4f] xl:gap-7 xl:text-[10px] xl:tracking-[0.14em]">
-            <a href={accountHref} className="transition hover:text-[#111]">
-              {user ? "Account" : "Sign In"}
-            </a>
-            <a href="/track" className="transition hover:text-[#111]">
-              Tracking
-            </a>
-            <a href="/bespoke" className="transition hover:text-[#111]">
-              Gifting
-            </a>
-          </div>
-
-          <nav className="hidden lg:flex lg:min-h-[58px] lg:items-center lg:justify-end lg:gap-4 xl:gap-7">
-            {leftPrimaryNav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.1em] text-[#1f1f1f] transition hover:text-[#b73a35] xl:text-[10px] xl:tracking-[0.11em]"
-              >
+          <nav className="hidden items-center gap-8 md:flex">
+            {categoryNav.map((item) => (
+              <a key={item.href} href={item.href} className="text-[13px] font-light uppercase tracking-[0.14em] text-black/72 transition duration-[250ms] ease-out hover:text-black">
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="min-w-0 px-2 py-1.5 text-center md:py-2">
+          <div className="flex justify-center">
             <BrandLogo compact className="justify-center" />
           </div>
 
-          <nav className="hidden lg:flex lg:min-h-[58px] lg:items-center lg:gap-4 xl:gap-7">
-            {rightPrimaryNav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.1em] text-[#1f1f1f] transition hover:text-[#b73a35] xl:text-[10px] xl:tracking-[0.11em]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center justify-end gap-2.5 text-[#3a3835] lg:min-h-[58px] lg:gap-3 xl:gap-4">
-            <Link to="/shop" aria-label="Search">
+          <div className="flex items-center justify-end gap-3 md:gap-4">
+            <IconLink href="/shop" label="Search">
               <Search size={18} strokeWidth={1.5} />
-            </Link>
-            <a href="/account" aria-label="Wishlist">
+            </IconLink>
+            <IconLink href="/account" label="Wishlist">
               <Heart size={18} strokeWidth={1.5} />
-            </a>
-            <Link to="/cart" className="relative" aria-label="Bag">
+            </IconLink>
+            <IconLink href={accountHref} label="Account">
+              <User size={18} strokeWidth={1.5} />
+            </IconLink>
+            <Link to="/cart" className="relative inline-flex h-10 w-10 items-center justify-center text-black/76 transition duration-[250ms] ease-out hover:text-black" aria-label="Cart">
               <ShoppingBag size={18} strokeWidth={1.5} />
-              <span className="absolute -right-2.5 -top-1.5 text-[9px] font-bold">{count}</span>
+              <span className="absolute right-0.5 top-1 text-[9px] font-medium">{count}</span>
             </Link>
           </div>
         </div>
       </div>
 
-      <div className="hidden border-b border-[#ececec] px-4 lg:block lg:px-8">
-        <div className="site-shell flex items-center gap-5 overflow-x-auto py-2.5">
-          <button
-            type="button"
-            className="shrink-0 text-[10px] font-light uppercase tracking-[0.16em] text-[#535353]"
-          >
-            Pakistan / PKR
-          </button>
-          <div className="flex min-w-0 flex-1 items-center justify-center gap-6 xl:gap-8">
-            {featuredCollections.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="shrink-0 whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.14em] text-[#1f1f1f] transition hover:text-[#b73a35] xl:text-[10px]"
-              >
-                {item.label}
-              </a>
-            ))}
-            <span className="h-3 w-px shrink-0 bg-[#d9d2ca]" aria-hidden="true" />
-            {subCategoryLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="shrink-0 whitespace-nowrap text-[9px] font-light uppercase tracking-[0.13em] text-[#666] transition hover:text-[#111] xl:text-[10px]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+      <div className="hidden border-b border-black/6 bg-[#f7f7f7] md:block">
+        <div className="site-shell flex items-center justify-center gap-8 overflow-x-auto px-4 py-3 xl:px-0">
+          {collectionLinks.slice(0, 7).map((item) => (
+            <a key={item.href} href={item.href} className="whitespace-nowrap text-[11px] font-light uppercase tracking-[0.16em] text-black/52 transition duration-[250ms] ease-out hover:text-black">
+              {item.label}
+            </a>
+          ))}
         </div>
       </div>
 
       {open ? (
         <>
-          <button
-            type="button"
-            aria-label="Close menu overlay"
-            className="fixed inset-0 z-40 bg-black/25 lg:hidden"
-            onClick={closeMenu}
-          />
-          <div
-            id="mobile-nav-drawer"
-            className={`fixed inset-x-0 z-50 overflow-y-auto border-b border-[#ececec] bg-white shadow-[0_24px_40px_-28px_rgba(0,0,0,0.35)] transition-all duration-300 lg:hidden ${
-              promoHidden ? "top-[58px] max-h-[calc(100dvh-58px)]" : "top-[98px] max-h-[calc(100dvh-98px)]"
-            }`}
-          >
-            <div className="mx-auto max-w-[1200px] px-4 py-3 lg:hidden">
-              <MobileMenuSection
-                title="Collections"
-                open={expanded.departments}
-                onToggle={() => toggleSection("departments")}
-              >
-                {departmentLinks.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMenu}
-                    className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </MobileMenuSection>
+          <button type="button" className="fixed inset-0 z-40 bg-black/18 md:hidden" onClick={() => setOpen(false)} aria-label="Close menu overlay" />
+          <div id="mobile-nav-drawer" className="fixed inset-x-0 top-[104px] z-50 max-h-[calc(100dvh-104px)] overflow-y-auto border-b border-black/8 bg-[#f7f7f7] px-4 py-4 shadow-[0_16px_40px_rgba(0,0,0,0.06)] md:hidden">
+            <MobileMenuSection title="Categories" open={expanded.categories} onToggle={() => toggleSection("categories")}>
+              {categoryNav.map((item) => (
+                <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="block border-b border-black/6 py-3 text-[12px] uppercase tracking-[0.14em] text-black/76">
+                  {item.label}
+                </a>
+              ))}
+            </MobileMenuSection>
 
-              <MobileMenuSection
-                title="Garments"
-                open={expanded.featured}
-                onToggle={() => toggleSection("featured")}
-              >
-                {subCategoryLinks.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={closeMenu}
-                    className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </MobileMenuSection>
+            <MobileMenuSection title="Collections" open={expanded.collections} onToggle={() => toggleSection("collections")}>
+              {collectionLinks.map((item) => (
+                <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="block border-b border-black/6 py-3 text-[12px] uppercase tracking-[0.14em] text-black/76">
+                  {item.label}
+                </a>
+              ))}
+            </MobileMenuSection>
 
-              <MobileMenuSection
-                title="Editions"
-                open={expanded.collections}
-                onToggle={() => toggleSection("collections")}
-              >
-                {departmentLinks.length ? (
-                  departmentLinks.map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeMenu}
-                      className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]"
-                    >
-                      {item.label}
-                    </a>
-                  ))
-                ) : (
-                  <p className="py-3 text-sm text-[#6b665f]">No active collections yet.</p>
-                )}
-              </MobileMenuSection>
-
-              <MobileMenuSection
-                title="Support"
-                open={expanded.support}
-                onToggle={() => toggleSection("support")}
-              >
-                {[
-                  { label: "About", href: "/about" },
-                  { label: "Experience", href: "/experience" },
-                  { label: "Vision", href: "/vision" },
-                  { label: "Contact", href: "/contact" },
-                  { label: "Track Order", href: "/track" },
-                  { label: "Shipping", href: "/shipping" },
-                  { label: "Store Information", href: "/stores" },
-                  ...(!effectiveAdmin
-                    ? [{ label: user ? "Account" : "Sign In", href: accountHref }]
-                    : []),
-                ].map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={closeMenu}
-                    className="block border-b border-[#f0f0f0] py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#2f2f2f]"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                <div className="pt-3 text-[10px] uppercase tracking-[0.12em] text-[#6b665f]">
-                  <div>+92 322 3213800</div>
-                  <div className="mt-2">GT road, gondawala chowk, Gujranwala</div>
-                </div>
-              </MobileMenuSection>
-            </div>
+            <MobileMenuSection title="Support" open={expanded.support} onToggle={() => toggleSection("support")}>
+              {[
+                { label: "Shop All", href: "/shop" },
+                { label: "Stores", href: "/stores" },
+                { label: "Track Order", href: "/track" },
+                { label: user ? "Account" : "Sign In", href: accountHref },
+              ].map((item) => (
+                <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="block border-b border-black/6 py-3 text-[12px] uppercase tracking-[0.14em] text-black/76">
+                  {item.label}
+                </a>
+              ))}
+            </MobileMenuSection>
           </div>
         </>
       ) : null}
     </header>
+  );
+}
+
+function IconLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+  return (
+    <a href={href} aria-label={label} className="inline-flex h-10 w-10 items-center justify-center text-black/76 transition duration-[250ms] ease-out hover:text-black">
+      {children}
+    </a>
   );
 }
 
@@ -328,18 +223,10 @@ function MobileMenuSection({
   children: ReactNode;
 }) {
   return (
-    <section className="border-b border-[#ececec] py-0.5">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full items-center justify-between py-2 text-left text-[10px] uppercase tracking-[0.18em] text-[#1f1d1a]"
-      >
+    <section className="border-b border-black/8 py-1">
+      <button type="button" onClick={onToggle} className="flex w-full items-center justify-between py-3 text-left text-[11px] uppercase tracking-[0.18em] text-black/82">
         <span>{title}</span>
-        <ChevronDown
-          size={14}
-          strokeWidth={1.5}
-          className={`transition-transform ${open ? "rotate-180" : ""}`}
-        />
+        <span className="text-[14px] leading-none">{open ? "−" : "+"}</span>
       </button>
       {open ? <div className="pb-2">{children}</div> : null}
     </section>

@@ -1,18 +1,21 @@
 import {
   articles,
   collections,
+  defaultTopBarSettings,
   products,
   sales,
   type SiteArticle,
   type SiteCollection,
   type SiteProduct,
   type SiteSale,
+  type SiteTopBarSettings,
 } from "@/lib/site-data";
 
 const PRODUCTS_KEY = "jt_catalog_products_v1";
 const COLLECTIONS_KEY = "jt_catalog_collections_v1";
 const SALES_KEY = "jt_catalog_sales_v1";
 const ARTICLES_KEY = "jt_catalog_articles_v1";
+const TOP_BAR_KEY = "jt_site_top_bar_v1";
 
 function safeRead<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -27,6 +30,15 @@ function safeRead<T>(key: string, fallback: T): T {
 function safeWrite<T>(key: string, value: T) {
   if (typeof window === "undefined") return;
   localStorage.setItem(key, JSON.stringify(value));
+}
+
+function normalizeTopBarSettings(item: Partial<SiteTopBarSettings>): SiteTopBarSettings {
+  return {
+    enabled: item.enabled ?? defaultTopBarSettings.enabled,
+    message: item.message ?? defaultTopBarSettings.message,
+    ctaLabel: item.ctaLabel ?? defaultTopBarSettings.ctaLabel,
+    ctaHref: item.ctaHref ?? defaultTopBarSettings.ctaHref,
+  };
 }
 
 function normalizeCatalogSale(item: Partial<SiteSale>): SiteSale {
@@ -115,6 +127,14 @@ export function readCatalogArticles(): SiteArticle[] {
 
 export function writeCatalogArticles(next: SiteArticle[]) {
   safeWrite(ARTICLES_KEY, next);
+}
+
+export function readCatalogTopBarSettings(): SiteTopBarSettings {
+  return normalizeTopBarSettings(safeRead(TOP_BAR_KEY, defaultTopBarSettings));
+}
+
+export function writeCatalogTopBarSettings(next: SiteTopBarSettings) {
+  safeWrite(TOP_BAR_KEY, normalizeTopBarSettings(next));
 }
 
 export function makeId(prefix: string) {
