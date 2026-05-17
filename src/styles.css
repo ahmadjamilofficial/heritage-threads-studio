@@ -53,7 +53,7 @@
 :root {
   --radius: 0;
   --site-header-topbar: 41px;
-  --site-header-main: 60px;
+  --site-header-main: 72px;
   --site-header-subnav: 0px;
   --site-header-total: calc(
     var(--site-header-topbar) + var(--site-header-main) + var(--site-header-subnav)

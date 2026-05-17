@@ -1,41 +1,126 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
-import { readCatalogCollections, readCatalogSales, readCatalogTopBarSettings } from "@/lib/catalog-store";
 import { formatPKR } from "@/lib/constants";
+import { readCatalogCollections, readCatalogSales, readCatalogTopBarSettings } from "@/lib/catalog-store";
 import { mainNav, type SiteCollection, type SiteSale } from "@/lib/site-data";
 
 type MobileSectionKey = "categories" | "collections" | "support";
 
+type MegaMenuConfig = {
+  columns: { heading: string; links: { label: string; href: string }[] }[];
+  featured: { label: string; href: string; image: string }[];
+};
+
 const ANNOUNCEMENT_STORAGE_KEY = "jt_announcement_dismissed";
 
 const utilityLinks = [
+  { label: "Sign In", href: "/auth" },
+  { label: "Tracking Info", href: "/track" },
   { label: "Stores", href: "/stores" },
-  { label: "Track Order", href: "/track" },
 ];
+
+const megaMenus: Record<string, MegaMenuConfig> = {
+  New: {
+    columns: [
+      {
+        heading: "Shop By Category",
+        links: [
+          { label: "New Arrivals", href: "/shop?cat=new" },
+          { label: "Ready To Wear", href: "/shop?cat=kurta" },
+          { label: "Formal Dressing", href: "/shop?cat=sherwanis" },
+        ],
+      },
+      {
+        heading: "Featured",
+        links: [
+          { label: "Festive Edit", href: "/collections/festive-edit" },
+          { label: "Wedding House", href: "/collections/wedding-house" },
+          { label: "Minimalism", href: "/collections/minimal-line" },
+        ],
+      },
+    ],
+    featured: [
+      { label: "Festive Edit", href: "/collections/festive-edit", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+      { label: "Wedding House", href: "/collections/wedding-house", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+      { label: "Summer Wear", href: "/collections/summer-light", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+    ],
+  },
+  Suits: {
+    columns: [
+      {
+        heading: "Shop By Category",
+        links: [
+          { label: "Two Piece Suits", href: "/shop?cat=suits" },
+          { label: "Waistcoats", href: "/shop?cat=waistcoats" },
+          { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
+        ],
+      },
+      {
+        heading: "Shop By Collection",
+        links: [
+          { label: "Office Core", href: "/collections/office-core" },
+          { label: "Minimalism", href: "/collections/minimal-line" },
+          { label: "Wedding House", href: "/collections/wedding-house" },
+        ],
+      },
+    ],
+    featured: [
+      { label: "Office Core", href: "/collections/office-core", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+      { label: "Minimalism", href: "/collections/minimal-line", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+      { label: "Wedding House", href: "/collections/wedding-house", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+    ],
+  },
+  Sherwanis: {
+    columns: [
+      {
+        heading: "Shop By Category",
+        links: [
+          { label: "Wedding Sherwanis", href: "/shop?cat=sherwanis" },
+          { label: "Formal Kurtas", href: "/shop?cat=kurta" },
+          { label: "Ceremonial Waistcoats", href: "/shop?cat=waistcoats" },
+        ],
+      },
+      {
+        heading: "Shop By Collection",
+        links: [
+          { label: "Wedding House", href: "/collections/wedding-house" },
+          { label: "Festive Edit", href: "/collections/festive-edit" },
+          { label: "Summer Wear", href: "/collections/summer-light" },
+        ],
+      },
+    ],
+    featured: [
+      { label: "Wedding House", href: "/collections/wedding-house", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+      { label: "Festive Edit", href: "/collections/festive-edit", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+      { label: "Summer Wear", href: "/collections/summer-light", image: "/janjua%20tailors%20vc.JPG.jpeg" },
+    ],
+  },
+};
 
 export function SiteHeader() {
   const { count, items, remove, setQty, subtotal } = useCart();
   const { isAdmin, user } = useAuth();
   const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const accountHref = effectiveAdmin ? "/admin" : user ? "/account" : "/auth";
-  const showAccountAccess = Boolean(user);
   const accountLabel = user ? "Account" : "Sign In";
+  const showAccountAccess = true;
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [isSticky, setIsSticky] = useState(false);
   const [announcementVisible, setAnnouncementVisible] = useState(true);
   const [collections, setCollections] = useState<SiteCollection[]>([]);
   const [sales, setSales] = useState<SiteSale[]>([]);
   const [topBar, setTopBar] = useState(() => readCatalogTopBarSettings());
+  const [activeMega, setActiveMega] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<Record<MobileSectionKey, boolean>>({
     categories: true,
     collections: true,
     support: true,
   });
+  const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     try {
@@ -59,20 +144,19 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsSticky(window.scrollY > (announcementVisible ? 41 : 0));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [announcementVisible]);
-
-  useEffect(() => {
     document.body.style.overflow = menuOpen || cartOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [cartOpen, menuOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   const latestSale = useMemo(
     () => [...sales].sort((a, b) => b.startDate.localeCompare(a.startDate))[0] ?? null,
@@ -104,18 +188,14 @@ export function SiteHeader() {
       ? topBar.message
       : latestSale
         ? `${latestSale.title} ${latestSale.discountPercent}% Off`
-        : "Seasonal wardrobe event now available";
+        : "Step into the season with our latest arrivals";
   const announcementHref =
     topBar.enabled && topBar.ctaHref ? topBar.ctaHref : latestSale ? "/shop?sale=1" : "/shop";
   const announcementCta =
-    topBar.enabled && topBar.ctaLabel ? topBar.ctaLabel : "Discover";
+    topBar.enabled && topBar.ctaLabel ? topBar.ctaLabel : "Shop Now";
 
   const shipping = items.length ? 450 : 0;
   const total = subtotal + shipping;
-
-  const toggleSection = (section: MobileSectionKey) => {
-    setExpanded((current) => ({ ...current, [section]: !current[section] }));
-  };
 
   const dismissAnnouncement = () => {
     setAnnouncementVisible(false);
@@ -124,94 +204,200 @@ export function SiteHeader() {
     } catch {}
   };
 
+  const toggleSection = (section: MobileSectionKey) => {
+    setExpanded((current) => ({ ...current, [section]: !current[section] }));
+  };
+
+  const openMega = (label: string) => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setActiveMega(megaMenus[label] ? label : null);
+  };
+
+  const scheduleCloseMega = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setActiveMega(null);
+      closeTimerRef.current = null;
+    }, 180);
+  };
+
   return (
     <>
-      <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ease-out ${isSticky ? "shadow-[0_2px_12px_rgba(0,0,0,0.08)]" : "shadow-none"}`}>
-        {announcementVisible ? (
-          <div className="border-b border-[#e5e5e5] bg-[#f5f5f5]">
-            <div className="site-shell relative grid h-[41px] grid-cols-[1fr_auto_1fr] items-center">
-              <div className="hidden items-center gap-4 md:flex">
-                {utilityLinks.map((item) => (
-                  <a key={item.href} href={item.href} className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">
-                    {item.label}
+      {announcementVisible ? (
+        <div className="relative flex h-[34px] items-center justify-center overflow-hidden bg-[#121212] px-12 text-center text-[11px] font-medium tracking-[0.06em] text-white">
+          <span className="truncate">
+            {announcementMessage}{" "}
+            <a href={announcementHref} className="font-semibold text-[#d8a25c] underline underline-offset-2">
+              {announcementCta}
+            </a>
+          </span>
+          <button
+            type="button"
+            onClick={dismissAnnouncement}
+            aria-label="Dismiss announcement"
+            className="absolute right-2 inline-flex h-8 w-8 items-center justify-center text-white/86"
+          >
+            <X size={14} strokeWidth={1.5} />
+          </button>
+        </div>
+      ) : null}
+
+      <div className="hidden h-[34px] items-center justify-between border-b border-[#ebebeb] bg-white px-6 lg:flex">
+        <div className="flex items-center gap-[22px]">
+          {utilityLinks.map((item) => (
+            <a key={item.href} href={item.href} className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f]">
+              {item.label}
+            </a>
+          ))}
+        </div>
+        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2a2a2a]">
+          <span>PKR</span>
+          <span className="text-[#8f8f8f]">Pakistan</span>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-50 bg-white">
+        <div className="border-b border-[#e0e0e0] bg-white">
+          <div className="mx-auto grid h-[60px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-stretch px-4 md:px-6">
+            <div className="flex items-stretch">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((value) => !value)}
+                className="inline-flex h-full w-12 items-center justify-center lg:hidden"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav-drawer"
+                aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              >
+                {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
+              </button>
+
+              <div className="hidden items-stretch lg:flex">
+                {["Women", "Men", "Fragrance & Beauty", "Teens"].map((label, index) => (
+                  <a
+                    key={label}
+                    href={index === 1 ? "/shop" : "/collections/festive-edit"}
+                    className={`flex items-center border-b-2 px-[15px] text-[10.5px] font-bold uppercase tracking-[0.19em] transition-colors duration-200 ${
+                      index === 1 ? "border-[#9b410f] text-[#9b410f]" : "border-transparent text-[#2a2a2a] hover:text-[#9b410f]"
+                    }`}
+                  >
+                    {label}
                   </a>
                 ))}
               </div>
-              <div className="truncate px-8 text-center text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">
-                {announcementMessage}{" "}
-                <a href={announcementHref} className="text-[#111111]">
-                  {announcementCta}
-                </a>
+            </div>
+
+            <div className="flex items-center justify-center">
+              <BrandLogo compact className="justify-center" />
+            </div>
+
+            <div className="ml-auto flex items-center justify-end gap-3 md:gap-5">
+              <a href="/shop" className="hidden text-[10px] font-bold uppercase tracking-[0.15em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f] md:inline-flex">
+                Search
+              </a>
+              <a href="/account" className="hidden text-[10px] font-bold uppercase tracking-[0.15em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f] md:inline-flex">
+                Wishlist
+              </a>
+              <a href={accountHref} className="hidden text-[10px] font-bold uppercase tracking-[0.15em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f] md:inline-flex">
+                {accountLabel}
+              </a>
+              <div className="flex items-center gap-1 sm:hidden">
+                <IconLink href="/shop" label="Search">
+                  <Search size={18} strokeWidth={1.5} />
+                </IconLink>
+                <button type="button" onClick={() => setCartOpen(true)} className="relative inline-flex h-10 w-10 items-center justify-center text-[#111111]" aria-label="Open cart drawer">
+                  <ShoppingBag size={18} strokeWidth={1.5} />
+                  <span className="absolute right-[6px] top-[8px] text-[9px] font-semibold text-[#111111]">{count}</span>
+                </button>
               </div>
-              <div className="hidden justify-end md:flex">
+              <div className="hidden items-center gap-3 sm:flex">
+                <IconLink href="/shop" label="Search">
+                  <Search size={18} strokeWidth={1.5} />
+                </IconLink>
+                <IconLink href="/account" label="Wishlist">
+                  <Heart size={18} strokeWidth={1.5} />
+                </IconLink>
                 {showAccountAccess ? (
-                  <a href={accountHref} className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">
-                    {accountLabel}
-                  </a>
-                ) : (
-                  <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">{accountLabel}</span>
-                )}
+                  <IconLink href={accountHref} label="Account">
+                    <User size={18} strokeWidth={1.5} />
+                  </IconLink>
+                ) : null}
+                <button type="button" onClick={() => setCartOpen(true)} className="relative inline-flex h-10 w-10 items-center justify-center text-[#111111]" aria-label="Open cart drawer">
+                  <ShoppingBag size={18} strokeWidth={1.5} />
+                  <span className="absolute right-[6px] top-[8px] text-[9px] font-semibold text-[#111111]">{count}</span>
+                </button>
               </div>
-              <button type="button" onClick={dismissAnnouncement} aria-label="Dismiss announcement" className="absolute right-0 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center text-[#111111]">
-                <X size={14} strokeWidth={1.5} />
-              </button>
             </div>
           </div>
-        ) : null}
+        </div>
 
-        <div className="border-b border-[#e5e5e5] bg-white">
-          <div className="site-shell relative flex h-[60px] items-center justify-between">
-            <button
-              type="button"
-              onClick={() => setMenuOpen((value) => !value)}
-              className="inline-flex h-10 w-10 items-center justify-center md:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav-drawer"
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            >
-              {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
-            </button>
-
-            <nav className="hidden items-center gap-6 lg:flex">
-              {categoryNav.map((item) => (
-                <a key={item.href} href={item.href} className="text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
+        <div className="relative hidden border-b border-[#e0e0e0] bg-white lg:block">
+          <div className="mx-auto flex h-[42px] max-w-[1440px] items-stretch overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {categoryNav.map((item) => (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => openMega(item.label)}
+                onMouseLeave={scheduleCloseMega}
+              >
+                <a
+                  href={item.href}
+                  className={`flex h-full items-center border-b-2 px-[18px] text-[10.5px] font-bold uppercase tracking-[0.17em] transition-colors duration-200 ${
+                    activeMega === item.label ? "border-[#9b410f] text-[#9b410f]" : "border-transparent text-[#2a2a2a] hover:text-[#9b410f]"
+                  }`}
+                >
                   {item.label}
                 </a>
-              ))}
-            </nav>
 
-            <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <BrandLogo compact className="pointer-events-auto justify-center" />
-            </div>
+                {megaMenus[item.label] ? (
+                  <div
+                    className={`absolute left-0 top-[calc(100%+1px)] w-[720px] origin-top bg-white px-[30px] pb-[26px] pt-[30px] shadow-[0_12px_40px_rgba(0,0,0,0.13)] transition duration-200 ${
+                      activeMega === item.label ? "pointer-events-auto translate-y-0 border-t-2 border-[#9b410f] opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
+                    }`}
+                    onMouseEnter={() => openMega(item.label)}
+                    onMouseLeave={scheduleCloseMega}
+                  >
+                    <div className="grid grid-cols-[180px_180px_1fr] gap-7">
+                      {megaMenus[item.label].columns.map((column) => (
+                        <div key={column.heading}>
+                          <div className="mb-3 text-[9px] font-bold uppercase tracking-[0.22em] text-[#9b410f]">{column.heading}</div>
+                          {column.links.map((link) => (
+                            <a key={link.label} href={link.href} className="block py-[5px] text-[11px] tracking-[0.03em] text-[#3a3a3a] transition-all duration-150 hover:pl-1 hover:text-[#9b410f]">
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      ))}
 
-            <div className="ml-auto flex items-center gap-4">
-              <a href="/tailor-your-own" className="hidden border border-[#111111] px-6 py-[10px] text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111] lg:inline-flex">
-                Tailor Your Own
-              </a>
-              <IconLink href="/shop" label="Search">
-                <Search size={20} strokeWidth={1.5} />
-              </IconLink>
-              <IconLink href="/account" label="Wishlist" className="hidden sm:inline-flex">
-                <Heart size={20} strokeWidth={1.5} />
-              </IconLink>
-              {showAccountAccess ? (
-                <IconLink href={accountHref} label="Account" className="hidden sm:inline-flex">
-                  <User size={20} strokeWidth={1.5} />
-                </IconLink>
-              ) : null}
-              <button type="button" onClick={() => setCartOpen(true)} className="relative inline-flex h-10 w-10 items-center justify-center text-[#111111]" aria-label="Open cart drawer">
-                <ShoppingBag size={20} strokeWidth={1.5} />
-                <span className="absolute right-[2px] top-[6px] text-[10px] font-medium text-[#111111]">{count}</span>
-              </button>
-            </div>
+                      <div>
+                        <div className="mb-3 text-[9px] font-bold uppercase tracking-[0.22em] text-[#9b410f]">Featured</div>
+                        <div className="grid grid-cols-3 gap-2">
+                          {megaMenus[item.label].featured.map((featured) => (
+                            <a key={featured.label} href={featured.href} className="group block overflow-hidden">
+                              <img src={featured.image} alt={featured.label} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.05]" />
+                              <div className="mt-[5px] text-[8.5px] font-bold uppercase tracking-[0.12em] text-[#333333]">{featured.label}</div>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ))}
+            <div className="ml-auto flex items-center pl-[18px] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#555555]">PKR</div>
           </div>
         </div>
       </header>
 
       {menuOpen ? (
         <>
-          <button type="button" className="fixed inset-0 z-40 bg-black/30 md:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu overlay" />
-          <div id="mobile-nav-drawer" className="fixed inset-y-0 left-0 z-50 w-[86vw] max-w-[360px] overflow-y-auto border-r border-[#e5e5e5] bg-white px-5 py-6 md:hidden">
+          <button type="button" className="fixed inset-0 z-40 bg-black/30 lg:hidden" onClick={() => setMenuOpen(false)} aria-label="Close menu overlay" />
+          <div id="mobile-nav-drawer" className="fixed inset-y-0 left-0 z-50 w-[86vw] max-w-[360px] overflow-y-auto border-r border-[#e5e5e5] bg-white px-5 py-6 lg:hidden">
             <div className="mb-6 flex items-center justify-between">
               <BrandLogo compact />
               <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu" className="inline-flex h-10 w-10 items-center justify-center">
@@ -244,17 +430,11 @@ export function SiteHeader() {
                 { label: "Shop", href: "/shop" },
                 { label: "Stores", href: "/stores" },
                 { label: "Track Order", href: "/track" },
-                ...(showAccountAccess ? [{ label: accountLabel, href: accountHref, clickable: true }] : [{ label: accountLabel, href: "", clickable: false }]),
+                { label: accountLabel, href: accountHref },
               ].map((item) => (
-                item.clickable ? (
-                  <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block border-b border-[#e5e5e5] py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
-                    {item.label}
-                  </a>
-                ) : (
-                  <span key={item.label} className="block border-b border-[#e5e5e5] py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
-                    {item.label}
-                  </span>
-                )
+                <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block border-b border-[#e5e5e5] py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
+                  {item.label}
+                </a>
               ))}
             </MobileMenuSection>
           </div>
@@ -280,9 +460,7 @@ export function SiteHeader() {
                       <img src={item.image} alt={item.name} className="aspect-[3/4] h-full w-full object-cover" />
                       <div>
                         <h3 className="text-[13px] font-semibold text-[#111111]">{item.name}</h3>
-                        <p className="mt-1 text-[11px] text-[#999999]">
-                          {[item.size, item.color, item.shade].filter(Boolean).join(" / ")}
-                        </p>
+                        <p className="mt-1 text-[11px] text-[#999999]">{[item.size, item.color, item.shade].filter(Boolean).join(" / ")}</p>
                         <p className="mt-2 text-[13px] font-semibold text-[#111111]">{formatPKR(item.price)}</p>
                         <div className="mt-3 flex items-center justify-between">
                           <div className="inline-flex border border-[#e5e5e5]">
@@ -349,15 +527,13 @@ function IconLink({
   href,
   label,
   children,
-  className,
 }: {
   href: string;
   label: string;
   children: ReactNode;
-  className?: string;
 }) {
   return (
-    <a href={href} aria-label={label} className={`inline-flex h-10 w-10 items-center justify-center text-[#111111] ${className ?? ""}`}>
+    <a href={href} aria-label={label} className="inline-flex h-10 w-10 items-center justify-center text-[#111111]">
       {children}
     </a>
   );
