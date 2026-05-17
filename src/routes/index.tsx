@@ -6,7 +6,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
 import { buildCanonicalLink, buildRobotsContent, toAbsoluteUrl } from "@/lib/seo";
-import { articles, categories, collections, products, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
+import { categories, collections, products, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,56 +48,44 @@ function Home() {
     setLiveSales(readCatalogSales().filter((item) => item.active));
   }, []);
 
-  const heroProduct = liveProducts[0] ?? products[0];
-  const categoryTiles = categories.slice(0, 6);
   const featuredSales = useMemo(
     () =>
       [...liveSales]
         .filter((item) => item.showOnHomepage)
-        .sort((a, b) => b.startDate.localeCompare(a.startDate)),
+        .sort((a, b) => b.startDate.localeCompare(a.startDate))
+        .map((sale, index) => ({
+          ...sale,
+          bannerImage: unsplashImage(`tailored menswear editorial ${sale.title}`, 1800, 950, index + 1),
+        })),
     [liveSales],
   );
+
+  const categoryTiles = categories.slice(0, 6).map((category, index) => ({
+    ...category,
+    image: unsplashImage(`${category.name} menswear studio`, 900, 900, index + 11),
+  }));
+
+  const railProducts = liveProducts.slice(0, 6).map((product, index) => ({
+    ...product,
+    image: unsplashImage(`${product.category} mens fashion`, 900, 1200, index + 21),
+  }));
+
   const featureCollection = liveCollections[0] ?? collections[0];
-  const railProducts = liveProducts.slice(0, 8);
-  const editorialCards = [
-    {
-      title: liveCollections[1]?.heroTitle ?? "Summer Wear",
-      eyebrow: liveCollections[1]?.heroEyebrow ?? "Seasonal Edit",
-      image: liveProducts[4]?.image ?? products[4].image,
-      href: liveCollections[1] ? `/collections/${liveCollections[1].slug}` : "/shop?cat=unstitched",
-    },
-    {
-      title: liveCollections[2]?.heroTitle ?? "Minimal Line",
-      eyebrow: liveCollections[2]?.heroEyebrow ?? "Tailored Wardrobe",
-      image: liveProducts[1]?.image ?? products[1].image,
-      href: liveCollections[2] ? `/collections/${liveCollections[2].slug}` : "/shop?cat=suits",
-    },
+  const leftPanelCollection = liveCollections[1] ?? collections[1] ?? featureCollection;
+  const rightPanelCollection = liveCollections[2] ?? collections[2] ?? featureCollection;
+
+  const editorialBannerImage = unsplashImage("luxury tailoring editorial dark", 1800, 900, 31);
+  const dualPanelLeftImage = unsplashImage("formal sherwani menswear portrait", 1200, 1200, 32);
+  const dualPanelRightImage = unsplashImage("tailored suit studio portrait", 1200, 1200, 33);
+  const collectionTileImages = [
+    unsplashImage("menswear storefront interior", 1000, 1000, 41),
+    unsplashImage("custom tailoring fabric closeup", 1000, 1000, 42),
+    unsplashImage("formalwear rails boutique", 1000, 1000, 43),
   ];
-  const mosaicCards = [
-    {
-      title: "Artisanal Craft",
-      cta: "Read Journal",
-      image: articles[0]?.image ?? heroProduct.image,
-      href: "/journal",
-    },
-    {
-      title: "Dress Shirts",
-      cta: "Shop Now",
-      image: liveProducts[2]?.image ?? products[2].image,
-      href: "/shop?cat=dress-shirts",
-    },
-    {
-      title: "Eastern Wear",
-      cta: "Explore Edit",
-      image: liveProducts[5]?.image ?? products[5].image,
-      href: "/shop?cat=kurta",
-    },
-  ];
-  const locatorImage = articles[0]?.image ?? heroProduct.image;
 
   return (
     <PageShell>
-      <div className="bg-[#f7f7f7]">
+      <div className="bg-white">
         <SeoJsonLd
           data={{
             "@context": "https://schema.org",
@@ -109,27 +97,21 @@ function Home() {
           }}
         />
 
-        <section className="reveal w-full" style={{ ["--reveal-delay" as string]: "0ms" }}>
-          <HomeSalesSlider sales={featuredSales} fallbackImage={heroProduct.image} />
+        <section className="w-full">
+          <HomeSalesSlider sales={featuredSales} fallbackImage={unsplashImage("tailoring campaign", 1800, 950, 2)} />
         </section>
 
         <section className="section-space">
-          <div className="site-shell px-4 md:px-0">
+          <div className="site-shell">
             <SectionHeading title="Shop By Category" ctaLabel="View All" ctaHref="/shop" />
-            <div className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3 xl:grid-cols-6 xl:gap-4">
-              {categoryTiles.map((category, index) => (
-                <a
-                  key={category.slug}
-                  href={`/shop?cat=${category.slug}`}
-                  className="group reveal block"
-                  style={{ ["--reveal-delay" as string]: `${index * 70}ms` }}
-                >
-                  <div className="relative aspect-[3/4] overflow-hidden bg-white">
-                    <img src={category.image} alt={category.name} loading="lazy" className="h-full w-full object-cover transition duration-[250ms] ease-out group-hover:scale-[1.05]" />
-                    <div className="absolute inset-0 bg-black/8 transition duration-[250ms] ease-out group-hover:bg-black/18" />
+            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+              {categoryTiles.map((category) => (
+                <a key={category.slug} href={`/shop?cat=${category.slug}`} className="group block">
+                  <div className="aspect-square overflow-hidden bg-[#f5f5f5]">
+                    <img src={category.image} alt={category.name} loading="lazy" className="h-full w-full object-cover transition duration-300 ease-out group-hover:scale-[1.03]" />
                   </div>
-                  <div className="px-2 pb-3 pt-3 text-center">
-                    <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-black/84">{category.name}</div>
+                  <div className="mt-2 text-center text-[11px] font-medium uppercase tracking-[0.1em] text-[#111111]">
+                    {category.name}
                   </div>
                 </a>
               ))}
@@ -138,72 +120,64 @@ function Home() {
         </section>
 
         <section className="section-space">
-          <div className="site-shell px-4 md:px-0">
-            <a href={`/collections/${featureCollection.slug}`} className="group reveal relative block h-[320px] overflow-hidden md:h-[420px] lg:h-[520px]" style={{ ["--reveal-delay" as string]: "90ms" }}>
-              <img src={featureCollection.image || heroProduct.image} alt={featureCollection.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[250ms] ease-out group-hover:scale-[1.03]" />
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,12,11,0.64)_0%,rgba(12,12,11,0.3)_42%,rgba(12,12,11,0.12)_100%)]" />
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 lg:p-12">
-                <div className="max-w-[460px]">
-                  <p className="text-[14px] uppercase tracking-[0.14em] text-white/72">{featureCollection.heroEyebrow ?? "Feature Collection"}</p>
-                  <h2 className="mt-4 text-[34px] font-semibold uppercase tracking-[-0.04em] text-white md:text-[42px] lg:text-[48px]">
-                    {featureCollection.heroTitle ?? featureCollection.name}
-                  </h2>
-                  <p className="mt-4 max-w-[38ch] text-[14px] leading-6 text-white/76">
-                    {featureCollection.heroCopy ?? featureCollection.description}
-                  </p>
-                  <span className="mt-6 inline-flex text-[12px] uppercase tracking-[0.16em] text-white/86 transition duration-[250ms] ease-out group-hover:translate-x-1">
-                    Discover Collection
-                  </span>
-                </div>
+          <div className="site-shell">
+            <a href={`/collections/${featureCollection.slug}`} className="relative block h-[320px] overflow-hidden md:h-[420px]">
+              <img src={editorialBannerImage} alt={featureCollection.name} loading="lazy" className="h-full w-full object-cover object-center" />
+              <div className="absolute bottom-0 left-0 p-6 md:p-10">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/72">{featureCollection.heroEyebrow ?? "Curated Page"}</p>
+                <h2 className="mt-3 text-[34px] font-bold uppercase text-white md:text-[48px]">
+                  {featureCollection.heroTitle ?? featureCollection.name}
+                </h2>
+                <p className="mt-3 max-w-[320px] text-[13px] leading-[1.7] text-white/85">
+                  {featureCollection.heroCopy ?? featureCollection.description}
+                </p>
+                <span className="mt-4 inline-flex text-[11px] font-medium uppercase tracking-[0.15em] text-white">
+                  Explore Collection {">"}
+                </span>
               </div>
             </a>
           </div>
         </section>
 
         <section className="section-space">
-          <div className="site-shell px-4 md:px-0">
-            <SectionHeading title="Trending Products" ctaLabel="See All" ctaHref="/shop" />
-            <div className="mt-6 reveal" style={{ ["--reveal-delay" as string]: "120ms" }}>
+          <div className="site-shell">
+            <SectionHeading title="Trending Products" ctaLabel="View All" ctaHref="/shop" />
+            <div className="mt-6">
               <HomeProductRail products={railProducts} />
             </div>
           </div>
         </section>
 
         <section className="section-space">
-          <div className="site-shell px-4 md:px-0">
-            <div className="grid gap-2 md:grid-cols-[1.5fr_1fr] md:gap-3 lg:h-[600px] lg:gap-4">
-              <a href={editorialCards[0].href} className="group reveal relative min-h-[280px] overflow-hidden md:min-h-[420px]" style={{ ["--reveal-delay" as string]: "150ms" }}>
-                <img src={editorialCards[0].image} alt={editorialCards[0].title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[250ms] ease-out group-hover:scale-[1.03]" />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,14,13,0.06)_0%,rgba(14,14,13,0.58)_100%)]" />
-                <div className="absolute bottom-0 left-0 p-6 md:p-8 lg:p-10">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-white/72">{editorialCards[0].eyebrow}</p>
-                  <h2 className="mt-4 max-w-[12ch] text-[36px] font-semibold uppercase tracking-[-0.04em] text-white md:text-[44px] lg:text-[54px]">
-                    {editorialCards[0].title}
+          <div className="site-shell">
+            <div className="grid gap-0 md:grid-cols-2">
+              <a href={`/collections/${leftPanelCollection.slug}`} className="relative block h-[320px] overflow-hidden md:h-[480px]">
+                <img src={dualPanelLeftImage} alt={leftPanelCollection.name} loading="lazy" className="h-full w-full object-cover" />
+                <div className="absolute bottom-0 left-0 p-8">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/78">{leftPanelCollection.heroEyebrow ?? "Seasonal Page"}</p>
+                  <h2 className="mt-2 text-[32px] font-bold uppercase text-white md:text-[40px]">
+                    {leftPanelCollection.heroTitle ?? leftPanelCollection.name}
                   </h2>
                 </div>
               </a>
 
-              <div className="grid gap-2 md:grid-rows-2 md:gap-3 lg:gap-4">
-                <a href={editorialCards[1].href} className="group reveal relative min-h-[240px] overflow-hidden" style={{ ["--reveal-delay" as string]: "220ms" }}>
-                  <img src={editorialCards[1].image} alt={editorialCards[1].title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[250ms] ease-out group-hover:scale-[1.03]" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,14,13,0.08)_0%,rgba(14,14,13,0.64)_100%)]" />
-                  <div className="absolute bottom-0 left-0 p-6 md:p-8">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">{editorialCards[1].eyebrow}</p>
-                    <h2 className="mt-4 max-w-[10ch] text-[28px] font-semibold uppercase tracking-[-0.04em] text-white md:text-[36px]">
-                      {editorialCards[1].title}
+              <div>
+                <a href={`/collections/${rightPanelCollection.slug}`} className="relative block h-[320px] overflow-hidden md:h-[480px]">
+                  <img src={dualPanelRightImage} alt={rightPanelCollection.name} loading="lazy" className="h-full w-full object-cover" />
+                  <div className="absolute bottom-0 left-0 p-8">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/78">{rightPanelCollection.heroEyebrow ?? "Design Page"}</p>
+                    <h2 className="mt-2 text-[32px] font-bold uppercase text-white md:text-[40px]">
+                      {rightPanelCollection.heroTitle ?? rightPanelCollection.name}
                     </h2>
                   </div>
                 </a>
-                <div className="reveal grid place-items-center border border-black/8 bg-white px-6 py-10 text-center" style={{ ["--reveal-delay" as string]: "290ms" }}>
-                  <div className="max-w-[24rem]">
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-black/46">Editorial Commerce</p>
-                    <h2 className="mt-4 text-[24px] font-semibold uppercase tracking-[-0.04em] text-black/86 md:text-[28px]">
-                      Spacious hierarchy built around campaign imagery.
-                    </h2>
-                    <p className="mt-4 text-[14px] leading-6 text-black/56">
-                      Product discovery stays secondary to image-led composition, then tightens into clean commerce rails below.
-                    </p>
-                  </div>
+                <div className="bg-white px-0 pt-6">
+                  <h3 className="text-[22px] font-bold uppercase text-[#111111]">
+                    Tailoring composition shaped around image-led merchandising.
+                  </h3>
+                  <p className="mt-6 max-w-[400px] text-[13px] leading-[1.8] text-[#555555]">
+                    Category framing, product sequencing, and editorial hierarchy stay aligned so the catalog reads like a designed homepage rather than a utility grid.
+                  </p>
                 </div>
               </div>
             </div>
@@ -211,22 +185,20 @@ function Home() {
         </section>
 
         <section className="section-space">
-          <div className="site-shell px-4 md:px-0">
-            <div className="grid gap-2 md:grid-cols-3 md:gap-3 lg:gap-4">
-              {mosaicCards.map((item, index) => (
-                <a
-                  key={item.title}
-                  href={item.href}
-                  className="group reveal relative h-[260px] overflow-hidden md:h-[360px] lg:h-[420px]"
-                  style={{ ["--reveal-delay" as string]: `${120 + index * 70}ms` }}
-                >
-                  <img src={item.image} alt={item.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[250ms] ease-out group-hover:scale-[1.03]" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,14,13,0.08)_0%,rgba(14,14,13,0.58)_100%)]" />
-                  <div className="absolute bottom-0 left-0 p-6 md:p-8">
-                    <p className="text-[11px] uppercase tracking-[0.14em] text-white/74">{item.title}</p>
-                    <span className="mt-3 inline-flex text-[10px] uppercase tracking-[0.18em] text-white/82 transition duration-[250ms] ease-out group-hover:translate-x-1">
-                      {item.cta}
-                    </span>
+          <div className="site-shell">
+            <div className="grid gap-4 md:grid-cols-3">
+              {[
+                { title: "Store Experience", href: "/stores", image: collectionTileImages[0] },
+                { title: "Tailor Your Own", href: "/tailor-your-own", image: collectionTileImages[1] },
+                { title: "Wedding House", href: "/collections/wedding-house", image: collectionTileImages[2] },
+              ].map((item, index) => (
+                <a key={item.title} href={item.href} className="group relative block aspect-square overflow-hidden">
+                  <img src={item.image} alt={item.title} loading="lazy" className="h-full w-full object-cover transition duration-300 ease-out group-hover:brightness-[0.85]" />
+                  <div className="absolute bottom-0 left-0 p-5">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-white/78">
+                      {index === 0 ? "Visit" : index === 1 ? "Custom Order" : "Collection"}
+                    </p>
+                    <p className="mt-1 text-[13px] font-semibold text-white">{item.title}</p>
                   </div>
                 </a>
               ))}
@@ -235,17 +207,13 @@ function Home() {
         </section>
 
         <section className="section-space">
-          <div className="site-shell px-4 md:px-0">
-            <a href="/stores" className="group reveal relative block h-[260px] overflow-hidden" style={{ ["--reveal-delay" as string]: "140ms" }}>
-              <img src={locatorImage} alt="Store Locator" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,14,13,0.36)_0%,rgba(14,14,13,0.5)_100%)] backdrop-blur-[1px]" />
-              <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-white/72">Store Locator</p>
-                <h2 className="mt-4 text-[30px] font-semibold uppercase tracking-[-0.04em] md:text-[44px]">Visit The House</h2>
-                <span className="mt-6 inline-flex h-11 min-w-[160px] items-center justify-center border border-white px-5 text-[11px] uppercase tracking-[0.16em] transition duration-[250ms] ease-out group-hover:bg-white group-hover:text-black">
-                  Find A Store
-                </span>
-              </div>
+          <div className="site-shell">
+            <a href="/stores" className="flex h-[220px] flex-col items-center justify-center bg-[#1c1c1c] px-6 text-center md:h-[240px]">
+              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#999999]">Store Locator</p>
+              <h2 className="mt-2 text-[32px] font-bold uppercase text-white md:text-[40px]">Visit The House</h2>
+              <span className="mt-6 inline-flex border border-white px-8 py-[10px] text-[11px] font-medium uppercase tracking-[0.15em] text-white">
+                Find A Store
+              </span>
             </a>
           </div>
         </section>
@@ -264,13 +232,17 @@ function SectionHeading({
   ctaHref?: string;
 }) {
   return (
-    <div className="flex items-end justify-between gap-4 border-b border-black/8 pb-4">
-      <h2 className="text-[16px] font-medium uppercase tracking-[0.12em] text-black/84">{title}</h2>
+    <div className="flex items-end justify-between gap-4">
+      <h2 className="text-[32px] font-bold uppercase text-[#111111]">{title}</h2>
       {ctaLabel && ctaHref ? (
-        <a href={ctaHref} className="text-[11px] uppercase tracking-[0.16em] text-black/46 transition duration-[250ms] ease-out hover:text-black/84">
+        <a href={ctaHref} className="text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
           {ctaLabel}
         </a>
       ) : null}
     </div>
   );
+}
+
+function unsplashImage(query: string, width: number, height: number, seed: number) {
+  return `https://source.unsplash.com/featured/${width}x${height}/?${encodeURIComponent(query)}&sig=${seed}`;
 }

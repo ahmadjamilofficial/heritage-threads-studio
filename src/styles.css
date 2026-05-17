@@ -1,5 +1,5 @@
 @import "tailwindcss" source(none);
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap");
 @source "../src";
 @import "tw-animate-css";
 
@@ -7,8 +7,8 @@
 
 /*
  * JANJUA TAILORS DESIGN SYSTEM
- * Palette: light neutral surfaces with restrained contrast.
- * Typography: geometric sans for editorial ecommerce hierarchy.
+ * Palette: editorial black and white with restrained orange logo accent.
+ * Typography: uppercase sans UI with Playfair display headings.
  */
 
 @theme inline {
@@ -45,55 +45,55 @@
   --color-stone: var(--stone);
   --color-ivory: var(--ivory);
 
-  --font-display: "Montserrat", system-ui, sans-serif;
-  --font-serif: "Montserrat", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Montserrat", system-ui, sans-serif;
 }
 
 :root {
   --radius: 0;
-  --site-header-topbar: 32px;
-  --site-header-main: 72px;
+  --site-header-topbar: 36px;
+  --site-header-main: 60px;
   --site-header-subnav: 0px;
   --site-header-total: calc(
     var(--site-header-topbar) + var(--site-header-main) + var(--site-header-subnav)
   );
-  --ink: oklch(0.16 0.012 60);
-  --parchment: oklch(0.992 0.002 85);
-  --ivory: oklch(1 0 0);
-  --gold: oklch(0.68 0.13 67);
-  --gold-soft: oklch(0.8 0.09 70);
-  --clay: oklch(0.71 0.18 55);
-  --bronze: oklch(0.45 0.08 55);
-  --stone: oklch(0.52 0.015 60);
+  --ink: #111111;
+  --parchment: #ffffff;
+  --ivory: #ffffff;
+  --gold: #e07b2a;
+  --gold-soft: #e07b2a;
+  --clay: #e07b2a;
+  --bronze: #2c2c2c;
+  --stone: #999999;
 
-  --background: #f7f7f7;
-  --foreground: var(--ink);
-  --card: var(--ivory);
-  --card-foreground: var(--ink);
-  --popover: var(--ivory);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--ivory);
-  --secondary: oklch(0.975 0.004 85);
-  --secondary-foreground: var(--ink);
-  --muted: oklch(0.97 0.004 85);
-  --muted-foreground: var(--stone);
-  --accent: var(--clay);
-  --accent-foreground: var(--ink);
-  --destructive: oklch(0.5 0.18 25);
-  --destructive-foreground: var(--ivory);
-  --border: oklch(0.9 0.004 80);
-  --input: oklch(0.96 0.004 80);
-  --ring: var(--clay);
-  --sidebar: var(--ivory);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--ivory);
-  --sidebar-accent: oklch(0.93 0.008 85);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: oklch(0.86 0.012 80);
-  --sidebar-ring: var(--clay);
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #111111;
+  --muted: #f5f5f5;
+  --muted-foreground: #999999;
+  --accent: #111111;
+  --accent-foreground: #ffffff;
+  --destructive: #cc0000;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #ffffff;
+  --ring: #111111;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #111111;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #111111;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #111111;
 }
 
 .dark {
@@ -160,8 +160,19 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     text-transform: uppercase;
+  }
+
+  p {
+    color: #333333;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    border-radius: 0 !important;
   }
 }
 
@@ -180,43 +191,37 @@
 
   .site-shell {
     margin-inline: auto;
-    width: min(92%, 1440px);
-    max-width: 1440px;
+    width: min(calc(100% - 40px), 1280px);
+    max-width: 1280px;
   }
 
   .hero-frame {
-    height: 240px;
+    min-height: 320px;
+    height: 320px;
   }
 
   @media (min-width: 768px) {
-    .hero-frame {
-      height: 380px;
+    .site-shell {
+      width: min(calc(100% - 80px), 1280px);
     }
-  }
 
-  @media (min-width: 1024px) {
     .hero-frame {
       height: 520px;
+      min-height: 520px;
     }
   }
 
   @media (min-width: 1024px) {
     :root {
-      --site-header-subnav: 38px;
+      --site-header-subnav: 0px;
     }
   }
 
   .section-space {
-    padding-block: 24px;
+    padding-block: 40px;
   }
 
   @media (min-width: 768px) {
-    .section-space {
-      padding-block: 40px;
-    }
-  }
-
-  @media (min-width: 1024px) {
     .section-space {
       padding-block: 64px;
     }
@@ -319,17 +324,9 @@
   }
 
   .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    animation: jt-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: var(--reveal-delay, 0ms);
-  }
-
-  @keyframes jt-reveal {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 
   .btn-press {
@@ -363,9 +360,9 @@
   }
 
   .glass-ink {
-    background: color-mix(in oklab, var(--color-ink) 70%, transparent);
+    background: rgba(17, 17, 17, 0.72);
     backdrop-filter: blur(14px);
-    border: 1px solid color-mix(in oklab, var(--color-clay) 30%, transparent);
-    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 }
