@@ -5,6 +5,7 @@ import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { CITIES, formatPKR } from "@/lib/constants";
+import { formatMeasurementSummary, readStoredMeasurements } from "@/lib/measurements";
 import { buildRobotsContent } from "@/lib/seo";
 import {
   appendStoredOrder,
@@ -33,6 +34,7 @@ function CheckoutPage() {
   const total = subtotal + shipping;
   const [submitting, setSubmitting] = useState(false);
   const [rememberInBrowser, setRememberInBrowser] = useState(true);
+  const [measurementSummary, setMeasurementSummary] = useState("No saved measurements yet.");
   const [form, setForm] = useState({
     customerName: "",
     customerEmail: user?.email ?? "",
@@ -48,6 +50,7 @@ function CheckoutPage() {
 
   useEffect(() => {
     const profile = readStoredCustomerProfile();
+    const savedMeasurements = readStoredMeasurements();
     setForm((current) => ({
       customerName: current.customerName || profile?.customerName || "",
       customerEmail: current.customerEmail || user?.email || profile?.customerEmail || "",
@@ -56,6 +59,7 @@ function CheckoutPage() {
       city: profile?.city || current.city || CITIES[0],
       notes: current.notes,
     }));
+    setMeasurementSummary(formatMeasurementSummary(savedMeasurements));
   }, [user?.email]);
 
   const disabled = useMemo(
@@ -104,6 +108,8 @@ function CheckoutPage() {
       shipping,
       total,
       browserAccessKey: browserAccessKey || undefined,
+      orderType: "standard",
+      measurementProfile: readStoredMeasurements() ?? undefined,
       phase: "placed",
       createdAt: new Date().toISOString(),
       items: items.map((item) => ({
@@ -137,9 +143,25 @@ function CheckoutPage() {
         eyebrow="Checkout"
         title="Client details and delivery"
         copy="Orders are saved with a trackable order ID and an optional browser key so this device can reopen your saved order history without a fresh login."
+        actions={(
+          <>
+            <a
+              href="/measurements"
+              className="inline-flex items-center justify-center rounded-full border border-ink bg-ink px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-ivory transition hover:bg-clay hover:border-clay hover:text-ink"
+            >
+              Add measurements
+            </a>
+            <a
+              href="/tailor-your-own"
+              className="inline-flex items-center justify-center rounded-full border border-border px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-ink transition hover:border-clay hover:text-clay"
+            >
+              Tailor your own
+            </a>
+          </>
+        )}
       />
 
-      <form onSubmit={placeOrder} className="mx-auto grid max-w-[1400px] gap-8 px-5 py-12 md:px-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <form onSubmit={placeOrder} className="mx-auto grid max-w-[1320px] gap-6 px-4 py-8 md:px-8 lg:grid-cols-[1.1fr_0.9fr]">
         <SectionCard title="Shipping details">
           <div className="grid gap-5 md:grid-cols-2">
             <Field label="Full name">
@@ -178,6 +200,13 @@ function CheckoutPage() {
                 Save your details and browser access key locally so tracking and repeat orders stay attached to this device.
               </span>
             </label>
+            <div className="md:col-span-2 rounded-[1rem] border border-border/80 bg-parchment px-4 py-4 text-sm text-stone">
+              <div className="mb-1 text-[10px] uppercase tracking-[0.18em] text-clay">Saved measurements</div>
+              <div>{measurementSummary}</div>
+              <a href="/measurements" className="mt-3 inline-flex text-[10px] uppercase tracking-[0.18em] text-ink underline underline-offset-4">
+                Review measurement page
+              </a>
+            </div>
           </div>
         </SectionCard>
 

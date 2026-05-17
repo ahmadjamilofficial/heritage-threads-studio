@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { OrderTimeline } from "@/components/commerce/OrderTimeline";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { formatPKR } from "@/lib/constants";
+import { formatMeasurementSummary, measurementProfileHasValues } from "@/lib/measurements";
 import { buildRobotsContent } from "@/lib/seo";
 import {
   findStoredOrderByNumber,
@@ -72,9 +73,25 @@ function TrackPage() {
         </SectionCard>
 
         {match ? (
-          <SectionCard title={match.orderNumber} copy={`Placed for ${match.customerName} in ${match.city}. Current total ${formatPKR(match.total)}.`}>
+          <SectionCard title={match.orderNumber} copy={`Placed for ${match.customerName} in ${match.city}. Current total ${match.orderType === "custom-tailoring" ? "quoted after atelier review" : formatPKR(match.total)}.`}>
             <div className="space-y-5">
               <OrderTimeline phase={match.phase} />
+              {match.orderType === "custom-tailoring" ? (
+                <div className="rounded-[1.2rem] border border-border/80 bg-parchment px-4 py-4 text-sm text-ink">
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-stone">Garment</div>
+                      <div className="mt-1">{match.garmentType || match.tailoringSelections?.garmentType || "Custom garment"}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-stone">Measurements</div>
+                      <div className="mt-1">
+                        {measurementProfileHasValues(match.measurementProfile) ? formatMeasurementSummary(match.measurementProfile) : "Awaiting atelier confirmation"}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
               <a
                 href={`/order/${encodeURIComponent(match.orderNumber)}`}
                 className="inline-flex border border-ink px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-ink hover:text-ivory"

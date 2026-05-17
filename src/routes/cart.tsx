@@ -16,19 +16,31 @@ function CartPage() {
 
   return (
     <PageShell>
-      <PageHero eyebrow="Bag" title="Review the current order" copy="Your cart feeds the checkout form and the local order-tracking flow. Adjust quantities here before placing the order." />
+      <PageHero
+        eyebrow="Bag"
+        title="Review the current order"
+        copy="Your cart feeds the checkout form and the local order-tracking flow. Adjust quantities here before placing the order."
+        actions={(
+          <a
+            href="/tailor-your-own"
+            className="inline-flex items-center justify-center rounded-full border border-ink bg-ink px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-ivory transition hover:bg-clay hover:border-clay hover:text-ink"
+          >
+            Tailor your own
+          </a>
+        )}
+      />
 
-      <section className="mx-auto grid max-w-[1400px] gap-8 px-5 py-12 md:px-10 lg:grid-cols-[1.2fr_0.8fr]">
+      <section className="mx-auto grid max-w-[1320px] gap-6 px-4 py-8 md:px-8 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
           {items.length ? (
             <div className="space-y-4">
               {items.map((item) => (
-                <article key={item.id} className="grid gap-5 rounded-[2rem] border border-border/80 bg-card p-5 md:grid-cols-[160px_1fr]">
-                  <img src={item.image} alt={item.name} className="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
+                <article key={item.id} className="grid gap-4 rounded-[1.4rem] border border-border/80 bg-card p-4 md:grid-cols-[136px_1fr]">
+                  <img src={item.image} alt={item.name} className="aspect-[4/5] w-full rounded-[1rem] object-cover" />
                   <div className="flex flex-col justify-between gap-5">
                     <div>
                       <p className="text-[11px] uppercase tracking-[0.22em] text-clay">{item.size} · {item.color}{item.shade ? ` · ${item.shade}` : ""}</p>
-                      <h2 className="mt-2 text-2xl font-medium tracking-tight text-ink">{item.name}</h2>
+                      <h2 className="mt-2 text-xl font-medium tracking-tight text-ink">{item.name}</h2>
                       {item.customization ? <p className="mt-2 text-sm text-stone">{item.customization}</p> : null}
                       <p className="mt-2 text-sm text-stone">{formatPKR(item.price)} each</p>
                     </div>

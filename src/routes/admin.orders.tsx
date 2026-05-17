@@ -79,6 +79,9 @@ function AdminOrdersPage() {
                     <td className="border-b border-[#e8e2d9] px-4 py-3">
                       <div className="font-medium">{order.orderNumber}</div>
                       <div className="mt-1 text-[11px] text-[#6b6560]">{new Date(order.createdAt).toLocaleDateString()}</div>
+                      <div className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#8b6f42]">
+                        {order.orderType === "custom-tailoring" ? "Custom tailoring" : "Standard"}
+                      </div>
                     </td>
                     <td className="border-b border-[#e8e2d9] px-4 py-3">
                       <div className="font-medium">{order.customerName}</div>
@@ -98,12 +101,23 @@ function AdminOrdersPage() {
                                 {item.color ? ` / ${item.color}` : ""}
                                 {item.shade ? ` / ${item.shade}` : ""}
                               </div>
+                              {order.tailoringSelections && item.kind === "custom-tailoring" ? (
+                                <div className="mt-1 text-[11px] text-[#6b6560]">
+                                  {[
+                                    order.tailoringSelections.color,
+                                    order.tailoringSelections.pockets,
+                                    order.tailoringSelections.collar,
+                                    order.tailoringSelections.sleeves,
+                                    order.tailoringSelections.buttons,
+                                  ].join(" / ")}
+                                </div>
+                              ) : null}
                             </div>
                           </div>
                         ))}
                       </div>
                     </td>
-                    <td className="border-b border-[#e8e2d9] px-4 py-3">{formatPKR(order.total)}</td>
+                    <td className="border-b border-[#e8e2d9] px-4 py-3">{order.orderType === "custom-tailoring" ? "Quoted later" : formatPKR(order.total)}</td>
                     <td className="border-b border-[#e8e2d9] px-4 py-3">
                       <div className="mb-2">
                         <AdminBadge tone={phaseTone(order.phase)}>{order.phase.replaceAll("_", " ")}</AdminBadge>

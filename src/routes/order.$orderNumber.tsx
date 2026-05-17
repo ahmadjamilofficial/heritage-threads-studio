@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { OrderTimeline } from "@/components/commerce/OrderTimeline";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { formatPKR } from "@/lib/constants";
+import { formatMeasurementSummary, measurementProfileHasValues } from "@/lib/measurements";
 import { buildRobotsContent } from "@/lib/seo";
 import {
   findStoredOrder,
@@ -126,10 +127,38 @@ function OrderDetailsPage() {
                   </div>
                   <div>
                     <div className="text-[10px] uppercase tracking-[0.18em] text-stone">Total</div>
-                    <div className="mt-1">{formatPKR(order.total)}</div>
+                    <div className="mt-1">{order.orderType === "custom-tailoring" ? "Quoted after atelier review" : formatPKR(order.total)}</div>
                   </div>
                 </div>
               </div>
+              {order.orderType === "custom-tailoring" ? (
+                <div className="rounded-[1.2rem] border border-border/80 bg-parchment px-4 py-4 text-sm text-ink">
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-stone">Garment</div>
+                      <div className="mt-1">{order.garmentType || order.tailoringSelections?.garmentType || "Custom garment"}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-stone">Appointment</div>
+                      <div className="mt-1">{order.tailoringSelections?.appointmentDate || "Pending confirmation"}</div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-stone">Tailoring selections</div>
+                      <div className="mt-1">
+                        {[order.tailoringSelections?.color, order.tailoringSelections?.pockets, order.tailoringSelections?.collar, order.tailoringSelections?.sleeves, order.tailoringSelections?.buttons]
+                          .filter(Boolean)
+                          .join(" / ")}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-stone">Measurements</div>
+                      <div className="mt-1">
+                        {measurementProfileHasValues(order.measurementProfile) ? formatMeasurementSummary(order.measurementProfile) : "Awaiting atelier confirmation"}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
               <div className="grid gap-3 md:grid-cols-2">
                 {order.items.map((item) => (
                   <div key={item.id} className="rounded-[1.2rem] border border-border/80 bg-parchment px-4 py-3 text-sm text-ink">

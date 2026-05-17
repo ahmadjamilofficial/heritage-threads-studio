@@ -1,3 +1,5 @@
+import type { MeasurementProfile, TailoringSelections } from "@/lib/measurements";
+
 export type StoredOrderItem = {
   id: string;
   productId: string;
@@ -9,6 +11,7 @@ export type StoredOrderItem = {
   shade?: string;
   image?: string;
   customization?: string;
+  kind?: "catalog" | "custom-tailoring";
 };
 
 export type StoredOrder = {
@@ -24,6 +27,10 @@ export type StoredOrder = {
   shipping: number;
   total: number;
   browserAccessKey?: string;
+  orderType?: "standard" | "custom-tailoring";
+  garmentType?: string;
+  measurementProfile?: MeasurementProfile;
+  tailoringSelections?: TailoringSelections;
   phase:
     | "placed"
     | "fabric_cutting"

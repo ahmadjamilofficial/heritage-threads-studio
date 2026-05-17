@@ -13,22 +13,22 @@ export function SizeGuideContent() {
         actions={(
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center border border-[#1f1d1a] bg-[#1f1d1a] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-[#9c7c48] hover:border-[#9c7c48]"
+            className="inline-flex items-center justify-center border border-[#1f1d1a] bg-[#1f1d1a] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-[#9c7c48] hover:border-[#9c7c48]"
           >
             Contact For Sizing Help
           </Link>
         )}
       />
 
-      <section className="mx-auto max-w-[1200px] space-y-8 px-5 py-10 md:px-8 md:py-12">
+      <section className="mx-auto max-w-[1160px] space-y-6 px-4 py-8 md:px-8 md:py-10">
         <SectionCard title={SIZE_GUIDE_INTRO.title} copy="All measurements below are finished garment measurements in inches and reflect the final garment, not body-only dimensions.">
           <div className="grid gap-4 md:grid-cols-2">
             {SIZE_GUIDE_INTRO.steps.map((step) => {
               const [label, description] = step.split(": ");
               return (
-                <div key={label} className="border border-[#e6e0d8] bg-[#fbf8f4] px-5 py-4">
+                <div key={label} className="border border-[#e6e0d8] bg-[#fbf8f4] px-4 py-4">
                   <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b6f42]">{label}</div>
-                  <p className="mt-2 text-sm leading-7 text-[#5b5853]">{description}</p>
+                  <p className="mt-2 text-[13px] leading-6 text-[#5b5853]">{description}</p>
                 </div>
               );
             })}
@@ -37,7 +37,7 @@ export function SizeGuideContent() {
 
         <SectionCard title="Finished Garment Measurements" copy="Choose one size up if you are between sizes. Sizes can vary slightly between collections due to fabric weight and cut.">
           <SizeChart />
-          <p className="mt-6 text-sm leading-7 text-[#5b5853]">
+          <p className="mt-5 text-[13px] leading-6 text-[#5b5853]">
             For custom sizing, please contact us before placing your order so we can guide you on the best starting size and any measurement notes worth adding.
           </p>
         </SectionCard>

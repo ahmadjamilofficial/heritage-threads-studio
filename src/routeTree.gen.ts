@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VisionRouteImport } from './routes/vision'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TailorYourOwnRouteImport } from './routes/tailor-your-own'
 import { Route as StoresRouteImport } from './routes/stores'
 import { Route as SizingRouteImport } from './routes/sizing'
 import { Route as SizeGuideRouteImport } from './routes/size-guide'
@@ -19,6 +20,7 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as MeasurementsRouteImport } from './routes/measurements'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -55,6 +57,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TailorYourOwnRoute = TailorYourOwnRouteImport.update({
+  id: '/tailor-your-own',
+  path: '/tailor-your-own',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoresRoute = StoresRouteImport.update({
   id: '/stores',
   path: '/stores',
@@ -88,6 +95,11 @@ const ReturnsRoute = ReturnsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeasurementsRoute = MeasurementsRouteImport.update({
+  id: '/measurements',
+  path: '/measurements',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -203,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/journal': typeof JournalRoute
+  '/measurements': typeof MeasurementsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
@@ -210,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/size-guide': typeof SizeGuideRoute
   '/sizing': typeof SizingRoute
   '/stores': typeof StoresRoute
+  '/tailor-your-own': typeof TailorYourOwnRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
@@ -235,6 +249,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/journal': typeof JournalRoute
+  '/measurements': typeof MeasurementsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
@@ -242,6 +257,7 @@ export interface FileRoutesByTo {
   '/size-guide': typeof SizeGuideRoute
   '/sizing': typeof SizingRoute
   '/stores': typeof StoresRoute
+  '/tailor-your-own': typeof TailorYourOwnRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
@@ -268,6 +284,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/journal': typeof JournalRoute
+  '/measurements': typeof MeasurementsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
@@ -275,6 +292,7 @@ export interface FileRoutesById {
   '/size-guide': typeof SizeGuideRoute
   '/sizing': typeof SizingRoute
   '/stores': typeof StoresRoute
+  '/tailor-your-own': typeof TailorYourOwnRoute
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
@@ -302,6 +320,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/journal'
+    | '/measurements'
     | '/privacy'
     | '/returns'
     | '/shipping'
@@ -309,6 +328,7 @@ export interface FileRouteTypes {
     | '/size-guide'
     | '/sizing'
     | '/stores'
+    | '/tailor-your-own'
     | '/terms'
     | '/track'
     | '/vision'
@@ -334,6 +354,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/journal'
+    | '/measurements'
     | '/privacy'
     | '/returns'
     | '/shipping'
@@ -341,6 +362,7 @@ export interface FileRouteTypes {
     | '/size-guide'
     | '/sizing'
     | '/stores'
+    | '/tailor-your-own'
     | '/terms'
     | '/track'
     | '/vision'
@@ -366,6 +388,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/journal'
+    | '/measurements'
     | '/privacy'
     | '/returns'
     | '/shipping'
@@ -373,6 +396,7 @@ export interface FileRouteTypes {
     | '/size-guide'
     | '/sizing'
     | '/stores'
+    | '/tailor-your-own'
     | '/terms'
     | '/track'
     | '/vision'
@@ -399,6 +423,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ExperienceRoute: typeof ExperienceRoute
   JournalRoute: typeof JournalRoute
+  MeasurementsRoute: typeof MeasurementsRoute
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
@@ -406,6 +431,7 @@ export interface RootRouteChildren {
   SizeGuideRoute: typeof SizeGuideRoute
   SizingRoute: typeof SizingRoute
   StoresRoute: typeof StoresRoute
+  TailorYourOwnRoute: typeof TailorYourOwnRoute
   TermsRoute: typeof TermsRoute
   TrackRoute: typeof TrackRoute
   VisionRoute: typeof VisionRoute
@@ -435,6 +461,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tailor-your-own': {
+      id: '/tailor-your-own'
+      path: '/tailor-your-own'
+      fullPath: '/tailor-your-own'
+      preLoaderRoute: typeof TailorYourOwnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stores': {
@@ -484,6 +517,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/measurements': {
+      id: '/measurements'
+      path: '/measurements'
+      fullPath: '/measurements'
+      preLoaderRoute: typeof MeasurementsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -661,6 +701,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ExperienceRoute: ExperienceRoute,
   JournalRoute: JournalRoute,
+  MeasurementsRoute: MeasurementsRoute,
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
@@ -668,6 +709,7 @@ const rootRouteChildren: RootRouteChildren = {
   SizeGuideRoute: SizeGuideRoute,
   SizingRoute: SizingRoute,
   StoresRoute: StoresRoute,
+  TailorYourOwnRoute: TailorYourOwnRoute,
   TermsRoute: TermsRoute,
   TrackRoute: TrackRoute,
   VisionRoute: VisionRoute,

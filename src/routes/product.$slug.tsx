@@ -82,9 +82,9 @@ function ProductDetailPage() {
           </div>
         </div>
 
-        <div className="border border-[#ddd6cc] bg-white p-6 md:p-10">
+        <div className="border border-[#ddd6cc] bg-white p-5 md:p-8">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9c7c48]">{product.category.replaceAll("-", " ")}</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold uppercase tracking-[0.04em] text-[#1f1d1a] md:text-5xl">{product.name}</h1>
+          <h1 className="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] text-[#1f1d1a] md:text-[2.7rem]">{product.name}</h1>
           <p className="mt-4 max-w-[60ch] text-sm leading-7 text-[#5b5853]">{product.description}</p>
           <div className="mt-6 flex items-center gap-3">
             <span className="text-2xl font-bold text-[#1f1d1a]">{formatPKR(displayPrice)}</span>
@@ -200,25 +200,33 @@ function ProductDetailPage() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                add({
-                  productId: product.id,
-                  name: product.name,
-                  price: displayPrice,
-                  image: product.image,
-                  size: finalSize,
-                  color: finalColor,
-                  shade: shade.trim(),
-                  customization,
-                  quantity,
-                })
-              }
-              className="inline-flex items-center justify-center gap-3 bg-[#1f1d1a] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.22em] text-white btn-press hover:bg-[#9c7c48]"
-            >
-              Add to bag <ArrowRight size={14} strokeWidth={1.5} />
-            </button>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() =>
+                  add({
+                    productId: product.id,
+                    name: product.name,
+                    price: displayPrice,
+                    image: product.image,
+                    size: finalSize,
+                    color: finalColor,
+                    shade: shade.trim(),
+                    customization,
+                    quantity,
+                  })
+                }
+                className="inline-flex items-center justify-center gap-3 bg-[#1f1d1a] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white btn-press hover:bg-[#9c7c48]"
+              >
+                Add to bag <ArrowRight size={14} strokeWidth={1.5} />
+              </button>
+              <a
+                href={`/tailor-your-own?garment=${encodeURIComponent(product.name)}`}
+                className="inline-flex items-center justify-center border border-[#d8d1c8] bg-white px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#1f1d1a] transition hover:border-[#9c7c48] hover:text-[#9c7c48]"
+              >
+                Tailor your own
+              </a>
+            </div>
           </div>
         </div>
       </section>

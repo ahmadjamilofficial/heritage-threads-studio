@@ -62,6 +62,14 @@ function ShopPage() {
               <span>{latestSale.discountPercent}% off</span>
             </div>
           ) : null}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="/tailor-your-own" className="inline-flex items-center justify-center border border-[#1f1d1a] bg-[#1f1d1a] px-5 py-3 text-[10px] uppercase tracking-[0.18em] text-white transition hover:bg-[#9c7c48] hover:border-[#9c7c48]">
+              Tailor your own
+            </a>
+            <a href="/measurements" className="inline-flex items-center justify-center border border-[#d8d1c8] bg-white px-5 py-3 text-[10px] uppercase tracking-[0.18em] text-[#1f1d1a] transition hover:border-[#9c7c48] hover:text-[#9c7c48]">
+              Save measurements
+            </a>
+          </div>
         </section>
 
         <section className="mt-8 space-y-5">

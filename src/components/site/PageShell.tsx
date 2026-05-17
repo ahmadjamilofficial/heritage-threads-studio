@@ -25,15 +25,15 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-[#ececec] bg-white">
-      <div className="site-shell grid min-h-[280px] gap-10 px-5 py-14 md:px-8 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="site-shell grid min-h-[220px] gap-8 px-4 py-10 md:px-8 md:py-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="flex flex-col justify-end">
-          <div className="mb-5 inline-flex items-center gap-3">
+          <div className="mb-4 inline-flex items-center gap-3">
             <span className="h-px w-12 bg-[#b38a47]" />
             <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8b6f42]">{eyebrow}</span>
           </div>
-          <h1 className="max-w-4xl font-display text-4xl font-semibold leading-none tracking-[0.02em] text-[#1f1d1a] md:text-6xl">{title}</h1>
-          <p className="mt-6 max-w-[65ch] text-sm leading-7 text-[#5b5853] md:text-base">{copy}</p>
-          {actions ? <div className="mt-10 flex flex-wrap gap-3">{actions}</div> : null}
+          <h1 className="max-w-4xl font-display text-[2rem] font-semibold leading-none tracking-[0.02em] text-[#1f1d1a] md:text-[3.4rem]">{title}</h1>
+          <p className="mt-5 max-w-[62ch] text-[13px] leading-6 text-[#5b5853] md:text-[15px]">{copy}</p>
+          {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
         </div>
         <div className="hidden lg:block" />
       </div>
@@ -51,12 +51,12 @@ export function SectionCard({
   children?: ReactNode;
 }) {
   return (
-    <section className="border border-[#e6e0d8] bg-white p-6 md:p-8">
+    <section className="border border-[#e6e0d8] bg-white p-5 md:p-6">
       <div className="max-w-2xl">
-        <h2 className="font-display text-2xl font-semibold tracking-[0.02em] text-[#1f1d1a] md:text-3xl">{title}</h2>
-        {copy ? <p className="mt-3 text-sm leading-7 text-[#5b5853] md:text-base">{copy}</p> : null}
+        <h2 className="font-display text-[1.65rem] font-semibold tracking-[0.02em] text-[#1f1d1a] md:text-[2rem]">{title}</h2>
+        {copy ? <p className="mt-3 text-[13px] leading-6 text-[#5b5853] md:text-[15px]">{copy}</p> : null}
       </div>
-      {children ? <div className="mt-8">{children}</div> : null}
+      {children ? <div className="mt-6">{children}</div> : null}
     </section>
   );
 }
