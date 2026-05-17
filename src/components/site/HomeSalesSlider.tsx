@@ -1,6 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import type { SiteSale } from "@/lib/site-data";
 
+function formatSaleDateRange(startDate: string, endDate: string) {
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+
+  return `${formatter.format(new Date(startDate))} - ${formatter.format(new Date(endDate))}`;
+}
+
 export function HomeSalesSlider({
   sales,
   fallbackImage,
@@ -57,6 +67,7 @@ export function HomeSalesSlider({
       <div className="hero-frame relative w-full">
         {slides.map((sale, index) => {
           const isActive = index === activeIndex;
+          const isLightBanner = sale.bannerTone === "light";
           return (
             <section
               key={sale.id}
@@ -69,20 +80,23 @@ export function HomeSalesSlider({
                 loading={index === 0 ? "eager" : "lazy"}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-black/18" />
-              <div className="site-shell relative flex h-full items-end justify-center pb-[52px] text-center md:pb-[80px]">
-                <div className="max-w-[760px] px-4">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/72">Campaign Event</p>
-                  <h1 className="mt-3 text-[34px] font-bold uppercase leading-[0.95] text-white md:text-[56px]">
+              <div className={`absolute inset-0 ${isLightBanner ? "bg-[linear-gradient(90deg,rgba(17,17,17,0.7)_0%,rgba(17,17,17,0.5)_32%,rgba(17,17,17,0.18)_62%,rgba(17,17,17,0.12)_100%)]" : "bg-[linear-gradient(90deg,rgba(10,10,10,0.74)_0%,rgba(10,10,10,0.48)_38%,rgba(10,10,10,0.22)_68%,rgba(10,10,10,0.12)_100%)]"}`} />
+              <div className="site-shell relative flex h-full items-end pb-[58px] md:items-center md:pb-0">
+                <div className="max-w-[640px] px-2 text-left md:px-0">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/78">Campaign Event</p>
+                  <h1 className="mt-4 text-[36px] font-bold uppercase leading-[0.92] text-white md:text-[64px]">
                     {sale.title}
                   </h1>
-                  <div className="mt-5 inline-flex border border-white px-4 py-[6px] text-[11px] font-medium uppercase tracking-[0.15em] text-white">
-                    {sale.startDate} - {sale.endDate}
+                  <p className="mt-4 max-w-[52ch] text-[13px] leading-[1.8] text-white/82 md:text-[14px]">
+                    {sale.description}
+                  </p>
+                  <div className="mt-6 inline-flex border border-white/45 bg-black/15 px-4 py-[7px] text-[10px] font-medium uppercase tracking-[0.18em] text-white backdrop-blur-[2px]">
+                    {formatSaleDateRange(sale.startDate, sale.endDate)}
                   </div>
-                  <div className="mt-6">
+                  <div className="mt-7">
                     <a
                       href={sale.ctaHref || "/shop?sale=1"}
-                      className="inline-flex border border-white px-6 py-[10px] text-[11px] font-medium uppercase tracking-[0.15em] text-white transition duration-300 ease-out hover:bg-white hover:text-[#111111]"
+                      className="inline-flex border border-white px-6 py-[11px] text-[11px] font-medium uppercase tracking-[0.16em] text-white transition duration-300 ease-out hover:bg-white hover:text-[#111111]"
                     >
                       {sale.ctaLabel || "Explore Now"}
                     </a>
@@ -101,7 +115,7 @@ export function HomeSalesSlider({
                 type="button"
                 aria-label={`Go to slide ${index + 1}`}
                 onClick={() => setActiveIndex(index)}
-                className={`h-[6px] w-[6px] rounded-full transition duration-300 ease-out ${index === activeIndex ? "bg-[#111111]" : "bg-[#cccccc]"}`}
+                className={`h-[7px] w-[7px] rounded-full transition duration-300 ease-out ${index === activeIndex ? "bg-white" : "bg-white/45"}`}
               />
             ))}
           </div>

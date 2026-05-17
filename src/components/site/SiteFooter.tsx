@@ -40,9 +40,9 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#e5e5e5] bg-white">
-      <div className="site-shell px-0 py-[40px] md:py-[60px]">
-        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-[1.35fr_1fr_1fr_1fr_1.2fr]">
-          <div className="max-w-[220px]">
+      <div className="site-shell px-0 py-[48px] md:py-[72px]">
+        <div className="grid gap-12 md:grid-cols-2 xl:grid-cols-[1.35fr_1fr_1fr_1fr_1.25fr]">
+          <div className="max-w-[260px]">
             <BrandLogo compact className="inline-flex" />
             <p className="mt-5 text-[12px] leading-[1.9] text-[#777777]">
               Tailored menswear, ceremonial dressing, and custom order journeys designed for repeat fittings and nationwide delivery.
@@ -55,20 +55,22 @@ export function SiteFooter() {
 
           <div>
             <div className="mb-4 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">Newsletter</div>
-            <input
-              className="w-full border border-[#e5e5e5] px-3 py-3 text-[12px] text-[#111111] outline-none"
-              placeholder="Email Address"
-            />
-            <button className="mt-2 inline-flex w-full items-center justify-center bg-[#111111] px-3 py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-white">
-              Join
-            </button>
+            <div className="grid gap-2 md:grid-cols-[1fr_auto]">
+              <input
+                className="w-full border border-[#e5e5e5] px-3 py-3 text-[12px] text-[#111111] outline-none"
+                placeholder="Email Address"
+              />
+              <button className="inline-flex items-center justify-center bg-[#111111] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-white">
+                Join
+              </button>
+            </div>
             <p className="mt-2 text-[10px] leading-[1.7] text-[#999999]">
               Campaign releases, tailoring updates, and seasonal availability delivered by email.
             </p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-[#e5e5e5] pt-6 text-[12px] text-[#777777] md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-[#e5e5e5] pt-6 text-[12px] text-[#777777] md:flex-row md:items-center md:justify-between">
           <p>2026 Janjua Tailors. All rights reserved.</p>
           <div className="flex items-center gap-4">
             {socialLinks.map((item) => {

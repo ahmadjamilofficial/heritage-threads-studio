@@ -52,7 +52,7 @@
 
 :root {
   --radius: 0;
-  --site-header-topbar: 36px;
+  --site-header-topbar: 41px;
   --site-header-main: 60px;
   --site-header-subnav: 0px;
   --site-header-total: calc(
@@ -191,23 +191,23 @@
 
   .site-shell {
     margin-inline: auto;
-    width: min(calc(100% - 40px), 1280px);
+    width: min(calc(100% - 48px), 1280px);
     max-width: 1280px;
   }
 
   .hero-frame {
-    min-height: 320px;
-    height: 320px;
+    min-height: 360px;
+    height: 360px;
   }
 
   @media (min-width: 768px) {
     .site-shell {
-      width: min(calc(100% - 80px), 1280px);
+      width: min(calc(100% - 88px), 1280px);
     }
 
     .hero-frame {
-      height: 520px;
-      min-height: 520px;
+      height: 620px;
+      min-height: 620px;
     }
   }
 
@@ -218,12 +218,12 @@
   }
 
   .section-space {
-    padding-block: 40px;
+    padding-block: 48px;
   }
 
   @media (min-width: 768px) {
     .section-space {
-      padding-block: 64px;
+      padding-block: 80px;
     }
   }
 

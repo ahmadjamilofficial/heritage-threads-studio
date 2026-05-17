@@ -60,7 +60,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onScroll = () => {
-      setIsSticky(window.scrollY > (announcementVisible ? 36 : 0));
+      setIsSticky(window.scrollY > (announcementVisible ? 41 : 0));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -129,7 +129,7 @@ export function SiteHeader() {
       <header className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ease-out ${isSticky ? "shadow-[0_2px_12px_rgba(0,0,0,0.08)]" : "shadow-none"}`}>
         {announcementVisible ? (
           <div className="border-b border-[#e5e5e5] bg-[#f5f5f5]">
-            <div className="site-shell relative grid h-[36px] grid-cols-[1fr_auto_1fr] items-center">
+            <div className="site-shell relative grid h-[41px] grid-cols-[1fr_auto_1fr] items-center">
               <div className="hidden items-center gap-4 md:flex">
                 {utilityLinks.map((item) => (
                   <a key={item.href} href={item.href} className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">
