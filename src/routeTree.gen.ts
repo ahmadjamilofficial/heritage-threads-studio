@@ -21,7 +21,6 @@ import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as MeasurementsRouteImport } from './routes/measurements'
-import { Route as JournalRouteImport } from './routes/journal'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CheckoutRouteImport } from './routes/checkout'
@@ -100,11 +99,6 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const MeasurementsRoute = MeasurementsRouteImport.update({
   id: '/measurements',
   path: '/measurements',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JournalRoute = JournalRouteImport.update({
-  id: '/journal',
-  path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperienceRoute = ExperienceRouteImport.update({
@@ -214,7 +208,6 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
-  '/journal': typeof JournalRoute
   '/measurements': typeof MeasurementsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
@@ -248,7 +241,6 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
-  '/journal': typeof JournalRoute
   '/measurements': typeof MeasurementsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
@@ -283,7 +275,6 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
-  '/journal': typeof JournalRoute
   '/measurements': typeof MeasurementsRoute
   '/privacy': typeof PrivacyRoute
   '/returns': typeof ReturnsRoute
@@ -319,7 +310,6 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/experience'
-    | '/journal'
     | '/measurements'
     | '/privacy'
     | '/returns'
@@ -353,7 +343,6 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/experience'
-    | '/journal'
     | '/measurements'
     | '/privacy'
     | '/returns'
@@ -387,7 +376,6 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/experience'
-    | '/journal'
     | '/measurements'
     | '/privacy'
     | '/returns'
@@ -422,7 +410,6 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   ExperienceRoute: typeof ExperienceRoute
-  JournalRoute: typeof JournalRoute
   MeasurementsRoute: typeof MeasurementsRoute
   PrivacyRoute: typeof PrivacyRoute
   ReturnsRoute: typeof ReturnsRoute
@@ -524,13 +511,6 @@ declare module '@tanstack/react-router' {
       path: '/measurements'
       fullPath: '/measurements'
       preLoaderRoute: typeof MeasurementsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/journal': {
-      id: '/journal'
-      path: '/journal'
-      fullPath: '/journal'
-      preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experience': {
@@ -700,7 +680,6 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   ExperienceRoute: ExperienceRoute,
-  JournalRoute: JournalRoute,
   MeasurementsRoute: MeasurementsRoute,
   PrivacyRoute: PrivacyRoute,
   ReturnsRoute: ReturnsRoute,

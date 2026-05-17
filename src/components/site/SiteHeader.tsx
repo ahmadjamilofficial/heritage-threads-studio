@@ -22,6 +22,8 @@ export function SiteHeader() {
   const { isAdmin, user } = useAuth();
   const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const accountHref = effectiveAdmin ? "/admin" : user ? "/account" : "/auth";
+  const showAccountAccess = Boolean(user);
+  const accountLabel = user ? "Account" : "Sign In";
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [isSticky, setIsSticky] = useState(false);
@@ -142,9 +144,13 @@ export function SiteHeader() {
                 </a>
               </div>
               <div className="hidden justify-end md:flex">
-                <a href={accountHref} className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">
-                  {user ? "Account" : "Sign In"}
-                </a>
+                {showAccountAccess ? (
+                  <a href={accountHref} className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">
+                    {accountLabel}
+                  </a>
+                ) : (
+                  <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#111111]">{accountLabel}</span>
+                )}
               </div>
               <button type="button" onClick={dismissAnnouncement} aria-label="Dismiss announcement" className="absolute right-0 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center text-[#111111]">
                 <X size={14} strokeWidth={1.5} />
@@ -188,9 +194,11 @@ export function SiteHeader() {
               <IconLink href="/account" label="Wishlist" className="hidden sm:inline-flex">
                 <Heart size={20} strokeWidth={1.5} />
               </IconLink>
-              <IconLink href={accountHref} label="Account" className="hidden sm:inline-flex">
-                <User size={20} strokeWidth={1.5} />
-              </IconLink>
+              {showAccountAccess ? (
+                <IconLink href={accountHref} label="Account" className="hidden sm:inline-flex">
+                  <User size={20} strokeWidth={1.5} />
+                </IconLink>
+              ) : null}
               <button type="button" onClick={() => setCartOpen(true)} className="relative inline-flex h-10 w-10 items-center justify-center text-[#111111]" aria-label="Open cart drawer">
                 <ShoppingBag size={20} strokeWidth={1.5} />
                 <span className="absolute right-[2px] top-[6px] text-[10px] font-medium text-[#111111]">{count}</span>
@@ -236,11 +244,17 @@ export function SiteHeader() {
                 { label: "Shop", href: "/shop" },
                 { label: "Stores", href: "/stores" },
                 { label: "Track Order", href: "/track" },
-                { label: user ? "Account" : "Sign In", href: accountHref },
+                ...(showAccountAccess ? [{ label: accountLabel, href: accountHref, clickable: true }] : [{ label: accountLabel, href: "", clickable: false }]),
               ].map((item) => (
-                <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="block border-b border-[#e5e5e5] py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
-                  {item.label}
-                </a>
+                item.clickable ? (
+                  <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block border-b border-[#e5e5e5] py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
+                    {item.label}
+                  </a>
+                ) : (
+                  <span key={item.label} className="block border-b border-[#e5e5e5] py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
+                    {item.label}
+                  </span>
+                )
               ))}
             </MobileMenuSection>
           </div>

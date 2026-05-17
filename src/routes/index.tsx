@@ -6,7 +6,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
 import { buildCanonicalLink, buildRobotsContent, toAbsoluteUrl } from "@/lib/seo";
-import { categories, collections, products, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
+import { brandNarrative, categories, collections, products, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,34 +53,28 @@ function Home() {
       [...liveSales]
         .filter((item) => item.showOnHomepage)
         .sort((a, b) => b.startDate.localeCompare(a.startDate))
-        .map((sale, index) => ({
+        .map((sale) => ({
           ...sale,
-          bannerImage: unsplashImage(`tailored menswear editorial ${sale.title}`, 1800, 950, index + 1),
+          bannerImage: sale.bannerImage || brandNarrative.heroImage,
         })),
     [liveSales],
   );
 
-  const categoryTiles = categories.slice(0, 6).map((category, index) => ({
-    ...category,
-    image: unsplashImage(`${category.name} menswear studio`, 900, 900, index + 11),
-  }));
+  const categoryTiles = categories.slice(0, 6);
 
-  const railProducts = liveProducts.slice(0, 6).map((product, index) => ({
-    ...product,
-    image: unsplashImage(`${product.category} mens fashion`, 900, 1200, index + 21),
-  }));
+  const railProducts = liveProducts.slice(0, 6);
 
   const featureCollection = liveCollections[0] ?? collections[0];
   const leftPanelCollection = liveCollections[1] ?? collections[1] ?? featureCollection;
   const rightPanelCollection = liveCollections[2] ?? collections[2] ?? featureCollection;
 
-  const editorialBannerImage = unsplashImage("luxury tailoring editorial dark", 1800, 900, 31);
-  const dualPanelLeftImage = unsplashImage("formal sherwani menswear portrait", 1200, 1200, 32);
-  const dualPanelRightImage = unsplashImage("tailored suit studio portrait", 1200, 1200, 33);
+  const editorialBannerImage = featureCollection.image || brandNarrative.heroImage;
+  const dualPanelLeftImage = leftPanelCollection.image || brandNarrative.heritageImage;
+  const dualPanelRightImage = rightPanelCollection.image || brandNarrative.heroImage;
   const collectionTileImages = [
-    unsplashImage("menswear storefront interior", 1000, 1000, 41),
-    unsplashImage("custom tailoring fabric closeup", 1000, 1000, 42),
-    unsplashImage("formalwear rails boutique", 1000, 1000, 43),
+    brandNarrative.heritageImage,
+    brandNarrative.heroImage,
+    collections.find((item) => item.slug === "wedding-house")?.image || brandNarrative.heroImage,
   ];
 
   return (
@@ -98,7 +92,7 @@ function Home() {
         />
 
         <section className="w-full">
-          <HomeSalesSlider sales={featuredSales} fallbackImage={unsplashImage("tailoring campaign", 1800, 950, 2)} />
+          <HomeSalesSlider sales={featuredSales} fallbackImage={brandNarrative.heroImage} />
         </section>
 
         <section className="section-space">
@@ -241,8 +235,4 @@ function SectionHeading({
       ) : null}
     </div>
   );
-}
-
-function unsplashImage(query: string, width: number, height: number, seed: number) {
-  return `https://source.unsplash.com/featured/${width}x${height}/?${encodeURIComponent(query)}&sig=${seed}`;
 }

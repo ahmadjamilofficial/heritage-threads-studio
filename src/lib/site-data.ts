@@ -90,7 +90,6 @@ export const mainNav = [
   { label: "Sherwanis", href: "/shop?cat=sherwanis" },
   { label: "Kurta", href: "/shop?cat=kurta" },
   { label: "Unstitched", href: "/shop?cat=unstitched" },
-  { label: "Journal", href: "/journal" },
   { label: "Sale", href: "/shop?sale=1" },
 ];
 
