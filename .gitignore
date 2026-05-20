@@ -30,3 +30,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Env
+.env
+.env.*
+
+# Raw YouTube download (trimmed public/videos/hero.mp4 is used on site)
+public/videos/hero-source.mp4
+public/videos/hero-source.*

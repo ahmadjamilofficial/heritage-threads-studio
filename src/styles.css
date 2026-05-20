@@ -275,8 +275,7 @@
     background: radial-gradient(ellipse 85% 55% at 50% 45%, rgba(0, 0, 0, 0.35) 0%, transparent 72%);
   }
 
-  .hero-video-player,
-  .hero-video-player iframe {
+  .hero-video-media {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -287,6 +286,7 @@
     min-height: 100%;
     transform: translate(-50%, -50%) scale(1.2);
     border: 0;
+    object-fit: cover;
     pointer-events: none;
   }
 
