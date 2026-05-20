@@ -39,7 +39,6 @@ import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminCollectionsRouteImport } from './routes/admin.collections'
 import { Route as AdminBulkUploadRouteImport } from './routes/admin.bulk-upload'
-import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 
 const VisionRoute = VisionRouteImport.update({
   id: '/vision',
@@ -191,11 +190,6 @@ const AdminBulkUploadRoute = AdminBulkUploadRouteImport.update({
   path: '/bulk-upload',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminArticlesRoute = AdminArticlesRouteImport.update({
-  id: '/articles',
-  path: '/articles',
-  getParentRoute: () => AdminRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -220,7 +214,6 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
-  '/admin/articles': typeof AdminArticlesRoute
   '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -253,7 +246,6 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
-  '/admin/articles': typeof AdminArticlesRoute
   '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -287,7 +279,6 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/track': typeof TrackRoute
   '/vision': typeof VisionRoute
-  '/admin/articles': typeof AdminArticlesRoute
   '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
@@ -322,7 +313,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/track'
     | '/vision'
-    | '/admin/articles'
     | '/admin/bulk-upload'
     | '/admin/collections'
     | '/admin/orders'
@@ -355,7 +345,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/track'
     | '/vision'
-    | '/admin/articles'
     | '/admin/bulk-upload'
     | '/admin/collections'
     | '/admin/orders'
@@ -388,7 +377,6 @@ export interface FileRouteTypes {
     | '/terms'
     | '/track'
     | '/vision'
-    | '/admin/articles'
     | '/admin/bulk-upload'
     | '/admin/collections'
     | '/admin/orders'
@@ -639,18 +627,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBulkUploadRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/articles': {
-      id: '/admin/articles'
-      path: '/articles'
-      fullPath: '/admin/articles'
-      preLoaderRoute: typeof AdminArticlesRouteImport
-      parentRoute: typeof AdminRoute
-    }
   }
 }
 
 interface AdminRouteChildren {
-  AdminArticlesRoute: typeof AdminArticlesRoute
   AdminBulkUploadRoute: typeof AdminBulkUploadRoute
   AdminCollectionsRoute: typeof AdminCollectionsRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
@@ -659,7 +639,6 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminArticlesRoute: AdminArticlesRoute,
   AdminBulkUploadRoute: AdminBulkUploadRoute,
   AdminCollectionsRoute: AdminCollectionsRoute,
   AdminOrdersRoute: AdminOrdersRoute,

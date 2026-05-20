@@ -2,7 +2,6 @@ import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  BookOpen,
   Boxes,
   FolderKanban,
   Images,
@@ -14,7 +13,7 @@ import {
   Tags,
   UserCircle2,
 } from "lucide-react";
-import { readCatalogArticles, readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
+import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
 import { adminModules } from "@/lib/site-data";
 import { readStoredOrders } from "@/lib/order-store";
 
@@ -39,7 +38,6 @@ export function AdminFrame({
     collections: 0,
     orders: 0,
     sales: 0,
-    articles: 0,
   });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -49,7 +47,6 @@ export function AdminFrame({
       collections: readCatalogCollections().filter((item) => item.active).length,
       orders: readStoredOrders().length,
       sales: readCatalogSales().length,
-      articles: readCatalogArticles().length,
     });
   }, [pathname]);
 
@@ -73,7 +70,6 @@ export function AdminFrame({
     { label: "Pages", href: "/admin/collections", icon: FolderKanban, count: counts.collections },
     { label: "Orders", href: "/admin/orders", icon: ReceiptText, count: counts.orders },
     { label: "Sales", href: "/admin/sales", icon: Tags, count: counts.sales },
-    { label: "Journal", href: "/admin/articles", icon: BookOpen, count: counts.articles },
   ];
 
   const navContent = (

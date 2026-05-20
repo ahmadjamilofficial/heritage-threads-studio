@@ -431,7 +431,6 @@ export const adminModules = [
   { label: "Pages", href: "/admin/collections", note: "Navbar entries, landing pages, product grouping, page imagery" },
   { label: "Orders", href: "/admin/orders", note: "Phase management, packing, delivery readiness" },
   { label: "Sales", href: "/admin/sales", note: "Campaign windows, banner messaging, discount discipline" },
-  { label: "Journal", href: "/admin/articles", note: "Editorial calendar, cover art, publishing state" },
 ];
 
 export const policyBlocs = {
