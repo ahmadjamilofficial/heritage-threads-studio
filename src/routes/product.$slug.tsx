@@ -49,8 +49,8 @@ function ProductDetailPage() {
   if (!product) {
     return (
       <PageShell>
-        <section className="mx-auto max-w-[1200px] px-5 py-24 md:px-10">
-          <div className="rounded-[2rem] border border-border bg-card p-8 text-stone">This product could not be found.</div>
+        <section className="store-container py-24">
+          <div className="border border-[#e5e5e5] bg-[#fafafa] p-8 text-[#555555]">This product could not be found.</div>
         </section>
       </PageShell>
     );
@@ -63,33 +63,36 @@ function ProductDetailPage() {
 
   return (
     <PageShell>
-      <section className="mx-auto grid max-w-[1240px] gap-10 px-5 py-10 md:px-8 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="space-y-4">
-          <div className="overflow-hidden border border-[#ececec] bg-white">
-            <img src={selectedImage} alt={product.name} className="aspect-[4/5] w-full object-cover" />
+      <section className="store-container grid gap-8 py-8 md:py-10 lg:grid-cols-2 lg:gap-12">
+        <div className="space-y-3">
+          <div className="overflow-hidden bg-[#f2f0ee]">
+            <img src={selectedImage} alt={product.name} className="aspect-[3/4] w-full object-cover" />
           </div>
-          <div className="grid grid-cols-4 gap-3">
-            {gallery.map((image, index) => (
-              <button
-                key={`${image}-${index}`}
-                type="button"
-                onClick={() => setSelectedImage(image)}
-                className="overflow-hidden border border-[#ddd6cc] bg-white"
-              >
-                <img src={image} alt={`${product.name} ${index + 1}`} className="aspect-square w-full object-cover" />
-              </button>
-            ))}
-          </div>
+          {gallery.length > 1 ? (
+            <div className="grid grid-cols-4 gap-2">
+              {gallery.map((image, index) => (
+                <button
+                  key={`${image}-${index}`}
+                  type="button"
+                  onClick={() => setSelectedImage(image)}
+                  className={`overflow-hidden border-2 bg-white transition ${selectedImage === image ? "border-[#1a1a1a]" : "border-transparent"}`}
+                >
+                  <img src={image} alt={`${product.name} ${index + 1}`} className="aspect-square w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
 
-        <div className="border border-[#ddd6cc] bg-white p-5 md:p-8">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9c7c48]">{product.category.replaceAll("-", " ")}</p>
-          <h1 className="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] text-[#1f1d1a] md:text-[2.7rem]">{product.name}</h1>
-          <p className="mt-4 max-w-[60ch] text-sm leading-7 text-[#5b5853]">{product.description}</p>
-          <div className="mt-6 flex items-center gap-3">
-            <span className="text-2xl font-bold text-[#1f1d1a]">{formatPKR(displayPrice)}</span>
-            {product.salePrice ? <span className="text-sm text-[#9b958c] line-through">{formatPKR(product.price)}</span> : null}
+        <div className="lg:pt-4">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand">{product.category.replaceAll("-", " ")}</p>
+          <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-[#1a1a1a] md:text-[32px]">{product.name}</h1>
+          <p className="mt-1 text-[13px] text-[#888888]">{product.fabric}</p>
+          <div className="mt-5 flex items-baseline gap-3 border-b border-[#e5e5e5] pb-5">
+            <span className="text-[22px] font-bold text-[#1a1a1a]">{formatPKR(displayPrice)}</span>
+            {product.salePrice ? <span className="text-[14px] text-[#888888] line-through">{formatPKR(product.price)}</span> : null}
           </div>
+          <p className="mt-5 max-w-[60ch] text-[13px] leading-[1.7] text-[#555555]">{product.description}</p>
 
           <div className="mt-10 grid gap-7">
             <div>
@@ -99,16 +102,16 @@ function ProductDetailPage() {
                   <DialogTrigger asChild>
                     <button
                       type="button"
-                      className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8b6f42] underline underline-offset-4 transition hover:text-[#1f1d1a]"
+                      className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand underline underline-offset-4 transition hover:text-[#1a1a1a]"
                     >
                       Size Guide
                     </button>
                   </DialogTrigger>
-                  <DialogContent className="max-h-[85vh] max-w-[960px] overflow-y-auto border-[#d8d1c8] bg-[#fdfbf8] p-0">
-                    <DialogHeader className="border-b border-[#e6e0d8] px-6 py-5">
-                      <DialogTitle className="font-display text-2xl font-semibold text-[#1f1d1a]">Size Guide</DialogTitle>
+                  <DialogContent className="fixed inset-x-0 bottom-0 top-auto z-50 grid max-h-[min(92dvh,100%)] w-full max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-none border-[#e5e5e5] bg-white p-0 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:max-h-[88vh] sm:max-w-[min(920px,calc(100vw-32px))] sm:-translate-x-1/2 sm:-translate-y-1/2">
+                    <DialogHeader className="shrink-0 border-b border-[#e5e5e5] px-4 py-3 sm:px-5">
+                      <DialogTitle className="text-xl font-semibold text-[#1a1a1a]">Size Guide</DialogTitle>
                     </DialogHeader>
-                    <div className="px-6 py-6">
+                    <div className="max-h-[calc(92dvh-56px)] overflow-y-auto px-3 py-4 sm:max-h-[calc(88vh-56px)] sm:px-5 sm:py-5">
                       <SizeChart defaultCategory={product.category} compact />
                     </div>
                   </DialogContent>
@@ -130,7 +133,7 @@ function ProductDetailPage() {
                 value={customSize}
                 onChange={(e) => setCustomSize(e.target.value)}
                 placeholder="Or type any custom size or measurement set"
-                className="mt-3 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                className="mt-3 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-brand"
               />
             </div>
 
@@ -153,7 +156,7 @@ function ProductDetailPage() {
                   value={customColor}
                   onChange={(e) => setCustomColor(e.target.value)}
                   placeholder="Or type any color"
-                  className="mt-3 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                  className="mt-3 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-brand"
                 />
               </div>
               <div>
@@ -162,7 +165,7 @@ function ProductDetailPage() {
                   value={shade}
                   onChange={(e) => setShade(e.target.value)}
                   placeholder="Light beige, deep navy, warm ivory, etc."
-                  className="w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                  className="w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-brand"
                 />
               </div>
             </div>
@@ -174,7 +177,7 @@ function ProductDetailPage() {
                 min={1}
                 value={quantity}
                 onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full max-w-[180px] border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                className="w-full max-w-[180px] border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-brand"
               />
             </div>
 
@@ -186,7 +189,7 @@ function ProductDetailPage() {
                 value={customization}
                 onChange={(e) => setCustomization(e.target.value)}
                 placeholder="Collar, cuff, sleeve, fit note, event date, lining, embroidery, monogram, or any stitching modification"
-                className="min-h-32 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-[#9c7c48]"
+                className="min-h-32 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-brand"
               />
             </div>
 
@@ -216,13 +219,13 @@ function ProductDetailPage() {
                     quantity,
                   })
                 }
-                className="inline-flex items-center justify-center gap-3 bg-[#1f1d1a] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white btn-press hover:bg-[#9c7c48]"
+                className="btn-store-primary gap-3 py-3.5"
               >
                 Add to bag <ArrowRight size={14} strokeWidth={1.5} />
               </button>
               <a
                 href={`/tailor-your-own?garment=${encodeURIComponent(product.name)}`}
-                className="inline-flex items-center justify-center border border-[#d8d1c8] bg-white px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#1f1d1a] transition hover:border-[#9c7c48] hover:text-[#9c7c48]"
+                className="btn-store-outline py-3.5"
               >
                 Tailor your own
               </a>

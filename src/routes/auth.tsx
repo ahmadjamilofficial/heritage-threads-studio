@@ -37,7 +37,7 @@ function Auth() {
         <Link to="/" className="text-3xl font-medium">Janjua</Link>
         <div>
           <div className="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#c7a76b]">House Account</div>
-          <h1 className="font-display text-5xl font-semibold uppercase leading-none">A wardrobe, kept.</h1>
+          <h1 className="text-[32px] font-semibold leading-tight">A wardrobe, kept.</h1>
           <p className="mt-6 max-w-sm text-sm leading-7 text-white/65">
             Track every garment from cutting table to your door. Save measurements. Repeat orders with a single click.
           </p>
@@ -48,7 +48,7 @@ function Auth() {
       <div className="flex items-center justify-center p-8 md:p-16">
         <form onSubmit={submit} className="w-full max-w-md border border-[#ececec] bg-white p-8">
           <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8b6f42]">{mode === "in" ? "Welcome" : "Create"}</div>
-          <h2 className="mb-8 font-display text-4xl font-semibold uppercase text-[#1f1d1a]">{mode === "in" ? "Sign in" : "Open an account"}</h2>
+          <h2 className="mb-8 text-[28px] font-semibold text-[#1a1a1a]">{mode === "in" ? "Sign in" : "Open an account"}</h2>
 
           {mode === "up" && (
             <label className="mb-5 block">

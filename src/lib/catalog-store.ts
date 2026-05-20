@@ -11,11 +11,14 @@ import {
   type SiteTopBarSettings,
 } from "@/lib/site-data";
 
-const PRODUCTS_KEY = "jt_catalog_products_v1";
-const COLLECTIONS_KEY = "jt_catalog_collections_v1";
+const PRODUCTS_KEY = "jt_catalog_products_v4";
+const COLLECTIONS_KEY = "jt_catalog_collections_v4";
 const SALES_KEY = "jt_catalog_sales_v1";
 const ARTICLES_KEY = "jt_catalog_articles_v1";
 const TOP_BAR_KEY = "jt_site_top_bar_v1";
+
+const defaultProductsBySlug = Object.fromEntries(products.map((item) => [item.slug, item]));
+const defaultCollectionsBySlug = Object.fromEntries(collections.map((item) => [item.slug, item]));
 
 function safeRead<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -97,8 +100,35 @@ function normalizeCatalogProduct(item: Partial<SiteProduct>): SiteProduct {
   };
 }
 
+function mergeProductWithDefaults(item: SiteProduct): SiteProduct {
+  const defaults = defaultProductsBySlug[item.slug];
+  if (!defaults) return item;
+
+  return {
+    ...item,
+    category: defaults.category,
+    image: defaults.image,
+    gallery: defaults.gallery ?? item.gallery,
+    collectionSlugs: [...new Set([...(defaults.collectionSlugs ?? []), ...(item.collectionSlugs ?? [])])],
+  };
+}
+
+function mergeCollectionWithDefaults(item: SiteCollection): SiteCollection {
+  const defaults = defaultCollectionsBySlug[item.slug];
+  if (!defaults) return item;
+
+  return {
+    ...item,
+    image: defaults.image,
+    productSlugs: [...new Set([...(defaults.productSlugs ?? []), ...(item.productSlugs ?? [])])],
+    heroTitle: defaults.heroTitle || item.heroTitle,
+    heroCopy: defaults.heroCopy || item.heroCopy,
+    heroEyebrow: defaults.heroEyebrow || item.heroEyebrow,
+  };
+}
+
 export function readCatalogProducts(): SiteProduct[] {
-  return safeRead(PRODUCTS_KEY, products).map(normalizeCatalogProduct);
+  return safeRead(PRODUCTS_KEY, products).map(normalizeCatalogProduct).map(mergeProductWithDefaults);
 }
 
 export function writeCatalogProducts(next: SiteProduct[]) {
@@ -106,7 +136,7 @@ export function writeCatalogProducts(next: SiteProduct[]) {
 }
 
 export function readCatalogCollections(): SiteCollection[] {
-  return safeRead(COLLECTIONS_KEY, collections).map(normalizeCatalogCollection);
+  return safeRead(COLLECTIONS_KEY, collections).map(normalizeCatalogCollection).map(mergeCollectionWithDefaults);
 }
 
 export function writeCatalogCollections(next: SiteCollection[]) {

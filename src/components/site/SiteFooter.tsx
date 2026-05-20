@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { ContactDetails } from "@/components/site/ContactDetails";
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
@@ -10,6 +11,7 @@ const companyLinks = [
 
 const supportLinks = [
   { label: "Contact Us", href: "/contact" },
+  { label: "Size Guide", href: "/size-guide" },
   { label: "Delivery & Orders", href: "/shipping" },
   { label: "Returns & Exchanges", href: "/returns" },
   { label: "Track My Order", href: "/track" },
@@ -19,7 +21,6 @@ const connectLinks = [
   { label: "Instagram", href: "#" },
   { label: "Facebook", href: "#" },
   { label: "YouTube", href: "#" },
-  { label: "Pinterest", href: "#" },
 ];
 
 const collectionLinks = [
@@ -33,49 +34,48 @@ export function SiteFooter() {
   const [email, setEmail] = useState("");
 
   return (
-    <footer className="bg-[#1c1c1c] text-[#bbbbbb]">
-      <div className="mx-auto grid max-w-[1440px] gap-9 px-6 pb-12 pt-[60px] md:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_1fr_1.7fr]">
+    <footer className="border-t border-[#e5e5e5] bg-white text-[#666666]">
+      <div className="store-container grid gap-8 py-10 md:grid-cols-2 md:gap-6 md:py-12 xl:grid-cols-[1fr_1fr_1fr_1fr_1.4fr]">
         <FooterColumn title="Contact">
-          <div className="text-[11px] leading-[1.55] text-[#888888]">+92 322 3213800</div>
-          <div className="mt-2 text-[11px] leading-[1.55] text-[#888888]">Mon-Sat | 12:00 PM - 10:00 PM</div>
-          <div className="text-[11px] leading-[1.55] text-[#888888]">Sun | 11:00 AM - 4:00 PM</div>
-          <a href="mailto:eshop@janjua.com" className="mt-3 block text-[11px] text-[#888888] transition-colors duration-200 hover:text-[#e0e0e0]">
-            eshop@janjua.com
-          </a>
+          <ContactDetails variant="footer" />
         </FooterColumn>
 
         <FooterColumn title="Company" links={companyLinks} />
-        <FooterColumn title="Support" links={supportLinks} />
+        <FooterColumn title="Customer Support" links={supportLinks} />
         <FooterColumn title="Connect" links={connectLinks} />
 
         <div>
-          <div className="mb-[18px] text-[9.5px] font-bold uppercase tracking-[0.28em] text-white">Sign Up For Our Newsletter</div>
-          <p className="text-[10px] leading-[1.65] text-[#666666]">
-            By providing your email, you agree to receive campaign updates and accept our privacy and service terms.
+          <div className="footer-heading">Sign Up For Our Newsletter</div>
+          <p className="mt-2 text-[10px] leading-[1.65] text-[#888888]">
+            Get updates on new arrivals, seasonal edits, and tailoring offers.
           </p>
-          <div className="mt-[14px] flex h-10">
+          <div className="mt-3 flex h-9 max-w-[280px]">
             <input
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Email Address"
-              className="flex-1 border border-r-0 border-[#3a3a3a] bg-[#272727] px-[14px] text-[10px] uppercase tracking-[0.08em] text-[#dddddd] outline-none placeholder:text-[9.5px] placeholder:text-[#555555]"
+              className="min-w-0 flex-1 border border-[#e5e5e5] border-r-0 bg-white px-3 text-[11px] text-[#1a1a1a] outline-none placeholder:text-[#aaaaaa] focus:border-[#1a1a1a]"
             />
-            <button className="flex w-11 items-center justify-center bg-[#9b410f] text-white transition-colors duration-200 hover:bg-[#b85016]" aria-label="Join newsletter">
-              <ArrowRight size={18} strokeWidth={1.7} />
+            <button
+              type="button"
+              className="flex w-9 shrink-0 items-center justify-center bg-[#1a1a1a] text-white transition hover:bg-brand"
+              aria-label="Join newsletter"
+            >
+              <ArrowRight size={16} strokeWidth={1.7} />
             </button>
           </div>
-          <div className="mt-4 flex flex-wrap gap-[5px]">
-            {["Visa", "MC", "JCB", "Amex", "Paypal", "Easypaisa", "JazzCash"].map((label) => (
-              <span key={label} className="bg-white px-[7px] py-[3px] text-[7.5px] font-bold uppercase tracking-[0.05em] text-[#222222]">
+          <div className="mt-4 flex flex-wrap gap-1">
+            {["Visa", "MC", "Amex", "Paypal", "Easypaisa", "JazzCash"].map((label) => (
+              <span key={label} className="border border-[#e5e5e5] px-2 py-[2px] text-[7px] font-bold uppercase tracking-[0.04em] text-[#444444]">
                 {label}
               </span>
             ))}
           </div>
-          <div className="mt-5">
-            <div className="mb-3 text-[9.5px] font-bold uppercase tracking-[0.28em] text-white">Collections</div>
+          <div className="mt-6">
+            <div className="footer-heading">Collections</div>
             {collectionLinks.map((item) => (
-              <a key={item.label} href={item.href} className="block text-[11px] leading-[1.9] text-[#888888] transition-colors duration-200 hover:text-[#e0e0e0]">
+              <a key={item.label} href={item.href} className="footer-link">
                 {item.label}
               </a>
             ))}
@@ -83,17 +83,17 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[#2c2c2c]">
-        <div className="mx-auto flex h-[46px] max-w-[1440px] items-center justify-between px-6 text-[10px] text-[#555555]">
-          <div className="flex gap-[22px]">
-            <a href="/terms" className="text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 hover:text-[#e0e0e0]">
+      <div className="border-t border-[#e5e5e5]">
+        <div className="store-container flex min-h-[40px] flex-wrap items-center justify-between gap-3 py-3 text-[9px] text-[#999999]">
+          <div className="flex flex-wrap gap-4">
+            <a href="/terms" className="font-semibold uppercase tracking-[0.08em] text-[#666666] transition hover:text-[#1a1a1a]">
               Terms & Conditions
             </a>
-            <a href="/privacy" className="text-[9px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 hover:text-[#e0e0e0]">
+            <a href="/privacy" className="font-semibold uppercase tracking-[0.08em] text-[#666666] transition hover:text-[#1a1a1a]">
               Privacy Policy
             </a>
           </div>
-          <div className="text-[9.5px]">2026 Janjua Tailors. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} Janjua Tailors. All rights reserved.</div>
         </div>
       </div>
     </footer>
@@ -111,10 +111,10 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <div className="mb-[18px] text-[9.5px] font-bold uppercase tracking-[0.28em] text-white">{title}</div>
+      <div className="footer-heading">{title}</div>
       {links
         ? links.map((item) => (
-            <a key={item.label} href={item.href} className="block text-[11px] leading-[1.9] text-[#888888] transition-colors duration-200 hover:text-[#e0e0e0]">
+            <a key={item.label} href={item.href} className="footer-link">
               {item.label}
             </a>
           ))

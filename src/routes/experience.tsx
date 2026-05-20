@@ -19,7 +19,7 @@ function ExperiencePage() {
           </div>
           <div className="flex flex-col justify-end bg-[#f8f5f0] px-6 py-10 md:px-10 md:py-12">
             <div className="reveal text-[10px] uppercase tracking-[0.3em] text-[#8b6f42]">Experience</div>
-            <h1 className="reveal mt-5 max-w-[10ch] font-display text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.03em] text-[#171411] md:text-7xl" style={{ ["--reveal-delay" as string]: "80ms" }}>
+            <h1 className="reveal mt-5 max-w-[10ch] text-[32px] font-semibold leading-tight tracking-tight text-[#1a1a1a] md:text-[48px]" style={{ ["--reveal-delay" as string]: "80ms" }}>
               What the client actually buys
             </h1>
             <p className="reveal mt-6 max-w-[52ch] text-sm leading-7 text-[#5b5853] md:text-base" style={{ ["--reveal-delay" as string]: "160ms" }}>
@@ -51,7 +51,7 @@ function ExperiencePage() {
           ].map((item, index) => (
             <div key={item.title} className="reveal bg-white px-6 py-8 md:px-8" style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}>
               <div className="text-[10px] uppercase tracking-[0.22em] text-[#8b6f42]">House Ritual</div>
-              <h2 className="mt-4 font-display text-3xl font-semibold uppercase text-[#171411]">{item.title}</h2>
+              <h2 className="mt-4 text-[22px] font-semibold text-[#1a1a1a]">{item.title}</h2>
               <p className="mt-4 text-sm leading-7 text-[#5b5853]">{item.copy}</p>
             </div>
           ))}
@@ -61,7 +61,7 @@ function ExperiencePage() {
       <section className="mx-auto max-w-[1200px] px-4 pb-12 md:px-5 md:pb-16">
         <div className="reveal border border-border bg-[#171411] px-6 py-8 text-white md:px-10 md:py-10" style={{ ["--reveal-delay" as string]: "140ms" }}>
           <div className="text-[10px] uppercase tracking-[0.22em] text-[#bca27c]">House Positioning</div>
-          <h2 className="mt-4 max-w-[16ch] font-display text-4xl font-semibold uppercase md:text-5xl">
+          <h2 className="mt-4 max-w-[16ch] text-[28px] font-semibold text-[#1a1a1a] md:text-[36px]">
             In Pakistan, the difference is emotional precision
           </h2>
           <p className="mt-5 max-w-[58ch] text-sm leading-7 text-white/72 md:text-base">

@@ -2,14 +2,12 @@ import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  Bell,
   BookOpen,
   Boxes,
   FolderKanban,
   Images,
   LayoutGrid,
   Menu,
-  PanelLeftClose,
   Package,
   ReceiptText,
   X,
@@ -80,7 +78,7 @@ export function AdminFrame({
 
   const navContent = (
     <>
-      <div className="px-5 pb-2 pt-2 text-[9px] font-medium uppercase tracking-[0.18em] text-white/30">Overview</div>
+      <div className="px-4 pb-1 pt-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#999999]">Overview</div>
       {navItems.map((item) => {
         const Icon = item.icon;
         const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
@@ -88,16 +86,16 @@ export function AdminFrame({
           <Link
             key={item.label}
             to={item.href}
-            className={`flex items-center gap-3 border-l-2 px-5 py-2.5 text-[12.5px] transition ${
+            className={`flex items-center gap-2.5 border-l-2 px-4 py-2 text-[12px] transition ${
               active
-                ? "border-l-[#b08a5a] bg-[#2d2521] text-[#d4a96a]"
-                : "border-l-transparent text-white/60 hover:bg-[#2d2521] hover:text-white"
+                ? "border-l-brand bg-[#fafafa] font-semibold text-[#1a1a1a]"
+                : "border-l-transparent text-[#666666] hover:bg-[#fafafa] hover:text-[#1a1a1a]"
             }`}
           >
-            <Icon size={15} strokeWidth={1.5} className="shrink-0" />
+            <Icon size={14} strokeWidth={1.5} className="shrink-0" />
             <span>{item.label}</span>
             {item.count !== undefined ? (
-              <span className="ml-auto rounded-full bg-[#b08a5a] px-1.5 py-0.5 text-[9px] font-semibold text-white">
+              <span className="ml-auto bg-[#1a1a1a] px-1.5 py-0.5 text-[9px] font-semibold text-white">
                 {item.count}
               </span>
             ) : null}
@@ -105,9 +103,9 @@ export function AdminFrame({
         );
       })}
 
-      <div className="px-5 pb-2 pt-5 text-[9px] font-medium uppercase tracking-[0.18em] text-white/30">Modules</div>
+      <div className="px-4 pb-1 pt-4 text-[9px] font-bold uppercase tracking-[0.16em] text-[#999999]">Modules</div>
       {adminModules.map((module) => (
-        <div key={module.label} className="px-5 py-1 text-[10px] uppercase tracking-[0.12em] text-white/32">
+        <div key={module.label} className="px-4 py-1 text-[10px] text-[#888888]">
           {module.label}
         </div>
       ))}
@@ -115,62 +113,51 @@ export function AdminFrame({
   );
 
   return (
-    <div className="min-h-[100dvh] bg-[#f8f5f0] text-[#1a1614] md:overflow-hidden">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[220px] flex-col bg-[#1a1614] md:flex">
-        <div className="border-b border-white/8 px-5 py-5">
-          <Link to="/" className="inline-block text-[#f4e8d4] transition hover:text-white">
-            <div className="font-display text-[1.65rem] font-semibold leading-none tracking-[0.03em]">Janjua Tailors</div>
-            <div className="mt-1 text-[0.58rem] uppercase tracking-[0.44em] text-[#b08a5a]">Atelier Ledger</div>
+    <div className="min-h-[100dvh] bg-[#f5f5f5] text-[#1a1a1a] md:overflow-hidden">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[200px] flex-col border-r border-[#e5e5e5] bg-white md:flex">
+        <div className="border-b border-[#e5e5e5] px-4 py-4">
+          <Link to="/" className="inline-block transition hover:opacity-80">
+            <div className="text-[15px] font-semibold leading-none text-[#1a1a1a]">Janjua Tailors</div>
+            <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-brand">Admin</div>
           </Link>
-          <div className="mt-2 text-[10px] uppercase tracking-[0.18em] text-white/35">Admin Console</div>
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-3">
-          {navContent}
-        </nav>
+        <nav className="flex-1 overflow-y-auto py-2">{navContent}</nav>
 
-        <div className="border-t border-white/8 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#b08a5a] text-[11px] font-semibold text-white">
+        <div className="border-t border-[#e5e5e5] px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center bg-[#1a1a1a] text-[10px] font-semibold text-white">
               {initials}
             </div>
             <div className="min-w-0">
-              <div className="truncate text-[12px] font-medium text-white">{userEmail ?? "Admin"}</div>
-              <div className="text-[10px] text-white/38">Super Admin</div>
+              <div className="truncate text-[11px] font-medium text-[#1a1a1a]">{userEmail ?? "Admin"}</div>
+              <div className="text-[9px] text-[#888888]">Super Admin</div>
             </div>
           </div>
         </div>
       </aside>
 
-      <div className="flex min-h-[100dvh] min-w-0 flex-1 flex-col md:ml-[220px] md:h-[100dvh]">
-        <header className="sticky top-0 z-20 flex min-h-[54px] shrink-0 flex-wrap items-center gap-3 border-b border-[#e8e2d9] bg-white px-4 py-3 md:px-6 md:py-0">
+      <div className="flex min-h-[100dvh] min-w-0 flex-1 flex-col md:ml-[200px] md:h-[100dvh]">
+        <header className="sticky top-0 z-20 flex min-h-[48px] shrink-0 flex-wrap items-center gap-2 border-b border-[#e5e5e5] bg-white px-3 py-2 md:px-5 md:py-0">
           <button
             type="button"
             onClick={() => setMobileNavOpen((open) => !open)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#e8e2d9] text-[#1a1614] transition hover:bg-[#f8f5f0] md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center border border-[#e5e5e5] text-[#1a1a1a] transition hover:bg-[#f5f5f5] md:hidden"
             aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileNavOpen}
           >
             {mobileNavOpen ? <X size={17} strokeWidth={1.7} /> : <Menu size={17} strokeWidth={1.7} />}
           </button>
           <div className="min-w-0">
-            <div className="font-display text-[17px] font-semibold">{title}</div>
-            <div className="text-[11px] text-[#6b6560]">{copy}</div>
+            <div className="text-[14px] font-semibold text-[#1a1a1a]">{title}</div>
+            <div className="text-[11px] text-[#888888]">{copy}</div>
           </div>
           <div className="ml-auto flex w-full items-center gap-2 sm:w-auto">
             {actions}
-            <div className="hidden items-center gap-2 rounded-md border border-[#e8e2d9] px-3 py-1.5 text-[11px] text-[#6b6560] md:flex">
-              <Bell size={14} strokeWidth={1.5} />
-              Notifications
-            </div>
-            <div className="hidden items-center gap-2 rounded-md border border-[#e8e2d9] px-3 py-1.5 text-[11px] text-[#6b6560] lg:flex">
-              <PanelLeftClose size={14} strokeWidth={1.5} />
-              Fixed Sidebar
-            </div>
             {onSignOut ? (
               <button
                 onClick={onSignOut}
-                className="ml-auto inline-flex items-center rounded-md border border-[#e8e2d9] px-3 py-1.5 text-[11px] font-medium text-[#1a1614] transition hover:bg-[#f8f5f0] sm:ml-0"
+                className="ml-auto inline-flex items-center border border-[#e5e5e5] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#1a1a1a] transition hover:border-[#1a1a1a] sm:ml-0"
               >
                 Sign out
               </button>
@@ -178,22 +165,22 @@ export function AdminFrame({
           </div>
 
           {mobileNavOpen ? (
-            <div className="w-full overflow-hidden rounded-[14px] border border-[#e8e2d9] bg-[#1a1614] pb-3 pt-4 shadow-[0_18px_40px_rgba(26,22,20,0.14)] md:hidden">
-              <div className="border-b border-white/8 px-5 pb-4">
-                <Link to="/" className="inline-block text-[#f4e8d4]">
-                  <div className="font-display text-[1.45rem] font-semibold leading-none tracking-[0.03em]">Janjua Tailors</div>
-                  <div className="mt-1 text-[0.55rem] uppercase tracking-[0.42em] text-[#b08a5a]">Atelier Ledger</div>
+            <div className="w-full overflow-hidden border border-[#e5e5e5] bg-white pb-2 pt-3 shadow-[0_8px_24px_rgba(0,0,0,0.08)] md:hidden">
+              <div className="border-b border-[#e5e5e5] px-4 pb-3">
+                <Link to="/" className="inline-block">
+                  <div className="text-[14px] font-semibold text-[#1a1a1a]">Janjua Tailors</div>
+                  <div className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-brand">Admin</div>
                 </Link>
               </div>
-              <nav className="max-h-[50dvh] overflow-y-auto pt-3">{navContent}</nav>
-              <div className="mt-3 border-t border-white/8 px-5 pt-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#b08a5a] text-[11px] font-semibold text-white">
+              <nav className="max-h-[50dvh] overflow-y-auto pt-2">{navContent}</nav>
+              <div className="mt-2 border-t border-[#e5e5e5] px-4 pt-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-7 w-7 items-center justify-center bg-[#1a1a1a] text-[10px] font-semibold text-white">
                     {initials}
                   </div>
                   <div className="min-w-0">
-                    <div className="truncate text-[12px] font-medium text-white">{userEmail ?? "Admin"}</div>
-                    <div className="text-[10px] text-white/38">Super Admin</div>
+                    <div className="truncate text-[11px] font-medium">{userEmail ?? "Admin"}</div>
+                    <div className="text-[9px] text-[#888888]">Super Admin</div>
                   </div>
                 </div>
               </div>
@@ -201,7 +188,7 @@ export function AdminFrame({
           ) : null}
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto px-4 py-5 md:px-6">
+        <main className="min-h-0 flex-1 overflow-y-auto px-3 py-4 md:px-5">
           {children}
         </main>
       </div>
@@ -218,7 +205,7 @@ export function AdminSectionHeader({
 }) {
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <h2 className="font-display text-[17px] font-semibold text-[#1a1614]">{title}</h2>
+      <h2 className="text-[14px] font-semibold text-[#1a1a1a]">{title}</h2>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
   );
@@ -234,10 +221,10 @@ export function AdminPanel({
   children: ReactNode;
 }) {
   return (
-    <section className="overflow-hidden rounded-[10px] border border-[#e8e2d9] bg-white">
+    <section className="overflow-hidden border border-[#e5e5e5] bg-white">
       {title || action ? (
-        <div className="flex items-center justify-between border-b border-[#e8e2d9] px-4 py-3">
-          {title ? <div className="text-[13px] font-semibold text-[#1a1614]">{title}</div> : <div />}
+        <div className="flex items-center justify-between border-b border-[#e5e5e5] px-3 py-2.5">
+          {title ? <div className="text-[12px] font-semibold text-[#1a1a1a]">{title}</div> : <div />}
           {action}
         </div>
       ) : null}
@@ -259,7 +246,7 @@ export function AdminInput(props: ComponentProps<"input">) {
   return (
     <input
       {...props}
-      className={`w-full rounded-[7px] border border-[#e8e2d9] bg-white px-3 py-2 text-[13px] text-[#1a1614] outline-none transition focus:border-[#b08a5a] focus:ring-3 focus:ring-[rgba(176,138,90,0.12)] ${props.className ?? ""}`}
+      className={`w-full border border-[#e5e5e5] bg-white px-3 py-2 text-[12px] text-[#1a1a1a] outline-none transition focus:border-brand ${props.className ?? ""}`}
     />
   );
 }
@@ -268,7 +255,7 @@ export function AdminTextarea(props: ComponentProps<"textarea">) {
   return (
     <textarea
       {...props}
-      className={`min-h-24 w-full rounded-[7px] border border-[#e8e2d9] bg-white px-3 py-2 text-[13px] text-[#1a1614] outline-none transition focus:border-[#b08a5a] focus:ring-3 focus:ring-[rgba(176,138,90,0.12)] ${props.className ?? ""}`}
+      className={`min-h-24 w-full border border-[#e5e5e5] bg-white px-3 py-2 text-[12px] text-[#1a1a1a] outline-none transition focus:border-brand ${props.className ?? ""}`}
     />
   );
 }
@@ -277,7 +264,7 @@ export function AdminSelect(props: ComponentProps<"select">) {
   return (
     <select
       {...props}
-      className={`w-full rounded-[7px] border border-[#e8e2d9] bg-white px-3 py-2 text-[13px] text-[#1a1614] outline-none transition focus:border-[#b08a5a] focus:ring-3 focus:ring-[rgba(176,138,90,0.12)] ${props.className ?? ""}`}
+      className={`w-full border border-[#e5e5e5] bg-white px-3 py-2 text-[12px] text-[#1a1a1a] outline-none transition focus:border-brand ${props.className ?? ""}`}
     />
   );
 }
@@ -290,7 +277,7 @@ export function AdminPrimaryButton({
   return (
     <button
       {...props}
-      className={`inline-flex items-center gap-2 rounded-[6px] bg-[#b08a5a] px-4 py-2 text-[12px] font-medium text-white transition hover:bg-[#d4a96a] ${className}`}
+      className={`inline-flex items-center gap-2 bg-[#1a1a1a] px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-brand ${className}`}
     >
       {children}
     </button>
@@ -355,10 +342,10 @@ export function AdminMetric({
   accent: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-[10px] border border-[#e8e2d9] bg-white px-4 py-4">
+    <div className="relative overflow-hidden border border-[#e5e5e5] bg-white px-3 py-3">
       <div className="absolute inset-y-0 left-0 w-[3px]" style={{ background: accent }} />
-      <div className="text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#6b6560]">{label}</div>
-      <div className="mt-2 font-display text-[24px] font-semibold leading-none text-[#1a1614]">{value}</div>
+      <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-[#888888]">{label}</div>
+      <div className="mt-1.5 text-[20px] font-semibold leading-none text-[#1a1a1a]">{value}</div>
     </div>
   );
 }

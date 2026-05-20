@@ -31,7 +31,7 @@ export function buildOrganizationSchema() {
     ...(SITE_URL ? { image: toAbsoluteUrl("/janjua%20tailors%20vc.JPG.jpeg") } : {}),
     ...(SITE_URL ? { logo: toAbsoluteUrl("/janjua-favicon.svg") } : {}),
     telephone: "+92 322 3213800",
-    email: "janjuatailorss@gmail.com",
+    email: "Janjuatailorss@gmail.com",
     address: {
       "@type": "PostalAddress",
       streetAddress: "GT Road, Gondawala Chowk",

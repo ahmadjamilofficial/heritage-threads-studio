@@ -17,7 +17,7 @@ function VisionPage() {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,13,11,0.84)_0%,rgba(15,13,11,0.4)_46%,rgba(15,13,11,0.14)_100%)]" />
           <div className="relative z-10 px-6 py-12 text-white md:px-10 md:py-16">
             <div className="reveal text-[10px] uppercase tracking-[0.3em] text-[#bca27c]">Vision</div>
-            <h1 className="reveal mt-5 max-w-[10ch] font-display text-5xl font-semibold uppercase leading-[0.88] tracking-[-0.03em] md:text-7xl" style={{ ["--reveal-delay" as string]: "80ms" }}>
+            <h1 className="reveal mt-5 max-w-[10ch] text-[32px] font-semibold leading-tight tracking-tight text-[#1a1a1a] md:text-[48px]" style={{ ["--reveal-delay" as string]: "80ms" }}>
               Carry the house forward without losing its hand
             </h1>
             <p className="reveal mt-6 max-w-[54ch] text-sm leading-7 text-white/74 md:text-base" style={{ ["--reveal-delay" as string]: "160ms" }}>
@@ -31,7 +31,7 @@ function VisionPage() {
         <div className="grid gap-6 lg:grid-cols-[0.88fr_1.12fr]">
           <div className="reveal border border-border bg-[#f8f5f0] px-6 py-8" style={{ ["--reveal-delay" as string]: "80ms" }}>
             <div className="text-[10px] uppercase tracking-[0.22em] text-[#8b6f42]">Future Direction</div>
-            <h2 className="mt-4 font-display text-4xl font-semibold uppercase text-[#171411] md:text-5xl">
+            <h2 className="mt-4 text-[28px] font-semibold text-[#1a1a1a] md:text-[36px]">
               A luxury house with a local soul
             </h2>
             <p className="mt-5 text-sm leading-7 text-[#5b5853] md:text-base">

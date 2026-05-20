@@ -12,9 +12,9 @@ function NotFound() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-white px-4">
       <div className="text-center">
-        <div className="font-display text-7xl text-ink">404</div>
-        <p className="mt-2 italic text-stone">This page is not in our atelier.</p>
-        <a href="/" className="inline-block mt-6 bg-ink px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-ivory btn-press hover:bg-clay hover:text-ink">
+        <div className="text-7xl font-semibold text-[#1a1a1a]">404</div>
+        <p className="mt-2 text-[14px] text-[#888888]">This page could not be found.</p>
+        <a href="/" className="btn-store-primary mt-6">
           Return Home
         </a>
       </div>

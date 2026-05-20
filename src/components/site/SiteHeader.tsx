@@ -6,14 +6,10 @@ import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { formatPKR } from "@/lib/constants";
 import { readCatalogCollections, readCatalogSales, readCatalogTopBarSettings } from "@/lib/catalog-store";
+import { buildMegaMenus } from "@/lib/nav-mega-menu";
 import { mainNav, type SiteCollection, type SiteSale } from "@/lib/site-data";
 
 type MobileSectionKey = "categories" | "collections" | "support";
-
-type MegaMenuConfig = {
-  columns: { heading: string; links: { label: string; href: string }[] }[];
-  featured: { label: string; href: string; image: string }[];
-};
 
 const ANNOUNCEMENT_STORAGE_KEY = "jt_announcement_dismissed";
 
@@ -22,84 +18,6 @@ const utilityLinks = [
   { label: "Tracking Info", href: "/track" },
   { label: "Stores", href: "/stores" },
 ];
-
-const megaMenus: Record<string, MegaMenuConfig> = {
-  New: {
-    columns: [
-      {
-        heading: "Shop By Category",
-        links: [
-          { label: "New Arrivals", href: "/shop?cat=new" },
-          { label: "Ready To Wear", href: "/shop?cat=kurta" },
-          { label: "Formal Dressing", href: "/shop?cat=sherwanis" },
-        ],
-      },
-      {
-        heading: "Featured",
-        links: [
-          { label: "Festive Edit", href: "/collections/festive-edit" },
-          { label: "Wedding House", href: "/collections/wedding-house" },
-          { label: "Minimalism", href: "/collections/minimal-line" },
-        ],
-      },
-    ],
-    featured: [
-      { label: "Festive Edit", href: "/collections/festive-edit", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-      { label: "Wedding House", href: "/collections/wedding-house", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-      { label: "Summer Wear", href: "/collections/summer-light", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-    ],
-  },
-  Suits: {
-    columns: [
-      {
-        heading: "Shop By Category",
-        links: [
-          { label: "Two Piece Suits", href: "/shop?cat=suits" },
-          { label: "Waistcoats", href: "/shop?cat=waistcoats" },
-          { label: "Dress Shirts", href: "/shop?cat=dress-shirts" },
-        ],
-      },
-      {
-        heading: "Shop By Collection",
-        links: [
-          { label: "Office Core", href: "/collections/office-core" },
-          { label: "Minimalism", href: "/collections/minimal-line" },
-          { label: "Wedding House", href: "/collections/wedding-house" },
-        ],
-      },
-    ],
-    featured: [
-      { label: "Office Core", href: "/collections/office-core", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-      { label: "Minimalism", href: "/collections/minimal-line", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-      { label: "Wedding House", href: "/collections/wedding-house", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-    ],
-  },
-  Sherwanis: {
-    columns: [
-      {
-        heading: "Shop By Category",
-        links: [
-          { label: "Wedding Sherwanis", href: "/shop?cat=sherwanis" },
-          { label: "Formal Kurtas", href: "/shop?cat=kurta" },
-          { label: "Ceremonial Waistcoats", href: "/shop?cat=waistcoats" },
-        ],
-      },
-      {
-        heading: "Shop By Collection",
-        links: [
-          { label: "Wedding House", href: "/collections/wedding-house" },
-          { label: "Festive Edit", href: "/collections/festive-edit" },
-          { label: "Summer Wear", href: "/collections/summer-light" },
-        ],
-      },
-    ],
-    featured: [
-      { label: "Wedding House", href: "/collections/wedding-house", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-      { label: "Festive Edit", href: "/collections/festive-edit", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-      { label: "Summer Wear", href: "/collections/summer-light", image: "/janjua%20tailors%20vc.JPG.jpeg" },
-    ],
-  },
-};
 
 export function SiteHeader() {
   const { count, items, remove, setQty, subtotal } = useCart();
@@ -183,17 +101,15 @@ export function SiteHeader() {
     [collections],
   );
 
+  const megaMenus = useMemo(() => buildMegaMenus(collections), [collections]);
+  const activeMegaConfig = activeMega ? megaMenus[activeMega] : null;
+
   const announcementMessage =
     topBar.enabled && topBar.message
       ? topBar.message
       : latestSale
         ? `${latestSale.title} ${latestSale.discountPercent}% Off`
         : "Step into the season with our latest arrivals";
-  const announcementHref =
-    topBar.enabled && topBar.ctaHref ? topBar.ctaHref : latestSale ? "/shop?sale=1" : "/shop";
-  const announcementCta =
-    topBar.enabled && topBar.ctaLabel ? topBar.ctaLabel : "Shop Now";
-
   const shipping = items.length ? 450 : 0;
   const total = subtotal + shipping;
 
@@ -230,12 +146,7 @@ export function SiteHeader() {
     <>
       {announcementVisible ? (
         <div className="relative flex h-[34px] items-center justify-center overflow-hidden bg-[#121212] px-12 text-center text-[11px] font-medium tracking-[0.06em] text-white">
-          <span className="truncate">
-            {announcementMessage}{" "}
-            <a href={announcementHref} className="font-semibold text-[#d8a25c] underline underline-offset-2">
-              {announcementCta}
-            </a>
-          </span>
+          <span className="truncate">{announcementMessage}</span>
           <button
             type="button"
             onClick={dismissAnnouncement}
@@ -250,147 +161,133 @@ export function SiteHeader() {
       <div className="hidden h-[34px] items-center justify-between border-b border-[#ebebeb] bg-white px-6 lg:flex">
         <div className="flex items-center gap-[22px]">
           {utilityLinks.map((item) => (
-            <a key={item.href} href={item.href} className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f]">
+            <a key={item.href} href={item.href} className="nav-link">
               {item.label}
             </a>
           ))}
+          <a href="/tailor-your-own" className="nav-link">
+            Tailor Your Own
+          </a>
         </div>
-        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2a2a2a]">
+        <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.12em] text-[#2a2a2a]">
           <span>PKR</span>
-          <span className="text-[#8f8f8f]">Pakistan</span>
+          <span className="font-normal normal-case tracking-normal text-[#8f8f8f]">Pakistan</span>
         </div>
       </div>
 
       <header className="sticky top-0 z-50 bg-white">
         <div className="border-b border-[#e0e0e0] bg-white">
-          <div className="mx-auto grid h-[60px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-stretch px-4 md:px-6">
-            <div className="flex items-stretch">
+          <div className="store-container grid h-[52px] grid-cols-[1fr_auto_1fr] items-center">
+            <div className="flex items-center">
               <button
                 type="button"
                 onClick={() => setMenuOpen((value) => !value)}
-                className="inline-flex h-full w-12 items-center justify-center lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center lg:hidden"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav-drawer"
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               >
                 {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
               </button>
-
-              <div className="hidden items-stretch lg:flex">
-                {["Women", "Men", "Fragrance & Beauty", "Teens"].map((label, index) => (
-                  <a
-                    key={label}
-                    href={index === 1 ? "/shop" : "/collections/festive-edit"}
-                    className={`flex items-center border-b-2 px-[15px] text-[10.5px] font-bold uppercase tracking-[0.19em] transition-colors duration-200 ${
-                      index === 1 ? "border-[#9b410f] text-[#9b410f]" : "border-transparent text-[#2a2a2a] hover:text-[#9b410f]"
-                    }`}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </div>
+              <span className="hidden pl-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#2a2a2a] lg:inline">Menu</span>
             </div>
 
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center px-4">
               <BrandLogo compact className="justify-center" />
             </div>
 
-            <div className="ml-auto flex items-center justify-end gap-3 md:gap-5">
-              <a href="/shop" className="hidden text-[10px] font-bold uppercase tracking-[0.15em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f] md:inline-flex">
-                Search
-              </a>
-              <a href="/account" className="hidden text-[10px] font-bold uppercase tracking-[0.15em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f] md:inline-flex">
-                Wishlist
-              </a>
-              <a href={accountHref} className="hidden text-[10px] font-bold uppercase tracking-[0.15em] text-[#2a2a2a] transition-colors duration-200 hover:text-[#9b410f] md:inline-flex">
-                {accountLabel}
-              </a>
-              <div className="flex items-center gap-1 sm:hidden">
-                <IconLink href="/shop" label="Search">
-                  <Search size={18} strokeWidth={1.5} />
+            <div className="ml-auto flex items-center justify-end gap-1 sm:gap-2">
+              <IconLink href="/shop" label="Search" className="hidden md:inline-flex">
+                <Search size={18} strokeWidth={1.5} />
+              </IconLink>
+              <span className="hidden text-[10px] font-medium uppercase tracking-[0.12em] text-[#2a2a2a] md:inline">Search</span>
+              <IconLink href="/account" label="Wishlist" className="hidden sm:inline-flex">
+                <Heart size={18} strokeWidth={1.5} />
+              </IconLink>
+              <span className="hidden text-[10px] font-medium uppercase tracking-[0.12em] text-[#2a2a2a] sm:inline">
+                Wishlist <span className="font-normal">0</span>
+              </span>
+              {showAccountAccess ? (
+                <IconLink href={accountHref} label={accountLabel} className="hidden lg:inline-flex">
+                  <User size={18} strokeWidth={1.5} />
                 </IconLink>
-                <button type="button" onClick={() => setCartOpen(true)} className="relative inline-flex h-10 w-10 items-center justify-center text-[#111111]" aria-label="Open cart drawer">
-                  <ShoppingBag size={18} strokeWidth={1.5} />
-                  <span className="absolute right-[6px] top-[8px] text-[9px] font-semibold text-[#111111]">{count}</span>
-                </button>
-              </div>
-              <div className="hidden items-center gap-3 sm:flex">
-                <IconLink href="/shop" label="Search">
-                  <Search size={18} strokeWidth={1.5} />
-                </IconLink>
-                <IconLink href="/account" label="Wishlist">
-                  <Heart size={18} strokeWidth={1.5} />
-                </IconLink>
-                {showAccountAccess ? (
-                  <IconLink href={accountHref} label="Account">
-                    <User size={18} strokeWidth={1.5} />
-                  </IconLink>
-                ) : null}
-                <button type="button" onClick={() => setCartOpen(true)} className="relative inline-flex h-10 w-10 items-center justify-center text-[#111111]" aria-label="Open cart drawer">
-                  <ShoppingBag size={18} strokeWidth={1.5} />
-                  <span className="absolute right-[6px] top-[8px] text-[9px] font-semibold text-[#111111]">{count}</span>
-                </button>
-              </div>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                className="ml-1 inline-flex items-center gap-2 py-2 text-[10px] font-medium uppercase tracking-[0.1em] text-[#1a1a1a] transition-colors hover:text-brand"
+                aria-label="Open cart drawer"
+              >
+                <ShoppingBag size={18} strokeWidth={1.5} className="shrink-0" />
+                <span className="hidden sm:inline">
+                  Bag <span className="font-normal">{count}</span> {formatPKR(subtotal)}
+                </span>
+                <span className="sm:hidden">{count}</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="relative hidden border-b border-[#e0e0e0] bg-white lg:block">
-          <div className="mx-auto flex h-[42px] max-w-[1440px] items-stretch overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          className="relative hidden border-b border-[#e0e0e0] bg-white lg:block"
+          onMouseLeave={scheduleCloseMega}
+        >
+          <div className="store-container flex h-[36px] items-stretch overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categoryNav.map((item) => (
-              <div
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => openMega(item.label)}
-                onMouseLeave={scheduleCloseMega}
-              >
+              <div key={item.label} onMouseEnter={() => openMega(item.label)}>
                 <a
                   href={item.href}
-                  className={`flex h-full items-center border-b-2 px-[18px] text-[10.5px] font-bold uppercase tracking-[0.17em] transition-colors duration-200 ${
+                  className={`flex h-[36px] items-center border-b-2 px-[18px] text-[10.5px] font-normal uppercase tracking-[0.17em] transition-colors duration-200 ${
                     activeMega === item.label ? "border-[#9b410f] text-[#9b410f]" : "border-transparent text-[#2a2a2a] hover:text-[#9b410f]"
                   }`}
                 >
                   {item.label}
                 </a>
-
-                {megaMenus[item.label] ? (
-                  <div
-                    className={`absolute left-0 top-[calc(100%+1px)] w-[720px] origin-top bg-white px-[30px] pb-[26px] pt-[30px] shadow-[0_12px_40px_rgba(0,0,0,0.13)] transition duration-200 ${
-                      activeMega === item.label ? "pointer-events-auto translate-y-0 border-t-2 border-[#9b410f] opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
-                    }`}
-                    onMouseEnter={() => openMega(item.label)}
-                    onMouseLeave={scheduleCloseMega}
-                  >
-                    <div className="grid grid-cols-[180px_180px_1fr] gap-7">
-                      {megaMenus[item.label].columns.map((column) => (
-                        <div key={column.heading}>
-                          <div className="mb-3 text-[9px] font-bold uppercase tracking-[0.22em] text-[#9b410f]">{column.heading}</div>
-                          {column.links.map((link) => (
-                            <a key={link.label} href={link.href} className="block py-[5px] text-[11px] tracking-[0.03em] text-[#3a3a3a] transition-all duration-150 hover:pl-1 hover:text-[#9b410f]">
-                              {link.label}
-                            </a>
-                          ))}
-                        </div>
-                      ))}
-
-                      <div>
-                        <div className="mb-3 text-[9px] font-bold uppercase tracking-[0.22em] text-[#9b410f]">Featured</div>
-                        <div className="grid grid-cols-3 gap-2">
-                          {megaMenus[item.label].featured.map((featured) => (
-                            <a key={featured.label} href={featured.href} className="group block overflow-hidden">
-                              <img src={featured.image} alt={featured.label} className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.05]" />
-                              <div className="mt-[5px] text-[8.5px] font-bold uppercase tracking-[0.12em] text-[#333333]">{featured.label}</div>
-                            </a>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
               </div>
             ))}
-            <div className="ml-auto flex items-center pl-[18px] text-[10px] font-semibold uppercase tracking-[0.08em] text-[#555555]">PKR</div>
+            <div className="ml-auto flex items-center pl-[18px] text-[10px] font-normal uppercase tracking-[0.08em] text-[#555555]">PKR</div>
           </div>
+
+          {activeMegaConfig ? (
+            <div
+              className={`mega-menu-panel absolute left-0 right-0 top-full z-50 border-t-2 border-[#9b410f] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.13)] transition duration-200 ${
+                activeMega ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+              }`}
+              onMouseEnter={() => activeMega && openMega(activeMega)}
+            >
+              <div className="store-container grid grid-cols-[minmax(160px,200px)_minmax(160px,200px)_1fr] gap-8 px-0 py-9">
+                {activeMegaConfig.columns.map((column) => (
+                  <div key={column.heading}>
+                    <div className="mb-3 text-[9px] font-medium uppercase tracking-[0.22em] text-[#9b410f]">{column.heading}</div>
+                    {column.links.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        className="block py-[5px] text-[11px] font-normal tracking-[0.03em] text-[#3a3a3a] transition-all duration-150 hover:pl-1 hover:text-[#9b410f]"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+                <div>
+                  <div className="mb-3 text-[9px] font-medium uppercase tracking-[0.22em] text-[#9b410f]">Featured</div>
+                  <div className="grid grid-cols-3 gap-3">
+                    {activeMegaConfig.featured.map((featured) => (
+                      <a key={featured.label} href={featured.href} className="group block overflow-hidden">
+                        <img
+                          src={featured.image}
+                          alt={featured.label}
+                          className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.05]"
+                        />
+                        <div className="mt-[5px] text-[8.5px] font-medium uppercase tracking-[0.12em] text-[#333333]">{featured.label}</div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : null}
         </div>
       </header>
 
@@ -445,7 +342,7 @@ export function SiteHeader() {
         <>
           <button type="button" className="fixed inset-0 z-50 bg-black/30" onClick={() => setCartOpen(false)} aria-label="Close cart drawer overlay" />
           <aside className="fixed inset-y-0 right-0 z-[60] flex w-full max-w-[420px] flex-col border-l border-[#e5e5e5] bg-white">
-            <div className="flex h-[60px] items-center justify-between border-b border-[#e5e5e5] px-6">
+            <div className="flex h-[52px] items-center justify-between border-b border-[#e5e5e5] px-5">
               <h2 className="text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">Cart</h2>
               <button type="button" onClick={() => setCartOpen(false)} aria-label="Close cart drawer" className="inline-flex h-10 w-10 items-center justify-center">
                 <X size={20} strokeWidth={1.5} />
@@ -527,13 +424,19 @@ function IconLink({
   href,
   label,
   children,
+  className = "",
 }: {
   href: string;
   label: string;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <a href={href} aria-label={label} className="inline-flex h-10 w-10 items-center justify-center text-[#111111]">
+    <a
+      href={href}
+      aria-label={label}
+      className={`inline-flex h-10 w-10 items-center justify-center text-[#1a1a1a] ${className}`.trim()}
+    >
       {children}
     </a>
   );
