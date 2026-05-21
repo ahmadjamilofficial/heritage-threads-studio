@@ -1,10 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
+import { buildCanonicalLink, buildSeoMeta } from "@/lib/seo";
 import { brandNarrative, cityStores } from "@/lib/site-data";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About | Janjua Tailors" }] }),
+  head: () => ({
+    meta: buildSeoMeta({
+      title: "About Janjua Tailors Gujranwala",
+      description:
+        "Learn about Janjua Tailors, the Gujranwala tailoring house known for bespoke suits, custom stitching, ceremonial menswear, and multi-generation craftsmanship.",
+      path: "/about",
+    }),
+    links: [...(buildCanonicalLink("/about") ? [buildCanonicalLink("/about")!] : [])],
+  }),
   component: AboutPage,
 });
 

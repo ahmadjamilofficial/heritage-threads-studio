@@ -7,3 +7,4 @@ Disallow: /checkout
 Disallow: /cart
 Disallow: /track
 Disallow: /order
+Sitemap: https://janjuatailors.com/sitemap.xml

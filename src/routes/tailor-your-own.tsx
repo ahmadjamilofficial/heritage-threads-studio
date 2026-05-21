@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, Scissors } from "lucide-react";
 import { toast } from "sonner";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
+import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { useAuth } from "@/contexts/AuthContext";
 import { CITIES } from "@/lib/constants";
 import {
@@ -26,11 +27,20 @@ import {
   readStoredCustomerProfile,
   rememberCustomerInBrowser,
 } from "@/lib/order-store";
+import { buildCanonicalLink, buildSeoMeta, buildServiceSchema } from "@/lib/seo";
 
 const STEPS = ["Color", "Pockets", "Collar", "Sleeves", "Buttons", "Measurements", "Book"] as const;
 
 export const Route = createFileRoute("/tailor-your-own")({
-  head: () => ({ meta: [{ title: "Tailor Your Own | Janjua Tailors" }] }),
+  head: () => ({
+    meta: buildSeoMeta({
+      title: "Custom Tailoring Suits in Gujranwala",
+      description:
+        "Design your own garment with Janjua Tailors for custom suits, measurements, styling choices, and tailoring bookings in Gujranwala.",
+      path: "/tailor-your-own",
+    }),
+    links: [...(buildCanonicalLink("/tailor-your-own") ? [buildCanonicalLink("/tailor-your-own")!] : [])],
+  }),
   component: TailorYourOwnPage,
 });
 
@@ -180,6 +190,14 @@ function TailorYourOwnPage() {
 
   return (
     <PageShell>
+      <SeoJsonLd
+        data={buildServiceSchema({
+          name: "Custom tailoring suits and garments in Gujranwala",
+          description:
+            "Design and book custom suits, formalwear, and made-to-measure garments with Janjua Tailors in Gujranwala.",
+          path: "/tailor-your-own",
+        })}
+      />
       <PageHero
         eyebrow="Custom Tailoring"
         title="Build your own garment step by step"

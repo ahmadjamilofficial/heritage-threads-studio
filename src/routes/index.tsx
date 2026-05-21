@@ -6,30 +6,18 @@ import { PageShell } from "@/components/site/PageShell";
 import { PromoBanner } from "@/components/site/PromoBanner";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { readCatalogCollections, readCatalogProducts } from "@/lib/catalog-store";
-import { buildCanonicalLink, buildRobotsContent, toAbsoluteUrl } from "@/lib/seo";
+import { buildCanonicalLink, buildBreadcrumbSchema, buildSeoMeta, toAbsoluteUrl } from "@/lib/seo";
 import { stockImages } from "@/lib/stock-images";
 import { categories, collections, products, type SiteCollection, type SiteProduct } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Janjua Tailors | Menswear, Customized Stitching, Formal and Ethnic Wear" },
-      {
-        name: "description",
-        content:
-          "Janjua Tailors menswear storefront with suits, dress shirts, dress pants, unstitched cloth, eastern wear, and customized tailoring across Pakistan.",
-      },
-      { name: "robots", content: buildRobotsContent(true) },
-      { property: "og:title", content: "Janjua Tailors | Menswear, Customized Stitching, Formal and Ethnic Wear" },
-      {
-        property: "og:description",
-        content:
-          "Pakistani menswear storefront with suits, sherwanis, kurtas, dress shirts, and bespoke tailoring across Pakistan.",
-      },
-      ...(toAbsoluteUrl("/")
-        ? [{ property: "og:url", content: toAbsoluteUrl("/") }, { property: "og:image", content: toAbsoluteUrl("/janjua%20tailors%20vc.JPG.jpeg") }]
-        : []),
-    ],
+    meta: buildSeoMeta({
+      title: "Janjua Tailors Gujranwala | Tailors, Suits and Custom Stitching",
+      description:
+        "Shop Janjua Tailors for suits, sherwanis, kurtas, shalwar kameez, unstitched cloth, and custom tailoring from one of the established tailoring houses in Gujranwala.",
+      path: "/",
+    }),
     links: [...(buildCanonicalLink("/") ? [buildCanonicalLink("/")!] : [])],
   }),
   component: Home,
@@ -71,12 +59,13 @@ function Home() {
           data={{
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Janjua Tailors Home",
+            name: "Janjua Tailors Gujranwala Home",
             description:
-              "Pakistani menswear storefront with suits, sherwanis, kurtas, dress shirts, and bespoke tailoring across Pakistan.",
+              "Homepage for Janjua Tailors in Gujranwala featuring bespoke suits, custom stitching, menswear, and tailoring services.",
             ...(toAbsoluteUrl("/") ? { url: toAbsoluteUrl("/") } : {}),
           }}
         />
+        <SeoJsonLd data={buildBreadcrumbSchema([{ name: "Home", path: "/" }])} />
 
         <section className="hero-fullscreen relative w-full overflow-hidden">
           <HeroVideoBackground />

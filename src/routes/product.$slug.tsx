@@ -7,10 +7,18 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { useCart } from "@/contexts/CartContext";
 import { formatPKR } from "@/lib/constants";
 import { readCatalogProducts } from "@/lib/catalog-store";
+import { buildCanonicalLink, buildSeoMeta, humanizeSlug } from "@/lib/seo";
 import type { SiteProduct } from "@/lib/site-data";
 
 export const Route = createFileRoute("/product/$slug")({
-  head: () => ({ meta: [{ title: "Product | Janjua Tailors" }] }),
+  head: ({ params }) => ({
+    meta: buildSeoMeta({
+      title: `${humanizeSlug(params.slug)} | Suits and Tailoring`,
+      description: `View ${humanizeSlug(params.slug)} from Janjua Tailors in Gujranwala with custom size, color, and tailoring options.`,
+      path: `/product/${params.slug}`,
+    }),
+    links: [...(buildCanonicalLink(`/product/${params.slug}`) ? [buildCanonicalLink(`/product/${params.slug}`)!] : [])],
+  }),
   component: ProductDetailPage,
 });
 

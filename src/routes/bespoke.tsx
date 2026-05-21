@@ -1,14 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
+import { SeoJsonLd } from "@/components/site/SeoJsonLd";
+import { buildCanonicalLink, buildSeoMeta, buildServiceSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/bespoke")({
-  head: () => ({ meta: [{ title: "Bespoke | Janjua Tailors" }] }),
+  head: () => ({
+    meta: buildSeoMeta({
+      title: "Bespoke Suit Tailoring in Gujranwala",
+      description:
+        "Explore Janjua Tailors bespoke tailoring process for custom suits, measurements, fittings, and finished formal menswear in Gujranwala.",
+      path: "/bespoke",
+    }),
+    links: [...(buildCanonicalLink("/bespoke") ? [buildCanonicalLink("/bespoke")!] : [])],
+  }),
   component: BespokePage,
 });
 
 function BespokePage() {
   return (
     <PageShell>
+      <SeoJsonLd
+        data={buildServiceSchema({
+          name: "Bespoke suit tailoring in Gujranwala",
+          description:
+            "Custom suit tailoring, fittings, and bespoke menswear service from Janjua Tailors in Gujranwala.",
+          path: "/bespoke",
+        })}
+      />
       <PageHero eyebrow="Bespoke" title="From consultation to final pressing" copy="The bespoke page now gives the atelier a proper process narrative instead of sending formalwear traffic into generic collection copy." />
       <section className="mx-auto grid max-w-[1400px] gap-6 px-5 py-12 md:grid-cols-3 md:px-10">
         {[

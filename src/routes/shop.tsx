@@ -4,10 +4,19 @@ import { ProductTile } from "@/components/commerce/ProductTile";
 import { PageShell } from "@/components/site/PageShell";
 import { readCatalogCollections, readCatalogProducts, readCatalogSales } from "@/lib/catalog-store";
 import { productMatchesCategory } from "@/lib/category-utils";
+import { buildCanonicalLink, buildSeoMeta } from "@/lib/seo";
 import { categories, type SiteCollection, type SiteProduct, type SiteSale } from "@/lib/site-data";
 
 export const Route = createFileRoute("/shop")({
-  head: () => ({ meta: [{ title: "Shop | Janjua Tailors" }] }),
+  head: () => ({
+    meta: buildSeoMeta({
+      title: "Shop Suits and Tailoring in Gujranwala",
+      description:
+        "Browse suits, sherwanis, kurtas, shalwar kameez, fabrics, and tailoring selections from Janjua Tailors in Gujranwala.",
+      path: "/shop",
+    }),
+    links: [...(buildCanonicalLink("/shop") ? [buildCanonicalLink("/shop")!] : [])],
+  }),
   component: ShopPage,
 });
 

@@ -2,10 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ContactDetails } from "@/components/site/ContactDetails";
 import { PageHero, PageShell } from "@/components/site/PageShell";
+import { buildCanonicalLink, buildSeoMeta } from "@/lib/seo";
 import { STORE_CONTACT } from "@/lib/store-contact";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: [{ title: "Contact | Janjua Tailors" }] }),
+  head: () => ({
+    meta: buildSeoMeta({
+      title: "Contact Janjua Tailors Gujranwala",
+      description:
+        "Call or visit Janjua Tailors in Gujranwala for bespoke suits, tailoring appointments, custom stitching, and menswear consultations.",
+      path: "/contact",
+    }),
+    links: [...(buildCanonicalLink("/contact") ? [buildCanonicalLink("/contact")!] : [])],
+  }),
   component: ContactPage,
 });
 

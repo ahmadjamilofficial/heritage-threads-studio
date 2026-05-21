@@ -1,16 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContactDetails } from "@/components/site/ContactDetails";
 import { PageHero, PageShell } from "@/components/site/PageShell";
+import { SeoJsonLd } from "@/components/site/SeoJsonLd";
+import { buildCanonicalLink, buildSeoMeta, buildServiceSchema } from "@/lib/seo";
 import { cityStores } from "@/lib/site-data";
 
 export const Route = createFileRoute("/stores")({
-  head: () => ({ meta: [{ title: "Stores | Janjua Tailors" }] }),
+  head: () => ({
+    meta: buildSeoMeta({
+      title: "Janjua Tailors Store in Gujranwala",
+      description:
+        "Visit Janjua Tailors on GT Road, Gondawala Chowk, Gujranwala for fittings, consultations, suit tailoring, wedding wear, and custom stitching.",
+      path: "/stores",
+    }),
+    links: [...(buildCanonicalLink("/stores") ? [buildCanonicalLink("/stores")!] : [])],
+  }),
   component: StoresPage,
 });
 
 function StoresPage() {
   return (
     <PageShell>
+      <SeoJsonLd
+        data={buildServiceSchema({
+          name: "Janjua Tailors Gujranwala Store",
+          description:
+            "In-store fittings, suit tailoring, custom stitching, and menswear consultations at Janjua Tailors Gujranwala.",
+          path: "/stores",
+        })}
+      />
       <PageHero
         eyebrow="Stores"
         title="Visit the house in person"

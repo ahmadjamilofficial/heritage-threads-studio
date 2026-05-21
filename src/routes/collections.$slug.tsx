@@ -3,11 +3,17 @@ import { useEffect, useMemo, useState } from "react";
 import { ProductTile } from "@/components/commerce/ProductTile";
 import { PageShell } from "@/components/site/PageShell";
 import { readCatalogCollections, readCatalogProducts } from "@/lib/catalog-store";
+import { buildCanonicalLink, buildSeoMeta, humanizeSlug } from "@/lib/seo";
 import type { SiteCollection, SiteProduct } from "@/lib/site-data";
 
 export const Route = createFileRoute("/collections/$slug")({
   head: ({ params }) => ({
-    meta: [{ title: `${params.slug} | Janjua Tailors` }],
+    meta: buildSeoMeta({
+      title: `${humanizeSlug(params.slug)} Collection in Gujranwala`,
+      description: `Explore ${humanizeSlug(params.slug)} suits, tailoring styles, and menswear selections from Janjua Tailors in Gujranwala.`,
+      path: `/collections/${params.slug}`,
+    }),
+    links: [...(buildCanonicalLink(`/collections/${params.slug}`) ? [buildCanonicalLink(`/collections/${params.slug}`)!] : [])],
   }),
   component: CollectionPage,
 });
