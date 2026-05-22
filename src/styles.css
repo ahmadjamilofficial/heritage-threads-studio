@@ -244,6 +244,7 @@
   }
 
   .hero-video-wrap {
+    --hero-parallax-offset: 0px;
     position: absolute;
     inset: 0;
     overflow: hidden;
@@ -284,10 +285,11 @@
     height: max(112vw, 200vh);
     min-width: 100%;
     min-height: 100%;
-    transform: translate(-50%, -50%) scale(1.2);
+    transform: translate3d(-50%, calc(-50% + var(--hero-parallax-offset)), 0) scale(1.2);
     border: 0;
     object-fit: cover;
     pointer-events: none;
+    will-change: transform;
   }
 
   .product-tile__image--primary {
