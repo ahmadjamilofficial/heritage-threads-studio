@@ -1,0 +1,30 @@
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-label-area,
+  .print-label-area * {
+    visibility: visible !important;
+  }
+
+  .print-label-area {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    width: 90mm !important;
+    min-height: 55mm !important;
+    padding: 6mm !important;
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    box-shadow: none !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  @page {
+    size: 90mm 55mm;
+    margin: 0;
+  }
+}

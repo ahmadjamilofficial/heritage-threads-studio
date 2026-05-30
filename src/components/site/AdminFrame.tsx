@@ -9,6 +9,8 @@ import {
   Menu,
   Package,
   ReceiptText,
+  ScanBarcode,
+  Shirt,
   X,
   Tags,
   UserCircle2,
@@ -56,11 +58,13 @@ export function AdminFrame({
 
   const initials = useMemo(() => {
     const source = userEmail?.split("@")[0] ?? "admin";
-    return source
-      .split(/[.\s_-]+/)
-      .map((part) => part[0]?.toUpperCase() ?? "")
-      .join("")
-      .slice(0, 2) || "AD";
+    return (
+      source
+        .split(/[.\s_-]+/)
+        .map((part) => part[0]?.toUpperCase() ?? "")
+        .join("")
+        .slice(0, 2) || "AD"
+    );
   }, [userEmail]);
 
   const navItems = [
@@ -69,15 +73,20 @@ export function AdminFrame({
     { label: "Bulk Upload", href: "/admin/bulk-upload", icon: Images, count: undefined },
     { label: "Pages", href: "/admin/collections", icon: FolderKanban, count: counts.collections },
     { label: "Orders", href: "/admin/orders", icon: ReceiptText, count: counts.orders },
+    { label: "Suit Register", href: "/admin/register", icon: Shirt, count: undefined },
+    { label: "Suit Scanner", href: "/admin/scanner", icon: ScanBarcode, count: undefined },
     { label: "Sales", href: "/admin/sales", icon: Tags, count: counts.sales },
   ];
 
   const navContent = (
     <>
-      <div className="px-4 pb-1 pt-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#999999]">Overview</div>
+      <div className="px-4 pb-1 pt-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#999999]">
+        Overview
+      </div>
       {navItems.map((item) => {
         const Icon = item.icon;
-        const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
+        const active =
+          item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
         return (
           <Link
             key={item.label}
@@ -99,7 +108,9 @@ export function AdminFrame({
         );
       })}
 
-      <div className="px-4 pb-1 pt-4 text-[9px] font-bold uppercase tracking-[0.16em] text-[#999999]">Modules</div>
+      <div className="px-4 pb-1 pt-4 text-[9px] font-bold uppercase tracking-[0.16em] text-[#999999]">
+        Modules
+      </div>
       {adminModules.map((module) => (
         <div key={module.label} className="px-4 py-1 text-[10px] text-[#888888]">
           {module.label}
@@ -113,8 +124,12 @@ export function AdminFrame({
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[200px] flex-col border-r border-[#e5e5e5] bg-white md:flex">
         <div className="border-b border-[#e5e5e5] px-4 py-4">
           <Link to="/" className="inline-block transition hover:opacity-80">
-            <div className="text-[15px] font-semibold leading-none text-[#1a1a1a]">Janjua Tailors</div>
-            <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-brand">Admin</div>
+            <div className="text-[15px] font-semibold leading-none text-[#1a1a1a]">
+              Janjua Tailors
+            </div>
+            <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.14em] text-brand">
+              Admin
+            </div>
           </Link>
         </div>
 
@@ -126,7 +141,9 @@ export function AdminFrame({
               {initials}
             </div>
             <div className="min-w-0">
-              <div className="truncate text-[11px] font-medium text-[#1a1a1a]">{userEmail ?? "Admin"}</div>
+              <div className="truncate text-[11px] font-medium text-[#1a1a1a]">
+                {userEmail ?? "Admin"}
+              </div>
               <div className="text-[9px] text-[#888888]">Super Admin</div>
             </div>
           </div>
@@ -142,7 +159,11 @@ export function AdminFrame({
             aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileNavOpen}
           >
-            {mobileNavOpen ? <X size={17} strokeWidth={1.7} /> : <Menu size={17} strokeWidth={1.7} />}
+            {mobileNavOpen ? (
+              <X size={17} strokeWidth={1.7} />
+            ) : (
+              <Menu size={17} strokeWidth={1.7} />
+            )}
           </button>
           <div className="min-w-0">
             <div className="text-[14px] font-semibold text-[#1a1a1a]">{title}</div>
@@ -165,7 +186,9 @@ export function AdminFrame({
               <div className="border-b border-[#e5e5e5] px-4 pb-3">
                 <Link to="/" className="inline-block">
                   <div className="text-[14px] font-semibold text-[#1a1a1a]">Janjua Tailors</div>
-                  <div className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-brand">Admin</div>
+                  <div className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-brand">
+                    Admin
+                  </div>
                 </Link>
               </div>
               <nav className="max-h-[50dvh] overflow-y-auto pt-2">{navContent}</nav>
@@ -184,21 +207,13 @@ export function AdminFrame({
           ) : null}
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto px-3 py-4 md:px-5">
-          {children}
-        </main>
+        <main className="min-h-0 flex-1 overflow-y-auto px-3 py-4 md:px-5">{children}</main>
       </div>
     </div>
   );
 }
 
-export function AdminSectionHeader({
-  title,
-  actions,
-}: {
-  title: string;
-  actions?: ReactNode;
-}) {
+export function AdminSectionHeader({ title, actions }: { title: string; actions?: ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-[14px] font-semibold text-[#1a1a1a]">{title}</h2>
@@ -220,7 +235,11 @@ export function AdminPanel({
     <section className="overflow-hidden border border-[#e5e5e5] bg-white">
       {title || action ? (
         <div className="flex items-center justify-between border-b border-[#e5e5e5] px-3 py-2.5">
-          {title ? <div className="text-[12px] font-semibold text-[#1a1a1a]">{title}</div> : <div />}
+          {title ? (
+            <div className="text-[12px] font-semibold text-[#1a1a1a]">{title}</div>
+          ) : (
+            <div />
+          )}
           {action}
         </div>
       ) : null}
@@ -232,7 +251,9 @@ export function AdminPanel({
 export function AdminField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6b6560]">{label}</span>
+      <span className="mb-2 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6b6560]">
+        {label}
+      </span>
       {children}
     </label>
   );
@@ -325,7 +346,13 @@ export function AdminBadge({
     muted: "border border-[#e8e2d9] bg-[#f8f5f0] text-[#6b6560]",
   }[tone];
 
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-medium ${toneClass}`}>{children}</span>;
+  return (
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-medium ${toneClass}`}
+    >
+      {children}
+    </span>
+  );
 }
 
 export function AdminMetric({
@@ -356,7 +383,11 @@ export function AdminImageCell({
   fallback?: ReactNode;
 }) {
   return src ? (
-    <img src={src} alt={alt} className="h-[42px] w-[36px] rounded-[5px] border border-[#e8e2d9] object-cover" />
+    <img
+      src={src}
+      alt={alt}
+      className="h-[42px] w-[36px] rounded-[5px] border border-[#e8e2d9] object-cover"
+    />
   ) : (
     <div className="flex h-[42px] w-[36px] items-center justify-center rounded-[5px] border border-[#e8e2d9] bg-[#f8f5f0] text-[10px] text-[#6b6560]">
       {fallback ?? <Boxes size={14} strokeWidth={1.5} />}

@@ -34,7 +34,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as OrderOrderNumberRouteImport } from './routes/order.$orderNumber'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
+import { Route as AdminScannerRouteImport } from './routes/admin.scanner'
 import { Route as AdminSalesRouteImport } from './routes/admin.sales'
+import { Route as AdminRegisterRouteImport } from './routes/admin.register'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminCollectionsRouteImport } from './routes/admin.collections'
@@ -165,9 +167,19 @@ const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
   path: '/collections/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminScannerRoute = AdminScannerRouteImport.update({
+  id: '/scanner',
+  path: '/scanner',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSalesRoute = AdminSalesRouteImport.update({
   id: '/sales',
   path: '/sales',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRegisterRoute = AdminRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminProductsRoute = AdminProductsRouteImport.update({
@@ -218,7 +230,9 @@ export interface FileRoutesByFullPath {
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
+  '/admin/register': typeof AdminRegisterRoute
   '/admin/sales': typeof AdminSalesRoute
+  '/admin/scanner': typeof AdminScannerRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -250,7 +264,9 @@ export interface FileRoutesByTo {
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
+  '/admin/register': typeof AdminRegisterRoute
   '/admin/sales': typeof AdminSalesRoute
+  '/admin/scanner': typeof AdminScannerRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -283,7 +299,9 @@ export interface FileRoutesById {
   '/admin/collections': typeof AdminCollectionsRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
+  '/admin/register': typeof AdminRegisterRoute
   '/admin/sales': typeof AdminSalesRoute
+  '/admin/scanner': typeof AdminScannerRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -317,7 +335,9 @@ export interface FileRouteTypes {
     | '/admin/collections'
     | '/admin/orders'
     | '/admin/products'
+    | '/admin/register'
     | '/admin/sales'
+    | '/admin/scanner'
     | '/collections/$slug'
     | '/order/$orderNumber'
     | '/product/$slug'
@@ -349,7 +369,9 @@ export interface FileRouteTypes {
     | '/admin/collections'
     | '/admin/orders'
     | '/admin/products'
+    | '/admin/register'
     | '/admin/sales'
+    | '/admin/scanner'
     | '/collections/$slug'
     | '/order/$orderNumber'
     | '/product/$slug'
@@ -381,7 +403,9 @@ export interface FileRouteTypes {
     | '/admin/collections'
     | '/admin/orders'
     | '/admin/products'
+    | '/admin/register'
     | '/admin/sales'
+    | '/admin/scanner'
     | '/collections/$slug'
     | '/order/$orderNumber'
     | '/product/$slug'
@@ -592,11 +616,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/scanner': {
+      id: '/admin/scanner'
+      path: '/scanner'
+      fullPath: '/admin/scanner'
+      preLoaderRoute: typeof AdminScannerRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/sales': {
       id: '/admin/sales'
       path: '/sales'
       fullPath: '/admin/sales'
       preLoaderRoute: typeof AdminSalesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/register': {
+      id: '/admin/register'
+      path: '/register'
+      fullPath: '/admin/register'
+      preLoaderRoute: typeof AdminRegisterRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/products': {
@@ -635,7 +673,9 @@ interface AdminRouteChildren {
   AdminCollectionsRoute: typeof AdminCollectionsRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminProductsRoute: typeof AdminProductsRoute
+  AdminRegisterRoute: typeof AdminRegisterRoute
   AdminSalesRoute: typeof AdminSalesRoute
+  AdminScannerRoute: typeof AdminScannerRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
@@ -643,7 +683,9 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminCollectionsRoute: AdminCollectionsRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminProductsRoute: AdminProductsRoute,
+  AdminRegisterRoute: AdminRegisterRoute,
   AdminSalesRoute: AdminSalesRoute,
+  AdminScannerRoute: AdminScannerRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)

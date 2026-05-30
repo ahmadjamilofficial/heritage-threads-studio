@@ -52,7 +52,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, sess) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(async (_event, sess) => {
       setLoading(true);
       setSession(sess);
       setUser(sess?.user ?? null);
@@ -77,19 +79,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn: AuthCtx["signIn"] = async (email, password) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return error ? { error: error.message } : {};
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      return error ? { error: formatAuthError(error) } : {};
+    } catch (error) {
+      return { error: formatAuthError(error) };
+    }
   };
   const signUp: AuthCtx["signUp"] = async (email, password, fullName) => {
-    const { error } = await supabase.auth.signUp({
-      email, password,
-      options: { emailRedirectTo: window.location.origin, data: { full_name: fullName } },
-    });
-    return error ? { error: error.message } : {};
+    try {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: window.location.origin, data: { full_name: fullName } },
+      });
+      return error ? { error: formatAuthError(error) } : {};
+    } catch (error) {
+      return { error: formatAuthError(error) };
+    }
   };
-  const signOut = async () => { await supabase.auth.signOut(); };
+  const signOut = async () => {
+    await supabase.auth.signOut();
+  };
 
-  return <Ctx.Provider value={{ user, session, loading, isAdmin, signIn, signUp, signOut }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ user, session, loading, isAdmin, signIn, signUp, signOut }}>
+      {children}
+    </Ctx.Provider>
+  );
+}
+
+function formatAuthError(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/failed to fetch|network|fetch/i.test(message)) {
+    return "Cannot reach the Supabase auth service. Check VITE_SUPABASE_URL and the publishable key, then restart the dev server.";
+  }
+  return message;
 }
 
 export function useAuth() {
