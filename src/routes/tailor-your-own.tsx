@@ -49,13 +49,13 @@ function TailorYourOwnPage() {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [rememberInBrowser, setRememberInBrowser] = useState(true);
-  const [garmentType, setGarmentType] = useState(TAILORING_GARMENT_TYPES[0]);
-  const [selectedColor, setSelectedColor] = useState(TAILORING_COLOR_OPTIONS[0]);
+  const [garmentType, setGarmentType] = useState<string>(TAILORING_GARMENT_TYPES[0]);
+  const [selectedColor, setSelectedColor] = useState<string>(TAILORING_COLOR_OPTIONS[0]);
   const [customColor, setCustomColor] = useState("");
-  const [pockets, setPockets] = useState(TAILORING_POCKET_OPTIONS[1]);
-  const [collar, setCollar] = useState(TAILORING_COLLAR_OPTIONS[0]);
-  const [sleeves, setSleeves] = useState(TAILORING_SLEEVE_OPTIONS[0]);
-  const [buttons, setButtons] = useState(TAILORING_BUTTON_OPTIONS[0]);
+  const [pockets, setPockets] = useState<string>(TAILORING_POCKET_OPTIONS[1]);
+  const [collar, setCollar] = useState<string>(TAILORING_COLLAR_OPTIONS[0]);
+  const [sleeves, setSleeves] = useState<string>(TAILORING_SLEEVE_OPTIONS[0]);
+  const [buttons, setButtons] = useState<string>(TAILORING_BUTTON_OPTIONS[0]);
   const [measurementProfile, setMeasurementProfile] = useState<MeasurementProfile>(createEmptyMeasurementProfile());
   const [form, setForm] = useState({
     customerName: "",

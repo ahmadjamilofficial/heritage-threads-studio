@@ -65,9 +65,9 @@ function AdminCollectionsPage() {
       ...form,
       id: editingId ?? makeId("collection"),
       slug: form.slug.trim().toLowerCase().replaceAll(" ", "-"),
-      navLabel: form.navLabel.trim() || form.name.trim(),
-      heroTitle: form.heroTitle.trim() || form.name.trim(),
-      heroCopy: form.heroCopy.trim() || form.description.trim(),
+      navLabel: (form.navLabel ?? "").trim() || form.name.trim(),
+      heroTitle: (form.heroTitle ?? "").trim() || form.name.trim(),
+      heroCopy: (form.heroCopy ?? "").trim() || form.description.trim(),
     };
     const next = editingId ? items.map((item) => (item.id === editingId ? payload : item)) : [payload, ...items];
     setItems(next);

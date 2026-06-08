@@ -8,8 +8,5 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { nitro } from "nitro/vite";
 
 export default defineConfig({
-  // This project is deployed on Vercel, so disable the Cloudflare worker plugin
-  // that the shared Lovable config enables during builds.
-  cloudflare: false,
   plugins: [nitro()],
 });

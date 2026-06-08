@@ -8,9 +8,11 @@ export const STORE_CONTACT = {
   emailHref: "mailto:Janjuatailorss@gmail.com",
 } as const;
 
-export const STORE_CONTACT_ROWS = [
+export type StoreContactRow = { label: string; value: string; href?: string };
+
+export const STORE_CONTACT_ROWS: StoreContactRow[] = [
   { label: "Address", value: STORE_CONTACT.address },
   { label: "Phone", value: STORE_CONTACT.phone, href: STORE_CONTACT.phoneHref },
   { label: "Hours", value: STORE_CONTACT.hours },
   { label: "Email", value: STORE_CONTACT.email, href: STORE_CONTACT.emailHref },
-] as const;
+];
