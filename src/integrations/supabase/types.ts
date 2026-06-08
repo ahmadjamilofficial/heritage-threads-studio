@@ -262,7 +262,6 @@ export type Database = {
         Row: {
           active: boolean
           category_id: string | null
-          collection_name: string | null
           created_at: string
           description: string | null
           fabric: string | null
@@ -273,15 +272,12 @@ export type Database = {
           name: string
           price: number
           sale_price: number | null
-          sizes: string[]
           slug: string
-          status: Database["public"]["Enums"]["product_publish_status"]
           updated_at: string
         }
         Insert: {
           active?: boolean
           category_id?: string | null
-          collection_name?: string | null
           created_at?: string
           description?: string | null
           fabric?: string | null
@@ -292,15 +288,12 @@ export type Database = {
           name: string
           price: number
           sale_price?: number | null
-          sizes?: string[]
           slug: string
-          status?: Database["public"]["Enums"]["product_publish_status"]
           updated_at?: string
         }
         Update: {
           active?: boolean
           category_id?: string | null
-          collection_name?: string | null
           created_at?: string
           description?: string | null
           fabric?: string | null
@@ -311,9 +304,7 @@ export type Database = {
           name?: string
           price?: number
           sale_price?: number | null
-          sizes?: string[]
           slug?: string
-          status?: Database["public"]["Enums"]["product_publish_status"]
           updated_at?: string
         }
         Relationships: [
@@ -389,42 +380,6 @@ export type Database = {
         }
         Relationships: []
       }
-      suits: {
-        Row: {
-          barcode_value: string
-          current_status: Database["public"]["Enums"]["suit_status"]
-          customer_name: string
-          customer_phone: string
-          estimated_completion: string | null
-          id: string
-          order_date: string
-          suit_number: number
-          updated_at: string
-        }
-        Insert: {
-          barcode_value?: string | null
-          current_status?: Database["public"]["Enums"]["suit_status"]
-          customer_name: string
-          customer_phone: string
-          estimated_completion?: string | null
-          id?: string
-          order_date?: string
-          suit_number?: number
-          updated_at?: string
-        }
-        Update: {
-          barcode_value?: string | null
-          current_status?: Database["public"]["Enums"]["suit_status"]
-          customer_name?: string
-          customer_phone?: string
-          estimated_completion?: string | null
-          id?: string
-          order_date?: string
-          suit_number?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
       user_roles: {
         Row: {
           created_at: string
@@ -470,13 +425,6 @@ export type Database = {
         | "out_for_delivery"
         | "delivered"
         | "cancelled"
-      product_publish_status: "draft" | "published" | "scheduled"
-      suit_status:
-        | "registered"
-        | "tailoring"
-        | "shrinking"
-        | "finishing"
-        | "ready_for_pickup"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -614,14 +562,6 @@ export const Constants = {
         "out_for_delivery",
         "delivered",
         "cancelled",
-      ],
-      product_publish_status: ["draft", "published", "scheduled"],
-      suit_status: [
-        "registered",
-        "tailoring",
-        "shrinking",
-        "finishing",
-        "ready_for_pickup",
       ],
     },
   },
