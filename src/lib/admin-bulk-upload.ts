@@ -149,7 +149,7 @@ async function createRemoteProduct({
     status: metadata.status.toLowerCase() as "draft" | "published" | "scheduled",
   };
 
-  const { data: product, error } = await supabase.from("products").insert(productInsert).select("id").single();
+  const { data: product, error } = await supabase.from("products").insert(productInsert as never).select("id").single();
 
   if (error) {
     throw new Error(error.message);
