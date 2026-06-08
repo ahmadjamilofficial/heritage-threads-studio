@@ -380,6 +380,42 @@ export type Database = {
         }
         Relationships: []
       }
+      suits: {
+        Row: {
+          barcode_value: string
+          created_at: string
+          current_status: Database["public"]["Enums"]["suit_status"]
+          customer_name: string
+          customer_phone: string
+          estimated_completion: string | null
+          id: string
+          order_date: string
+          updated_at: string
+        }
+        Insert: {
+          barcode_value?: string
+          created_at?: string
+          current_status?: Database["public"]["Enums"]["suit_status"]
+          customer_name: string
+          customer_phone: string
+          estimated_completion?: string | null
+          id?: string
+          order_date?: string
+          updated_at?: string
+        }
+        Update: {
+          barcode_value?: string
+          created_at?: string
+          current_status?: Database["public"]["Enums"]["suit_status"]
+          customer_name?: string
+          customer_phone?: string
+          estimated_completion?: string | null
+          id?: string
+          order_date?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -425,6 +461,12 @@ export type Database = {
         | "out_for_delivery"
         | "delivered"
         | "cancelled"
+      suit_status:
+        | "registered"
+        | "tailoring"
+        | "shrinking"
+        | "finishing"
+        | "ready_for_pickup"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -562,6 +604,13 @@ export const Constants = {
         "out_for_delivery",
         "delivered",
         "cancelled",
+      ],
+      suit_status: [
+        "registered",
+        "tailoring",
+        "shrinking",
+        "finishing",
+        "ready_for_pickup",
       ],
     },
   },
