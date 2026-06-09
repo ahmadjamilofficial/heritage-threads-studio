@@ -26,7 +26,7 @@ function AboutPage() {
         <div className="grid overflow-hidden border border-border bg-[#120f0c] text-white lg:grid-cols-[0.9fr_1.1fr]">
           <div className="flex flex-col justify-end px-6 py-10 md:px-10 md:py-12">
             <div className="reveal text-[10px] uppercase tracking-[0.3em] text-[#bca27c]">About The House</div>
-            <h1 className="reveal mt-5 max-w-[10ch] text-[32px] font-semibold leading-tight tracking-tight text-[#1a1a1a] md:text-[48px]" style={{ ["--reveal-delay" as string]: "80ms" }}>
+            <h1 className="reveal mt-5 max-w-[10ch] text-[32px] font-semibold leading-tight tracking-tight text-white md:text-[48px]" style={{ ["--reveal-delay" as string]: "80ms" }}>
               Three generations of inherited discipline
             </h1>
             <p className="reveal mt-6 max-w-[52ch] text-sm leading-7 text-white/72 md:text-base" style={{ ["--reveal-delay" as string]: "160ms" }}>
@@ -106,7 +106,7 @@ function AboutPage() {
           <div className="text-[10px] uppercase tracking-[0.22em] text-[#bca27c]">Visit The House</div>
           <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <h2 className="text-[28px] font-semibold text-[#1a1a1a] md:text-[36px]">{store.address}</h2>
+              <h2 className="text-[28px] font-semibold text-white md:text-[36px]">{store.address}</h2>
               <p className="mt-4 text-sm leading-7 text-white/70">
                 House appointments, fittings, and private consultations continue from the Gujranwala location.
               </p>

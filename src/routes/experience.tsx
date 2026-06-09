@@ -61,7 +61,7 @@ function ExperiencePage() {
       <section className="mx-auto max-w-[1200px] px-4 pb-12 md:px-5 md:pb-16">
         <div className="reveal border border-border bg-[#171411] px-6 py-8 text-white md:px-10 md:py-10" style={{ ["--reveal-delay" as string]: "140ms" }}>
           <div className="text-[10px] uppercase tracking-[0.22em] text-[#bca27c]">House Positioning</div>
-          <h2 className="mt-4 max-w-[16ch] text-[28px] font-semibold text-[#1a1a1a] md:text-[36px]">
+          <h2 className="mt-4 max-w-[16ch] text-[28px] font-semibold text-white md:text-[36px]">
             In Pakistan, the difference is emotional precision
           </h2>
           <p className="mt-5 max-w-[58ch] text-sm leading-7 text-white/72 md:text-base">
