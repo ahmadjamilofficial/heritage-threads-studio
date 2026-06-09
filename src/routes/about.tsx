@@ -106,7 +106,7 @@ function AboutPage() {
           <div className="text-[10px] uppercase tracking-[0.22em] text-[#bca27c]">Visit The House</div>
           <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <h2 className="text-[28px] font-semibold text-[#1a1a1a] md:text-[36px]">{store.address}</h2>
+              <h2 className="text-[28px] font-semibold text-white md:text-[36px]">{store.address}</h2>
               <p className="mt-4 text-sm leading-7 text-white/70">
                 House appointments, fittings, and private consultations continue from the Gujranwala location.
               </p>
