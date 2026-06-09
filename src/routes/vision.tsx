@@ -17,7 +17,7 @@ function VisionPage() {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,13,11,0.84)_0%,rgba(15,13,11,0.4)_46%,rgba(15,13,11,0.14)_100%)]" />
           <div className="relative z-10 px-6 py-12 text-white md:px-10 md:py-16">
             <div className="reveal text-[10px] uppercase tracking-[0.3em] text-[#bca27c]">Vision</div>
-            <h1 className="reveal mt-5 max-w-[10ch] text-[32px] font-semibold leading-tight tracking-tight text-[#1a1a1a] md:text-[48px]" style={{ ["--reveal-delay" as string]: "80ms" }}>
+            <h1 className="reveal mt-5 max-w-[10ch] text-[32px] font-semibold leading-tight tracking-tight text-white md:text-[48px]" style={{ ["--reveal-delay" as string]: "80ms" }}>
               Carry the house forward without losing its hand
             </h1>
             <p className="reveal mt-6 max-w-[54ch] text-sm leading-7 text-white/74 md:text-base" style={{ ["--reveal-delay" as string]: "160ms" }}>
