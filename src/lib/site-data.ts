@@ -142,105 +142,1105 @@ export const categories: SiteCategory[] = [
 
 export const products: SiteProduct[] = [
   {
-    id: "p-1",
-    slug: "midnight-ceremony-sherwani",
-    name: "Midnight Ceremony Sherwani",
-    category: "sherwanis",
-    status: "Published",
-    collectionSlugs: ["festive-edit", "wedding-house"],
-    fabric: "Jamawar with hand-finished facing",
-    price: 48500,
-    salePrice: 43650,
-    image: stockImages.sherwaniTraditional,
-    gallery: [stockImages.sherwaniTraditional, stockImages.suitBlackLapel],
-    badge: "Festive Sale",
-    description: "Slim ceremonial sherwani with softened chest canvas, matte buttoning, and clean gold piping.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Onyx", "Deep Sand"],
-    customizationLabel: "Embroidery, collar, lining, or measurement notes",
+    "id": "p-1",
+    "slug": "baadshah-bone-kurta",
+    "name": "Baadshah Bone Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light",
+      "festive-edit"
+    ],
+    "fabric": "Khaddar",
+    "price": 6500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0881.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
   },
   {
-    id: "p-2",
-    slug: "qasab-wedding-suit",
-    name: "Qasab Wedding Suit",
-    category: "suits",
-    status: "Published",
-    collectionSlugs: ["wedding-house", "minimal-line"],
-    fabric: "Superfine blended suiting",
-    price: 32900,
-    image: stockImages.suitBlackLapel,
-    gallery: [stockImages.suitBlackLapel, stockImages.suitBlueStanding],
-    badge: "Best Seller",
-    description: "A disciplined black suit with narrow notch lapel and structured waist suppression.",
-    sizes: ["38", "40", "42", "44"],
-    colors: ["Charcoal", "Black"],
-    customizationLabel: "Trouser break, lapel preference, monogram, or body notes",
+    "id": "p-2",
+    "slug": "jashan-coal-kurta",
+    "name": "Jashan Coal Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light",
+      "festive-edit"
+    ],
+    "fabric": "Cotton Lawn",
+    "price": 6500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0969.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 5200.0
   },
   {
-    id: "p-3",
-    slug: "cantt-formal-dress-shirt",
-    name: "Cantt Formal Dress Shirt",
-    category: "dress-shirts",
-    status: "Published",
-    collectionSlugs: ["office-core"],
-    fabric: "Premium cotton poplin",
-    price: 8900,
-    salePrice: 7600,
-    image: stockImages.yellowShirtWall,
-    gallery: [stockImages.yellowShirtWall, stockImages.blackShirtPocket],
-    description: "A refined dress shirt with a cleaner front, sharper collar stance, and formal finishing for suiting rotations.",
-    sizes: ["15", "15.5", "16", "16.5", "17"],
-    colors: ["White", "Sky", "Stone"],
-    customizationLabel: "Collar, cuff, fit, or sleeve notes",
+    "id": "p-3",
+    "slug": "aalishan-sable-shalwar-kameez",
+    "name": "Aalishan Sable Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 7500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1019.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 6000.0
   },
   {
-    id: "p-4",
-    slug: "heritage-tailored-dress-pant",
-    name: "Heritage Tailored Dress Pant",
-    category: "dress-pants",
-    status: "Published",
-    collectionSlugs: ["office-core", "minimal-line"],
-    fabric: "Blended suiting trouser cloth",
-    price: 12800,
-    image: stockImages.suitBlueSidewalk,
-    gallery: [stockImages.suitBlueSidewalk, stockImages.blackShirtPocket],
-    description: "A sharp formal trouser with cleaner taper, disciplined rise, and finishing suited to complete tailoring programs.",
-    sizes: ["30", "32", "34", "36", "38"],
-    colors: ["Charcoal", "Stone", "Midnight"],
-    customizationLabel: "Waist, hem break, taper, or seat notes",
+    "id": "p-4",
+    "slug": "adab-slate-shalwar-kameez",
+    "name": "Adab Slate Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Premium Linen",
+    "price": 7500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0860.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0861.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
   },
   {
-    id: "p-5",
-    slug: "atelier-unstitched-volume-07",
-    name: "Atelier Unstitched Volume 07",
-    category: "unstitched",
-    status: "Published",
-    collectionSlugs: ["summer-light"],
-    fabric: "Signature wash and wear",
-    price: 6400,
-    image: stockImages.sleevesRollUp,
-    gallery: [stockImages.sleevesRollUp, stockImages.greenShirtOutdoor],
-    description: "Three-piece fabric package selected for clean fall, low shine, and reliable stitching response.",
-    sizes: ["4.25m"],
-    colors: ["Clay", "Olive", "Smoke"],
-    customizationLabel: "Stitching preferences or reference cut notes",
+    "id": "p-5",
+    "slug": "jashan-linen-shalwar-kameez",
+    "name": "Jashan Linen Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Khaadi Cotton",
+    "price": 5500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0855.jpg"
+    ],
+    "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
   },
   {
-    id: "p-6",
-    slug: "saddar-signature-kurta",
-    name: "Saddar Signature Kurta",
-    category: "kurta",
-    status: "Published",
-    collectionSlugs: ["summer-light"],
-    fabric: "Summer cotton",
-    price: 11200,
-    image: stockImages.suitBlueSidewalk,
-    gallery: [stockImages.suitBlueSidewalk, stockImages.yellowShirtWall],
-    description: "A straight kurta with cleaner shoulder balance and an understated placket for contemporary eastern dressing.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["Ivory", "Clay", "Ink"],
-    customizationLabel: "Cuff, placket, collar, or length notes",
+    "id": "p-6",
+    "slug": "mahtab-espresso-shalwar-kameez",
+    "name": "Mahtab Espresso Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 6500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0979.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0982.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 5200.0
   },
+  {
+    "id": "p-7",
+    "slug": "noor-dune-shalwar-kameez",
+    "name": "Noor Dune Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Premium Linen",
+    "price": 6500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0996.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0997.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-8",
+    "slug": "saadgi-coal-shalwar-kameez",
+    "name": "Saadgi Coal Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 8500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0874.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0877.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 6800.0
+  },
+  {
+    "id": "p-9",
+    "slug": "sahara-camel-shalwar-kameez",
+    "name": "Sahara Camel Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 7500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0965.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0967.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-10",
+    "slug": "adab-pearl-shalwar-kameez",
+    "name": "Adab Pearl Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Khaadi Cotton",
+    "price": 7500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0934.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0935.jpg"
+    ],
+    "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-11",
+    "slug": "aftab-ash-shalwar-kameez",
+    "name": "Aftab Ash Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Wash & Wear",
+    "price": 7500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0926.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0929.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-12",
+    "slug": "aftab-onyx-shalwar-kameez",
+    "name": "Aftab Onyx Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 5500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0991.jpg"
+    ],
+    "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-13",
+    "slug": "husn-espresso-shalwar-kameez",
+    "name": "Husn Espresso Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 5500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1014.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1015.jpg"
+    ],
+    "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-14",
+    "slug": "khaas-walnut-shalwar-kameez",
+    "name": "Khaas Walnut Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Wash & Wear",
+    "price": 8500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0907.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0911.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-15",
+    "slug": "mahtab-pearl-shalwar-kameez",
+    "name": "Mahtab Pearl Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 6500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0891.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0894.jpg"
+    ],
+    "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 5200.0
+  },
+  {
+    "id": "p-16",
+    "slug": "noor-cream-shalwar-kameez",
+    "name": "Noor Cream Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Khaadi Cotton",
+    "price": 5500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg"
+    ],
+    "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-17",
+    "slug": "roohani-pewter-shalwar-kameez",
+    "name": "Roohani Pewter Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 8500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0918.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0921.jpg"
+    ],
+    "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-18",
+    "slug": "roohani-stone-shalwar-kameez",
+    "name": "Roohani Stone Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 8500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1049.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1050.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-19",
+    "slug": "shauk-slate-shalwar-kameez",
+    "name": "Shauk Slate Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 6500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-20",
+    "slug": "wajaahat-dune-shalwar-kameez",
+    "name": "Wajaahat Dune Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Khaadi Cotton",
+    "price": 8500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1043.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1044.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-21",
+    "slug": "zameen-walnut-shalwar-kameez",
+    "name": "Zameen Walnut Shalwar Kameez",
+    "category": "shalwar-kameez",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 5500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg"
+    ],
+    "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-22",
+    "slug": "roshan-champagne-sherwani",
+    "name": "Roshan Champagne Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Brocade",
+    "price": 62500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0956.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0958.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-23",
+    "slug": "aftab-ash-sherwani",
+    "name": "Aftab Ash Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Brocade",
+    "price": 42500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0986.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0988.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-24",
+    "slug": "baadshah-bone-sherwani",
+    "name": "Baadshah Bone Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Raw Silk",
+    "price": 62500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1030.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1032.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-25",
+    "slug": "hayat-espresso-sherwani",
+    "name": "Hayat Espresso Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Velvet",
+    "price": 62500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg"
+    ],
+    "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-26",
+    "slug": "hayat-smoke-sherwani",
+    "name": "Hayat Smoke Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Brocade",
+    "price": 62500.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0899.jpg"
+    ],
+    "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-27",
+    "slug": "naqsh-smoke-sherwani",
+    "name": "Naqsh Smoke Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Jamawar",
+    "price": 85000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg"
+    ],
+    "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-28",
+    "slug": "riwayat-coal-sherwani",
+    "name": "Riwayat Coal Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Jamawar",
+    "price": 35000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0865.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0866.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-29",
+    "slug": "aalishan-cream-pent-coat",
+    "name": "Aalishan Cream Pent Coat",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Italian Wool",
+    "price": 48000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0950.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0953.jpg"
+    ],
+    "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 38400.0
+  },
+  {
+    "id": "p-30",
+    "slug": "mahtab-smoke-pent-coat",
+    "name": "Mahtab Smoke Pent Coat",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Cashmere Blend",
+    "price": 58000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1006.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1007.jpg"
+    ],
+    "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-31",
+    "slug": "adab-ash-pent-coat",
+    "name": "Adab Ash Pent Coat",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Cashmere Blend",
+    "price": 78000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg"
+    ],
+    "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-32",
+    "slug": "mehfil-coal-pent-coat",
+    "name": "Mehfil Coal Pent Coat",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Super 120s",
+    "price": 48000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0841.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg"
+    ],
+    "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-33",
+    "slug": "naqsh-ivory-pent-coat",
+    "name": "Naqsh Ivory Pent Coat",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Tropical Wool",
+    "price": 48000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0836.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 38400.0
+  },
+  {
+    "id": "p-34",
+    "slug": "shauk-dune-pent-coat",
+    "name": "Shauk Dune Pent Coat",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Tropical Wool",
+    "price": 28000.0,
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg",
+    "gallery": [
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0999.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1000.jpg"
+    ],
+    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 22400.0
+  }
 ];
 
 export const articles: SiteArticle[] = [
@@ -281,112 +1281,173 @@ export const articles: SiteArticle[] = [
 
 export const collections: SiteCollection[] = [
   {
-    id: "c-1",
-    slug: "festive-edit",
-    name: "Festive Edit",
-    navLabel: "Festive Edit",
-    description: "Sherwanis and event dressing calibrated for Eid dinners, receptions, and formal family gatherings.",
-    image: stockImages.sherwaniTraditional,
-    productSlugs: ["midnight-ceremony-sherwani"],
-    active: true,
-    showInNavbar: true,
-    sortOrder: 1,
-    heroEyebrow: "Curated Page",
-    heroTitle: "Festive Edit",
-    heroCopy: "Ceremonial tailoring and event-led pieces arranged as a dedicated editorial page, not just a filter.",
+    "id": "c-1",
+    "slug": "festive-edit",
+    "name": "Festive Edit",
+    "navLabel": "Festive Edit",
+    "description": "Sherwanis, kurtas and ceremonial pieces for Eid dinners and family events.",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
+    "productSlugs": [
+      "baadshah-bone-kurta",
+      "jashan-coal-kurta",
+      "roshan-champagne-sherwani",
+      "aftab-ash-sherwani",
+      "baadshah-bone-sherwani",
+      "hayat-espresso-sherwani",
+      "hayat-smoke-sherwani",
+      "naqsh-smoke-sherwani",
+      "riwayat-coal-sherwani"
+    ],
+    "active": true,
+    "showInNavbar": true,
+    "sortOrder": 1,
+    "heroEyebrow": "Curated Page",
+    "heroTitle": "Festive Edit",
+    "heroCopy": "Ceremonial tailoring and event-led pieces arranged as a dedicated editorial page."
   },
   {
-    id: "c-2",
-    slug: "summer-light",
-    name: "Summer Wear",
-    navLabel: "Summer Wear",
-    description: "Breathable kurtas, shalwar sets, and fabrics built for travel and high temperatures.",
-    image: stockImages.yellowShirtWall,
-    productSlugs: ["saddar-signature-kurta", "atelier-unstitched-volume-07"],
-    active: true,
-    showInNavbar: true,
-    sortOrder: 2,
-    heroEyebrow: "Seasonal Page",
-    heroTitle: "Summer Wear",
-    heroCopy: "Light fabrics, cleaner cuts, and day-to-evening pieces composed into a seasonal landing page.",
+    "id": "c-2",
+    "slug": "summer-light",
+    "name": "Summer Wear",
+    "navLabel": "Summer Wear",
+    "description": "Breathable shalwar kameez and kurtas built for travel and high temperatures.",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
+    "productSlugs": [
+      "baadshah-bone-kurta",
+      "jashan-coal-kurta",
+      "aalishan-sable-shalwar-kameez",
+      "adab-slate-shalwar-kameez",
+      "jashan-linen-shalwar-kameez",
+      "mahtab-espresso-shalwar-kameez",
+      "noor-dune-shalwar-kameez",
+      "saadgi-coal-shalwar-kameez",
+      "sahara-camel-shalwar-kameez",
+      "adab-pearl-shalwar-kameez",
+      "aftab-ash-shalwar-kameez",
+      "aftab-onyx-shalwar-kameez",
+      "husn-espresso-shalwar-kameez",
+      "khaas-walnut-shalwar-kameez",
+      "mahtab-pearl-shalwar-kameez",
+      "noor-cream-shalwar-kameez",
+      "roohani-pewter-shalwar-kameez",
+      "roohani-stone-shalwar-kameez",
+      "shauk-slate-shalwar-kameez",
+      "wajaahat-dune-shalwar-kameez",
+      "zameen-walnut-shalwar-kameez"
+    ],
+    "active": true,
+    "showInNavbar": true,
+    "sortOrder": 2,
+    "heroEyebrow": "Seasonal Page",
+    "heroTitle": "Summer Wear",
+    "heroCopy": "Light fabrics, cleaner cuts, day-to-evening pieces."
   },
   {
-    id: "c-3",
-    slug: "minimal-line",
-    name: "Minimal Line",
-    navLabel: "Minimalism",
-    description: "Structured suiting, tailored dress pants, and disciplined wardrobe pieces with quieter surface treatment.",
-    image: stockImages.suitBlueStanding,
-    productSlugs: ["qasab-wedding-suit", "heritage-tailored-dress-pant"],
-    active: true,
-    showInNavbar: true,
-    sortOrder: 3,
-    heroEyebrow: "Design Page",
-    heroTitle: "Minimal Line",
-    heroCopy: "Sharper silhouettes, restrained finishing, and a cleaner editorial mood inspired by luxury house merchandising.",
+    "id": "c-3",
+    "slug": "minimal-line",
+    "name": "Minimal Line",
+    "navLabel": "Minimalism",
+    "description": "Structured suiting and disciplined wardrobe pieces with quieter surface treatment.",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
+    "productSlugs": [
+      "aalishan-cream-pent-coat",
+      "mahtab-smoke-pent-coat",
+      "adab-ash-pent-coat",
+      "mehfil-coal-pent-coat",
+      "naqsh-ivory-pent-coat",
+      "shauk-dune-pent-coat"
+    ],
+    "active": true,
+    "showInNavbar": true,
+    "sortOrder": 3,
+    "heroEyebrow": "Design Page",
+    "heroTitle": "Minimal Line",
+    "heroCopy": "Sharper silhouettes, restrained finishing, and a cleaner editorial mood."
   },
   {
-    id: "c-5",
-    slug: "office-core",
-    name: "Office Core",
-    navLabel: "Office Core",
-    description: "Dress shirts, tailored trousers, and complete formal menswear for polished everyday wardrobes.",
-    image: stockImages.blackShirtPocket,
-    productSlugs: ["cantt-formal-dress-shirt", "heritage-tailored-dress-pant"],
-    active: true,
-    showInNavbar: false,
-    sortOrder: 5,
-    heroEyebrow: "Wardrobe Page",
-    heroTitle: "Office Core",
-    heroCopy: "Dress shirts and tailored separates assembled into a calmer page for repeat wardrobe building.",
+    "id": "c-4",
+    "slug": "wedding-house",
+    "name": "Wedding House",
+    "navLabel": "Wedding House",
+    "description": "Ceremonial silhouettes with sharper proportion and event-led styling.",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
+    "productSlugs": [
+      "roshan-champagne-sherwani",
+      "aftab-ash-sherwani",
+      "baadshah-bone-sherwani",
+      "hayat-espresso-sherwani",
+      "hayat-smoke-sherwani",
+      "naqsh-smoke-sherwani",
+      "riwayat-coal-sherwani",
+      "aalishan-cream-pent-coat",
+      "mahtab-smoke-pent-coat",
+      "adab-ash-pent-coat",
+      "mehfil-coal-pent-coat",
+      "naqsh-ivory-pent-coat",
+      "shauk-dune-pent-coat"
+    ],
+    "active": true,
+    "showInNavbar": true,
+    "sortOrder": 4,
+    "heroEyebrow": "Ceremony Page",
+    "heroTitle": "Wedding House",
+    "heroCopy": "Formal tailoring, sherwanis, and ceremony dressing as a dedicated page."
   },
   {
-    id: "c-4",
-    slug: "wedding-house",
-    name: "Wedding House",
-    navLabel: "Wedding House",
-    description: "Ceremonial silhouettes with sharper proportion and event-led styling.",
-    image: stockImages.sherwaniTraditional,
-    productSlugs: ["midnight-ceremony-sherwani", "qasab-wedding-suit"],
-    active: true,
-    showInNavbar: true,
-    sortOrder: 4,
-    heroEyebrow: "Ceremony Page",
-    heroTitle: "Wedding House",
-    heroCopy: "Formal tailoring, sherwanis, and ceremony dressing presented as a dedicated collection page.",
-  },
+    "id": "c-5",
+    "slug": "office-core",
+    "name": "Office Core",
+    "navLabel": "Office Core",
+    "description": "Tailored suiting for polished everyday wardrobes.",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
+    "productSlugs": [
+      "aalishan-cream-pent-coat",
+      "mahtab-smoke-pent-coat",
+      "adab-ash-pent-coat",
+      "mehfil-coal-pent-coat",
+      "naqsh-ivory-pent-coat",
+      "shauk-dune-pent-coat"
+    ],
+    "active": true,
+    "showInNavbar": false,
+    "sortOrder": 5,
+    "heroEyebrow": "Wardrobe Page",
+    "heroTitle": "Office Core",
+    "heroCopy": "Dress suiting and tailored separates assembled into a calmer page."
+  }
 ];
 
 export const sales: SiteSale[] = [
   {
-    id: "s-1",
-    title: "Grand Festive Sale",
-    description: "Discounted ceremonial and suiting pieces with nationwide delivery across Pakistan.",
-    discountPercent: 50,
-    startDate: "2026-04-29",
-    endDate: "2026-05-10",
-    bannerImage: stockImages.sherwaniTraditional,
-    active: true,
-    ctaLabel: "Shop Sale",
-    ctaHref: "/shop?sale=1",
-    bannerTone: "dark",
-    showOnHomepage: true,
+    "id": "s-1",
+    "title": "Winter Wedding Edit",
+    "description": "Hand-finished sherwanis, prince coats and pent coats \u2014 20% off select pieces.",
+    "discountPercent": 20,
+    "startDate": "2026-06-07",
+    "endDate": "2026-07-09",
+    "bannerImage": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
+    "active": true,
+    "ctaLabel": "Shop Wedding",
+    "ctaHref": "/collections/wedding-house",
+    "bannerTone": "dark",
+    "showOnHomepage": true
   },
   {
-    id: "s-2",
-    title: "Summer Fabric Cut",
-    description: "Seasonal movement on unstitched cloth and lighter kurta rotations.",
-    discountPercent: 25,
-    startDate: "2026-05-15",
-    endDate: "2026-05-31",
-    bannerImage: stockImages.sleevesRollUp,
-    active: true,
-    ctaLabel: "Explore Fabrics",
-    ctaHref: "/shop?sale=1",
-    bannerTone: "light",
-    showOnHomepage: true,
-  },
+    "id": "s-2",
+    "title": "Festive Shalwar Kameez Offer",
+    "description": "Signature shalwar kameez stitched in-house \u2014 limited festive pricing.",
+    "discountPercent": 15,
+    "startDate": "2026-06-08",
+    "endDate": "2026-06-30",
+    "bannerImage": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
+    "active": true,
+    "ctaLabel": "Shop Shalwar",
+    "ctaHref": "/shop?cat=shalwar-kameez",
+    "bannerTone": "light",
+    "showOnHomepage": true
+  }
 ];
+
 
 export const defaultTopBarSettings: SiteTopBarSettings = {
   enabled: false,
