@@ -57,18 +57,18 @@ function CollectionPage() {
   return (
     <PageShell>
       <div className="bg-white">
-        <section className="relative overflow-hidden">
+        <section className="relative w-full overflow-hidden" style={{ height: "min(100vh, 720px)" }}>
           <img
             src={collection.image}
             alt={collection.name}
-            className="promo-banner w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.15)_50%,rgba(0,0,0,0)_100%)]" />
-          <div className="absolute bottom-0 left-0 max-w-[520px] px-6 pb-12 md:px-12 md:pb-16">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.2)_55%,rgba(0,0,0,0)_100%)]" />
+          <div className="absolute bottom-0 left-0 max-w-[560px] px-6 pb-10 md:px-12 md:pb-14">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
               {collection.heroEyebrow || "Collection"}
             </p>
-            <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-white md:text-[34px]">
+            <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-white md:text-[36px]">
               {collection.heroTitle || collection.name}
             </h1>
             <p className="mt-4 max-w-[48ch] text-[13px] leading-[1.7] text-white/85 md:text-[14px]">
