@@ -40,7 +40,7 @@ function CheckoutPage() {
     customerEmail: user?.email ?? "",
     customerPhone: "",
     shippingAddress: "",
-    city: CITIES[0],
+    city: "",
     notes: "",
   });
 
