@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Truck } from "lucide-react";
 import { SizeChart } from "@/components/commerce/SizeChart";
+import { ImageZoom } from "@/components/commerce/ImageZoom";
 import { PageShell } from "@/components/site/PageShell";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useCart } from "@/contexts/CartContext";
