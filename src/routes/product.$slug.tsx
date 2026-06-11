@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Truck } from "lucide-react";
 import { SizeChart } from "@/components/commerce/SizeChart";
+import { ImageZoom } from "@/components/commerce/ImageZoom";
 import { PageShell } from "@/components/site/PageShell";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useCart } from "@/contexts/CartContext";
@@ -73,9 +74,8 @@ function ProductDetailPage() {
     <PageShell>
       <section className="store-container grid gap-8 py-8 md:py-10 lg:grid-cols-2 lg:gap-12">
         <div className="space-y-3">
-          <div className="overflow-hidden bg-[#f2f0ee]">
-            <img src={selectedImage} alt={product.name} className="aspect-[3/4] w-full object-cover" />
-          </div>
+          <ImageZoom src={selectedImage} alt={product.name} />
+
           {gallery.length > 1 ? (
             <div className="grid grid-cols-4 gap-2">
               {gallery.map((image, index) => (

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
-import { CITIES, formatPKR } from "@/lib/constants";
+import { formatPKR } from "@/lib/constants";
 import { formatMeasurementSummary, readStoredMeasurements } from "@/lib/measurements";
 import { buildRobotsContent } from "@/lib/seo";
 import {
@@ -40,7 +40,7 @@ function CheckoutPage() {
     customerEmail: user?.email ?? "",
     customerPhone: "",
     shippingAddress: "",
-    city: CITIES[0],
+    city: "",
     notes: "",
   });
 
@@ -56,7 +56,7 @@ function CheckoutPage() {
       customerEmail: current.customerEmail || user?.email || profile?.customerEmail || "",
       customerPhone: current.customerPhone || profile?.customerPhone || "",
       shippingAddress: current.shippingAddress || profile?.shippingAddress || "",
-      city: profile?.city || current.city || CITIES[0],
+      city: profile?.city || current.city || "",
       notes: current.notes,
     }));
     setMeasurementSummary(formatMeasurementSummary(savedMeasurements));
@@ -173,14 +173,13 @@ function CheckoutPage() {
             <Field label="Phone">
               <input value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
             </Field>
-            <Field label="City">
-              <select value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay">
-                {CITIES.map((city) => (
-                  <option key={city} value={city}>
-                    {city}
-                  </option>
-                ))}
-              </select>
+            <Field label="City (anywhere in Pakistan)">
+              <input
+                value={form.city}
+                onChange={(e) => setForm({ ...form, city: e.target.value })}
+                placeholder="Enter your city — e.g. Lahore, Karachi, Multan"
+                className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay"
+              />
             </Field>
             <Field label="Shipping address" className="md:col-span-2">
               <textarea value={form.shippingAddress} onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })} className="min-h-28 w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />

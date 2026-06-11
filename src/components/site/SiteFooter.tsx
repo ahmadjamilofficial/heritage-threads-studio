@@ -65,10 +65,21 @@ export function SiteFooter() {
               <ArrowRight size={16} strokeWidth={1.7} />
             </button>
           </div>
-          <div className="mt-4 flex flex-wrap gap-1">
-            {["Visa", "MC", "Amex", "Paypal", "Easypaisa", "JazzCash"].map((label) => (
-              <span key={label} className="border border-[#e5e5e5] px-2 py-[2px] text-[7px] font-bold uppercase tracking-[0.04em] text-[#444444]">
-                {label}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {[
+              { name: "Visa", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/visa.svg", dark: true },
+              { name: "Mastercard", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/mastercard.svg" },
+              { name: "American Express", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/americanexpress.svg" },
+              { name: "PayPal", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/paypal.svg" },
+              { name: "Easypaisa", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Easypaisa_logo.svg/240px-Easypaisa_logo.svg.png" },
+              { name: "JazzCash", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Jazz_Cash.png/240px-Jazz_Cash.png" },
+            ].map((logo) => (
+              <span
+                key={logo.name}
+                className="inline-flex h-7 w-12 items-center justify-center rounded-[3px] border border-[#e5e5e5] bg-white px-1.5"
+                title={logo.name}
+              >
+                <img src={logo.src} alt={logo.name} loading="lazy" className="max-h-4 max-w-full object-contain" />
               </span>
             ))}
           </div>

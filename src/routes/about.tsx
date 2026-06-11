@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { buildCanonicalLink, buildSeoMeta } from "@/lib/seo";
 import { brandNarrative, cityStores } from "@/lib/site-data";
+import fiazCeoAsset from "@/assets/team/fiaz-janjua-ceo.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -73,6 +74,38 @@ function AboutPage() {
           ))}
         </div>
       </section>
+
+      <section className="mx-auto max-w-[1200px] px-4 pb-8 md:px-5">
+        <div className="grid gap-0 overflow-hidden border border-border bg-white lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative min-h-[420px] bg-[#f4eee3] lg:min-h-[560px]">
+            <img
+              src={fiazCeoAsset.url}
+              alt="Fiaz Janjua, Chief Executive Officer of Janjua Tailors"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          </div>
+          <div className="flex flex-col justify-center px-6 py-10 md:px-10 md:py-14">
+            <div className="text-[10px] uppercase tracking-[0.3em] text-[#8b6f42]">Leadership</div>
+            <h2 className="mt-4 text-[28px] font-semibold leading-tight text-[#1a1a1a] md:text-[40px]">
+              Fiaz Janjua
+            </h2>
+            <p className="mt-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8b6f42]">
+              Chief Executive Officer · Janjua Tailors
+            </p>
+            <p className="mt-6 max-w-[58ch] text-sm leading-7 text-[#5b5853] md:text-base">
+              The second generation steward of the house. Fiaz Janjua sharpened the brand from a respected
+              neighbourhood tailoring shop into a recognisable Pakistani menswear name — one where craft,
+              fit, and presence work together. Every measured silhouette, ceremonial sherwani, and pent-coat
+              that leaves the atelier is signed off under his quiet, exacting standard.
+            </p>
+            <p className="mt-4 max-w-[58ch] text-sm leading-7 text-[#5b5853] md:text-base">
+              Under his leadership the house continues to serve clients across Pakistan from its flagship on
+              GT Road, Gondawala Chowk, Gujranwala.
+            </p>
+          </div>
+        </div>
+      </section>
+
 
       <section className="mx-auto grid max-w-[1200px] gap-6 px-4 pb-8 md:px-5 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="reveal border border-border bg-white px-6 py-8" style={{ ["--reveal-delay" as string]: "120ms" }}>
