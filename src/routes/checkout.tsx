@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
-import { CITIES, formatPKR } from "@/lib/constants";
+import { formatPKR } from "@/lib/constants";
 import { formatMeasurementSummary, readStoredMeasurements } from "@/lib/measurements";
 import { buildRobotsContent } from "@/lib/seo";
 import {
