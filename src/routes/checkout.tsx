@@ -56,7 +56,7 @@ function CheckoutPage() {
       customerEmail: current.customerEmail || user?.email || profile?.customerEmail || "",
       customerPhone: current.customerPhone || profile?.customerPhone || "",
       shippingAddress: current.shippingAddress || profile?.shippingAddress || "",
-      city: profile?.city || current.city || CITIES[0],
+      city: profile?.city || current.city || "",
       notes: current.notes,
     }));
     setMeasurementSummary(formatMeasurementSummary(savedMeasurements));
