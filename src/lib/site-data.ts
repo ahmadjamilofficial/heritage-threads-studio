@@ -687,38 +687,6 @@ export const products: SiteProduct[] = [
     "badge": ""
   },
   {
-    "id": "p-18",
-    "slug": "roohani-stone-shalwar-kameez",
-    "name": "Roohani Stone Shalwar Kameez",
-    "category": "shalwar-kameez",
-    "status": "Published",
-    "collectionSlugs": [
-      "summer-light"
-    ],
-    "fabric": "Egyptian Cotton",
-    "price": 8500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg",
-    "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1049.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1050.jpg"
-    ],
-    "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      "Ivory",
-      "Charcoal",
-      "Walnut"
-    ],
-    "customizationLabel": "Fit, finish, monogram or measurement notes",
-    "badge": ""
-  },
-  {
     "id": "p-19",
     "slug": "shauk-slate-shalwar-kameez",
     "name": "Shauk Slate Shalwar Kameez",
@@ -1049,11 +1017,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Italian Wool",
     "price": 48000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
+    "image": "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0950.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0953.jpg"
+      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -1084,11 +1052,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cashmere Blend",
     "price": 58000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg",
+    "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1006.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1007.jpg"
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -1118,9 +1086,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cashmere Blend",
     "price": 78000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg",
+    "image": "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg"
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1553267751-1c148a7280a1?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -1150,11 +1120,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Super 120s",
     "price": 48000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
+    "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0841.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg"
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -1184,11 +1154,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Tropical Wool",
     "price": 48000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
+    "image": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0836.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg"
+      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -1219,11 +1189,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Tropical Wool",
     "price": 28000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg",
+    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0999.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1000.jpg"
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -1240,6 +1210,1900 @@ export const products: SiteProduct[] = [
     "customizationLabel": "Fit, finish, monogram or measurement notes",
     "badge": "",
     "salePrice": 22400.0
+  },
+  {
+    "id": "p-35",
+    "slug": "maharaj-ivory-sherwani",
+    "name": "Maharaj Ivory Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Raw Silk",
+    "price": 75000,
+    "image": "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished maharaj ivory sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 60000
+  },
+  {
+    "id": "p-36",
+    "slug": "shahzada-maroon-sherwani",
+    "name": "Shahzada Maroon Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Velvet",
+    "price": 85000,
+    "image": "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished shahzada maroon sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-37",
+    "slug": "nawab-onyx-sherwani",
+    "name": "Nawab Onyx Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Brocade",
+    "price": 95000,
+    "image": "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished nawab onyx sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-38",
+    "slug": "daawat-champagne-sherwani",
+    "name": "Daawat Champagne Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Raw Silk",
+    "price": 65000,
+    "image": "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished daawat champagne sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 52000
+  },
+  {
+    "id": "p-39",
+    "slug": "mehfil-burgundy-sherwani",
+    "name": "Mehfil Burgundy Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Velvet",
+    "price": 78000,
+    "image": "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished mehfil burgundy sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-40",
+    "slug": "riwayat-pearl-sherwani",
+    "name": "Riwayat Pearl Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Jamawar",
+    "price": 55000,
+    "image": "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished riwayat pearl sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-41",
+    "slug": "shaadi-royal-blue-sherwani",
+    "name": "Shaadi Royal Blue Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Brocade",
+    "price": 82000,
+    "image": "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished shaadi royal blue sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 65600
+  },
+  {
+    "id": "p-42",
+    "slug": "jashan-emerald-sherwani",
+    "name": "Jashan Emerald Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Silk Brocade",
+    "price": 90000,
+    "image": "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished jashan emerald sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-43",
+    "slug": "khaas-antique-gold-sherwani",
+    "name": "Khaas Antique Gold Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Tissue Silk",
+    "price": 100000,
+    "image": "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished khaas antique gold sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-44",
+    "slug": "daulat-coal-sherwani",
+    "name": "Daulat Coal Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Wool Blend",
+    "price": 58000,
+    "image": "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished daulat coal sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 46400
+  },
+  {
+    "id": "p-45",
+    "slug": "imtiyaz-bone-sherwani",
+    "name": "Imtiyaz Bone Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Raw Silk",
+    "price": 65000,
+    "image": "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished imtiyaz bone sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-46",
+    "slug": "saaya-smoke-sherwani",
+    "name": "Saaya Smoke Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Velvet",
+    "price": 72000,
+    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished saaya smoke sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-47",
+    "slug": "hashmi-walnut-sherwani",
+    "name": "Hashmi Walnut Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Jamawar",
+    "price": 68000,
+    "image": "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished hashmi walnut sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 54400
+  },
+  {
+    "id": "p-48",
+    "slug": "awal-cream-sherwani",
+    "name": "Awal Cream Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Brocade",
+    "price": 78000,
+    "image": "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished awal cream sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-49",
+    "slug": "mirza-pewter-sherwani",
+    "name": "Mirza Pewter Sherwani",
+    "category": "sherwanis",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "wedding-house"
+    ],
+    "fabric": "Raw Silk",
+    "price": 62000,
+    "image": "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished mirza pewter sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-50",
+    "slug": "aashiyana-white-kurta",
+    "name": "Aashiyana White Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Cotton Lawn",
+    "price": 4500,
+    "image": "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished aashiyana white kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 3600
+  },
+  {
+    "id": "p-51",
+    "slug": "behaal-sage-kurta",
+    "name": "Behaal Sage Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Khaddar",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished behaal sage kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-52",
+    "slug": "chaaht-indigo-kurta",
+    "name": "Chaaht Indigo Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 6500,
+    "image": "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished chaaht indigo kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-53",
+    "slug": "daawat-bone-kurta",
+    "name": "Daawat Bone Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished daawat bone kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-54",
+    "slug": "eitbar-smoke-kurta",
+    "name": "Eitbar Smoke Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Wash & Wear",
+    "price": 4500,
+    "image": "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished eitbar smoke kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 3600
+  },
+  {
+    "id": "p-55",
+    "slug": "falak-cream-kurta",
+    "name": "Falak Cream Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Premium Linen",
+    "price": 7500,
+    "image": "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished falak cream kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-56",
+    "slug": "gulzar-dune-kurta",
+    "name": "Gulzar Dune Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Khaddar",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished gulzar dune kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-57",
+    "slug": "hashr-coal-kurta",
+    "name": "Hashr Coal Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 6500,
+    "image": "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished hashr coal kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-58",
+    "slug": "iqbal-pearl-kurta",
+    "name": "Iqbal Pearl Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Cotton Lawn",
+    "price": 3500,
+    "image": "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished iqbal pearl kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 2800
+  },
+  {
+    "id": "p-59",
+    "slug": "jameel-olive-kurta",
+    "name": "Jameel Olive Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Linen Blend",
+    "price": 6500,
+    "image": "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished jameel olive kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-60",
+    "slug": "kohinoor-walnut-kurta",
+    "name": "Kohinoor Walnut Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 7500,
+    "image": "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished kohinoor walnut kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-61",
+    "slug": "lehza-slate-kurta",
+    "name": "Lehza Slate Kurta",
+    "category": "kurta",
+    "status": "Published",
+    "collectionSlugs": [
+      "festive-edit",
+      "summer-light"
+    ],
+    "fabric": "Premium Linen",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished lehza slate kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-62",
+    "slug": "vintage-charcoal-three-piece-suit",
+    "name": "Vintage Charcoal Three-Piece Suit",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Italian Wool",
+    "price": 95000,
+    "image": "https://images.unsplash.com/photo-1553267751-1c148a7280a1?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1553267751-1c148a7280a1?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished vintage charcoal three-piece suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured",
+    "salePrice": 76000
+  },
+  {
+    "id": "p-63",
+    "slug": "royal-navy-tuxedo",
+    "name": "Royal Navy Tuxedo",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Super 150s",
+    "price": 100000,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished royal navy tuxedo from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-64",
+    "slug": "midnight-black-formal-suit",
+    "name": "Midnight Black Formal Suit",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Cashmere Blend",
+    "price": 85000,
+    "image": "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished midnight black formal suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-65",
+    "slug": "slate-grey-business-suit",
+    "name": "Slate Grey Business Suit",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Super 120s",
+    "price": 55000,
+    "image": "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished slate grey business suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "",
+    "salePrice": 44000
+  },
+  {
+    "id": "p-66",
+    "slug": "bone-linen-summer-suit",
+    "name": "Bone Linen Summer Suit",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Italian Linen",
+    "price": 48000,
+    "image": "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished bone linen summer suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": "Featured"
+  },
+  {
+    "id": "p-67",
+    "slug": "bordeaux-velvet-dinner-jacket",
+    "name": "Bordeaux Velvet Dinner Jacket",
+    "category": "suits",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "minimal-line",
+      "office-core"
+    ],
+    "fabric": "Velvet",
+    "price": 78000,
+    "image": "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished bordeaux velvet dinner jacket from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-68",
+    "slug": "egyptian-cotton-unstitched-35m",
+    "name": "Egyptian Cotton Unstitched 3.5m",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 4500,
+    "image": "https://images.unsplash.com/photo-1601056639638-c53c50e13ead?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1601056639638-c53c50e13ead?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished egyptian cotton unstitched 3.5m from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-69",
+    "slug": "boski-premium-unstitched-fabric",
+    "name": "Boski Premium Unstitched Fabric",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Boski",
+    "price": 6500,
+    "image": "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished boski premium unstitched fabric from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-70",
+    "slug": "wash-and-wear-charcoal-unstitched",
+    "name": "Wash & Wear Charcoal Unstitched",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Wash & Wear",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished wash & wear charcoal unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-71",
+    "slug": "khaadi-cotton-ivory-unstitched",
+    "name": "Khaadi Cotton Ivory Unstitched",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Khaadi Cotton",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished khaadi cotton ivory unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-72",
+    "slug": "linen-blend-olive-unstitched",
+    "name": "Linen Blend Olive Unstitched",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Linen Blend",
+    "price": 7500,
+    "image": "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished linen blend olive unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-73",
+    "slug": "premium-wool-walnut-unstitched",
+    "name": "Premium Wool Walnut Unstitched",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Wool Blend",
+    "price": 12500,
+    "image": "https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished premium wool walnut unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-74",
+    "slug": "pure-cotton-white-unstitched",
+    "name": "Pure Cotton White Unstitched",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Cotton",
+    "price": 3500,
+    "image": "https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1601056639638-c53c50e13ead?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished pure cotton white unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-75",
+    "slug": "silk-touch-pearl-unstitched",
+    "name": "Silk Touch Pearl Unstitched",
+    "category": "unstitched",
+    "status": "Published",
+    "collectionSlugs": [
+      "summer-light"
+    ],
+    "fabric": "Silk Blend",
+    "price": 9500,
+    "image": "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished silk touch pearl unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "3.5m",
+      "4m",
+      "4.5m"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-76",
+    "slug": "classic-charcoal-dress-pants",
+    "name": "Classic Charcoal Dress Pants",
+    "category": "dress-pants",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core",
+      "minimal-line"
+    ],
+    "fabric": "Italian Wool",
+    "price": 8500,
+    "image": "https://images.unsplash.com/photo-1611937669166-be4e0503b115?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1611937669166-be4e0503b115?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished classic charcoal dress pants from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-77",
+    "slug": "navy-tailored-trousers",
+    "name": "Navy Tailored Trousers",
+    "category": "dress-pants",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core",
+      "minimal-line"
+    ],
+    "fabric": "Super 120s",
+    "price": 9500,
+    "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished navy tailored trousers from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-78",
+    "slug": "black-formal-pants",
+    "name": "Black Formal Pants",
+    "category": "dress-pants",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core",
+      "minimal-line"
+    ],
+    "fabric": "Wool Blend",
+    "price": 7500,
+    "image": "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished black formal pants from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-79",
+    "slug": "bone-linen-trousers",
+    "name": "Bone Linen Trousers",
+    "category": "dress-pants",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core",
+      "minimal-line"
+    ],
+    "fabric": "Italian Linen",
+    "price": 6500,
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished bone linen trousers from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-80",
+    "slug": "slate-grey-office-pants",
+    "name": "Slate Grey Office Pants",
+    "category": "dress-pants",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core",
+      "minimal-line"
+    ],
+    "fabric": "Tropical Wool",
+    "price": 7500,
+    "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1611937669166-be4e0503b115?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished slate grey office pants from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-81",
+    "slug": "walnut-pleated-trousers",
+    "name": "Walnut Pleated Trousers",
+    "category": "dress-pants",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core",
+      "minimal-line"
+    ],
+    "fabric": "Cashmere Blend",
+    "price": 11500,
+    "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished walnut pleated trousers from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-82",
+    "slug": "black-silk-waistcoat",
+    "name": "Black Silk Waistcoat",
+    "category": "waistcoats",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "festive-edit"
+    ],
+    "fabric": "Silk",
+    "price": 8500,
+    "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished black silk waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-83",
+    "slug": "charcoal-wool-waistcoat",
+    "name": "Charcoal Wool Waistcoat",
+    "category": "waistcoats",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "festive-edit"
+    ],
+    "fabric": "Wool",
+    "price": 9500,
+    "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished charcoal wool waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-84",
+    "slug": "bone-linen-waistcoat",
+    "name": "Bone Linen Waistcoat",
+    "category": "waistcoats",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "festive-edit"
+    ],
+    "fabric": "Linen",
+    "price": 7500,
+    "image": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished bone linen waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-85",
+    "slug": "navy-brocade-waistcoat",
+    "name": "Navy Brocade Waistcoat",
+    "category": "waistcoats",
+    "status": "Published",
+    "collectionSlugs": [
+      "wedding-house",
+      "festive-edit"
+    ],
+    "fabric": "Brocade",
+    "price": 11500,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished navy brocade waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "38",
+      "40",
+      "42",
+      "44"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-86",
+    "slug": "crisp-white-oxford-shirt",
+    "name": "Crisp White Oxford Shirt",
+    "category": "dress-shirts",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 4500,
+    "image": "https://images.unsplash.com/photo-1622020920816-cd528763211a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1622020920816-cd528763211a?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1701365676249-9d7ab5022dec?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished crisp white oxford shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-87",
+    "slug": "sky-blue-business-shirt",
+    "name": "Sky Blue Business Shirt",
+    "category": "dress-shirts",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core"
+    ],
+    "fabric": "Two-Ply Cotton",
+    "price": 4500,
+    "image": "https://images.unsplash.com/photo-1701365676249-9d7ab5022dec?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1701365676249-9d7ab5022dec?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1711044871601-301f9b0ecf91?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished sky blue business shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-88",
+    "slug": "charcoal-formal-shirt",
+    "name": "Charcoal Formal Shirt",
+    "category": "dress-shirts",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core"
+    ],
+    "fabric": "Premium Cotton",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1711044871601-301f9b0ecf91?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1711044871601-301f9b0ecf91?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished charcoal formal shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-89",
+    "slug": "pinpoint-bone-dress-shirt",
+    "name": "Pinpoint Bone Dress Shirt",
+    "category": "dress-shirts",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core"
+    ],
+    "fabric": "Cotton Twill",
+    "price": 5500,
+    "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished pinpoint bone dress shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
+  },
+  {
+    "id": "p-90",
+    "slug": "navy-french-cuff-shirt",
+    "name": "Navy French Cuff Shirt",
+    "category": "dress-shirts",
+    "status": "Published",
+    "collectionSlugs": [
+      "office-core"
+    ],
+    "fabric": "Egyptian Cotton",
+    "price": 6500,
+    "image": "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=1200&h=1600&q=80",
+      "https://images.unsplash.com/photo-1622020920816-cd528763211a?auto=format&fit=crop&w=1200&h=1600&q=80"
+    ],
+    "description": "Hand-finished navy french cuff shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory",
+      "Charcoal",
+      "Walnut",
+      "Navy"
+    ],
+    "customizationLabel": "Fit, finish, monogram or measurement notes",
+    "badge": ""
   }
 ];
 
@@ -1290,6 +3154,37 @@ export const collections: SiteCollection[] = [
     "productSlugs": [
       "baadshah-bone-kurta",
       "jashan-coal-kurta",
+      "maharaj-ivory-sherwani",
+      "shahzada-maroon-sherwani",
+      "nawab-onyx-sherwani",
+      "daawat-champagne-sherwani",
+      "mehfil-burgundy-sherwani",
+      "riwayat-pearl-sherwani",
+      "shaadi-royal-blue-sherwani",
+      "jashan-emerald-sherwani",
+      "khaas-antique-gold-sherwani",
+      "daulat-coal-sherwani",
+      "imtiyaz-bone-sherwani",
+      "saaya-smoke-sherwani",
+      "hashmi-walnut-sherwani",
+      "awal-cream-sherwani",
+      "mirza-pewter-sherwani",
+      "aashiyana-white-kurta",
+      "behaal-sage-kurta",
+      "chaaht-indigo-kurta",
+      "daawat-bone-kurta",
+      "eitbar-smoke-kurta",
+      "falak-cream-kurta",
+      "gulzar-dune-kurta",
+      "hashr-coal-kurta",
+      "iqbal-pearl-kurta",
+      "jameel-olive-kurta",
+      "kohinoor-walnut-kurta",
+      "lehza-slate-kurta",
+      "black-silk-waistcoat",
+      "charcoal-wool-waistcoat",
+      "bone-linen-waistcoat",
+      "navy-brocade-waistcoat",
       "roshan-champagne-sherwani",
       "aftab-ash-sherwani",
       "baadshah-bone-sherwani",
@@ -1313,8 +3208,6 @@ export const collections: SiteCollection[] = [
     "description": "Breathable shalwar kameez and kurtas built for travel and high temperatures.",
     "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
     "productSlugs": [
-      "baadshah-bone-kurta",
-      "jashan-coal-kurta",
       "aalishan-sable-shalwar-kameez",
       "adab-slate-shalwar-kameez",
       "jashan-linen-shalwar-kameez",
@@ -1330,10 +3223,29 @@ export const collections: SiteCollection[] = [
       "mahtab-pearl-shalwar-kameez",
       "noor-cream-shalwar-kameez",
       "roohani-pewter-shalwar-kameez",
-      "roohani-stone-shalwar-kameez",
       "shauk-slate-shalwar-kameez",
       "wajaahat-dune-shalwar-kameez",
-      "zameen-walnut-shalwar-kameez"
+      "zameen-walnut-shalwar-kameez",
+      "aashiyana-white-kurta",
+      "behaal-sage-kurta",
+      "chaaht-indigo-kurta",
+      "daawat-bone-kurta",
+      "eitbar-smoke-kurta",
+      "falak-cream-kurta",
+      "gulzar-dune-kurta",
+      "hashr-coal-kurta",
+      "iqbal-pearl-kurta",
+      "jameel-olive-kurta",
+      "kohinoor-walnut-kurta",
+      "lehza-slate-kurta",
+      "egyptian-cotton-unstitched-35m",
+      "boski-premium-unstitched-fabric",
+      "wash-and-wear-charcoal-unstitched",
+      "khaadi-cotton-ivory-unstitched",
+      "linen-blend-olive-unstitched",
+      "premium-wool-walnut-unstitched",
+      "pure-cotton-white-unstitched",
+      "silk-touch-pearl-unstitched"
     ],
     "active": true,
     "showInNavbar": true,
@@ -1355,7 +3267,19 @@ export const collections: SiteCollection[] = [
       "adab-ash-pent-coat",
       "mehfil-coal-pent-coat",
       "naqsh-ivory-pent-coat",
-      "shauk-dune-pent-coat"
+      "shauk-dune-pent-coat",
+      "vintage-charcoal-three-piece-suit",
+      "royal-navy-tuxedo",
+      "midnight-black-formal-suit",
+      "slate-grey-business-suit",
+      "bone-linen-summer-suit",
+      "bordeaux-velvet-dinner-jacket",
+      "classic-charcoal-dress-pants",
+      "navy-tailored-trousers",
+      "black-formal-pants",
+      "bone-linen-trousers",
+      "slate-grey-office-pants",
+      "walnut-pleated-trousers"
     ],
     "active": true,
     "showInNavbar": true,
@@ -1384,7 +3308,32 @@ export const collections: SiteCollection[] = [
       "adab-ash-pent-coat",
       "mehfil-coal-pent-coat",
       "naqsh-ivory-pent-coat",
-      "shauk-dune-pent-coat"
+      "shauk-dune-pent-coat",
+      "maharaj-ivory-sherwani",
+      "shahzada-maroon-sherwani",
+      "nawab-onyx-sherwani",
+      "daawat-champagne-sherwani",
+      "mehfil-burgundy-sherwani",
+      "riwayat-pearl-sherwani",
+      "shaadi-royal-blue-sherwani",
+      "jashan-emerald-sherwani",
+      "khaas-antique-gold-sherwani",
+      "daulat-coal-sherwani",
+      "imtiyaz-bone-sherwani",
+      "saaya-smoke-sherwani",
+      "hashmi-walnut-sherwani",
+      "awal-cream-sherwani",
+      "mirza-pewter-sherwani",
+      "vintage-charcoal-three-piece-suit",
+      "royal-navy-tuxedo",
+      "midnight-black-formal-suit",
+      "slate-grey-business-suit",
+      "bone-linen-summer-suit",
+      "bordeaux-velvet-dinner-jacket",
+      "black-silk-waistcoat",
+      "charcoal-wool-waistcoat",
+      "bone-linen-waistcoat",
+      "navy-brocade-waistcoat"
     ],
     "active": true,
     "showInNavbar": true,
@@ -1406,7 +3355,24 @@ export const collections: SiteCollection[] = [
       "adab-ash-pent-coat",
       "mehfil-coal-pent-coat",
       "naqsh-ivory-pent-coat",
-      "shauk-dune-pent-coat"
+      "shauk-dune-pent-coat",
+      "vintage-charcoal-three-piece-suit",
+      "royal-navy-tuxedo",
+      "midnight-black-formal-suit",
+      "slate-grey-business-suit",
+      "bone-linen-summer-suit",
+      "bordeaux-velvet-dinner-jacket",
+      "classic-charcoal-dress-pants",
+      "navy-tailored-trousers",
+      "black-formal-pants",
+      "bone-linen-trousers",
+      "slate-grey-office-pants",
+      "walnut-pleated-trousers",
+      "crisp-white-oxford-shirt",
+      "sky-blue-business-shirt",
+      "charcoal-formal-shirt",
+      "pinpoint-bone-dress-shirt",
+      "navy-french-cuff-shirt"
     ],
     "active": true,
     "showInNavbar": false,
