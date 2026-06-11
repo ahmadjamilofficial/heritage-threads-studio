@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { buildCanonicalLink, buildSeoMeta } from "@/lib/seo";
 import { brandNarrative, cityStores } from "@/lib/site-data";
+import fiazCeoAsset from "@/assets/team/fiaz-janjua-ceo.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
