@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
+import { PageShell } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { formatPKR } from "@/lib/constants";
