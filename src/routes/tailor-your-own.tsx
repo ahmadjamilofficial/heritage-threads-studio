@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { useAuth } from "@/contexts/AuthContext";
-import { CITIES } from "@/lib/constants";
+
 import {
   createEmptyMeasurementProfile,
   MEASUREMENT_FIELDS,
