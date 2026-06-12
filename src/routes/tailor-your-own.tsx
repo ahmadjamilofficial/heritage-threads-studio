@@ -71,7 +71,9 @@ function TailorYourOwnPage() {
     customerName: "",
     customerEmail: user?.email ?? "",
     customerPhone: "",
-    city: CITIES[0],
+    shippingAddress: "",
+    city: "",
+    country: "Pakistan",
     appointmentDate: "",
     notes: "",
   });
