@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
+import { PageShell } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { formatPKR } from "@/lib/constants";
@@ -139,112 +139,105 @@ function CheckoutPage() {
 
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Checkout"
-        title="Client details and delivery"
-        copy="Orders are saved with a trackable order ID and an optional browser key so this device can reopen your saved order history without a fresh login."
-        actions={(
-          <>
-            <a
-              href="/measurements"
-              className="inline-flex items-center justify-center rounded-full border border-ink bg-ink px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-ivory transition hover:bg-clay hover:border-clay hover:text-ink"
-            >
-              Add measurements
-            </a>
-            <a
-              href="/tailor-your-own"
-              className="inline-flex items-center justify-center rounded-full border border-border px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-ink transition hover:border-clay hover:text-clay"
-            >
-              Tailor your own
-            </a>
-          </>
-        )}
-      />
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1280px] px-4 pb-16 pt-10 md:px-8">
+          <nav className="mb-6 text-[11px] uppercase tracking-[0.18em] text-[#888]">
+            <a href="/cart" className="hover:text-[#1a1a1a]">Cart</a>
+            <span className="px-2">/</span>
+            <span className="text-[#1a1a1a]">Checkout</span>
+          </nav>
 
-      <form onSubmit={placeOrder} className="mx-auto grid max-w-[1320px] gap-6 px-4 py-8 md:px-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <SectionCard title="Shipping details">
-          <div className="grid gap-5 md:grid-cols-2">
-            <Field label="Full name">
-              <input value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </Field>
-            <Field label="Email">
-              <input type="email" value={form.customerEmail} onChange={(e) => setForm({ ...form, customerEmail: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </Field>
-            <Field label="Phone">
-              <input value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </Field>
-            <Field label="City (anywhere in Pakistan)">
-              <input
-                value={form.city}
-                onChange={(e) => setForm({ ...form, city: e.target.value })}
-                placeholder="Enter your city — e.g. Lahore, Karachi, Multan"
-                className="w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay"
-              />
-            </Field>
-            <Field label="Shipping address" className="md:col-span-2">
-              <textarea value={form.shippingAddress} onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })} className="min-h-28 w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </Field>
-            <Field label="Notes" className="md:col-span-2">
-              <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="min-h-24 w-full rounded-[1rem] border border-border bg-parchment px-4 py-3 outline-none focus:border-clay" />
-            </Field>
-            <label className="md:col-span-2 flex items-start gap-3 rounded-[1.2rem] border border-border/80 bg-card px-4 py-4 text-sm text-stone">
-              <input
-                type="checkbox"
-                checked={rememberInBrowser}
-                onChange={(e) => setRememberInBrowser(e.target.checked)}
-                className="mt-1 size-4 accent-[#1f1d1a]"
-              />
-              <span>
-                <span className="mb-1 block text-[11px] uppercase tracking-[0.22em] text-ink">Remember this browser</span>
-                Save your details and browser access key locally so tracking and repeat orders stay attached to this device.
-              </span>
-            </label>
-            <div className="md:col-span-2 rounded-[1rem] border border-border/80 bg-parchment px-4 py-4 text-sm text-stone">
-              <div className="mb-1 text-[10px] uppercase tracking-[0.18em] text-clay">Saved measurements</div>
-              <div>{measurementSummary}</div>
-              <a href="/measurements" className="mt-3 inline-flex text-[10px] uppercase tracking-[0.18em] text-ink underline underline-offset-4">
-                Review measurement page
-              </a>
-            </div>
-          </div>
-        </SectionCard>
+          <h1 className="text-[26px] font-semibold tracking-tight text-[#1a1a1a] md:text-[32px]">Checkout</h1>
+          <p className="mt-1 text-[13px] text-[#666]">Delivery anywhere in Pakistan and overseas. Your details stay private.</p>
 
-        <SectionCard title="Summary">
-          <div className="space-y-4">
-            {items.map((item) => (
-              <div key={item.id} className="flex items-center justify-between gap-4 rounded-[1.2rem] border border-border/70 bg-parchment px-4 py-3 text-sm">
-                <span className="text-ink">
-                  {item.name} x {item.quantity}
-                  {item.customization ? <span className="block text-xs text-stone">{item.customization}</span> : null}
+          <form onSubmit={placeOrder} className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="space-y-8">
+              <section>
+                <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a]">Contact</h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <Field label="Full name">
+                    <input value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} className={inputCls} />
+                  </Field>
+                  <Field label="Phone">
+                    <input value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} className={inputCls} />
+                  </Field>
+                  <Field label="Email" className="md:col-span-2">
+                    <input type="email" value={form.customerEmail} onChange={(e) => setForm({ ...form, customerEmail: e.target.value })} className={inputCls} />
+                  </Field>
+                </div>
+              </section>
+
+              <section>
+                <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a]">Shipping address</h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <Field label="Address" className="md:col-span-2">
+                    <textarea value={form.shippingAddress} onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })} className={`${inputCls} min-h-24`} />
+                  </Field>
+                  <Field label="City">
+                    <input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Lahore, Karachi, Gujranwala, Dubai…" className={inputCls} />
+                  </Field>
+                  <Field label="Country">
+                    <input defaultValue="Pakistan" className={inputCls} />
+                  </Field>
+                  <Field label="Order notes (optional)" className="md:col-span-2">
+                    <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Fit, finish, monogram or delivery instructions" className={`${inputCls} min-h-20`} />
+                  </Field>
+                </div>
+              </section>
+
+              <label className="flex items-start gap-3 border border-[#e5e5e5] bg-[#fafafa] px-4 py-3 text-[13px] text-[#555]">
+                <input type="checkbox" checked={rememberInBrowser} onChange={(e) => setRememberInBrowser(e.target.checked)} className="mt-1 size-4 accent-[#1a1a1a]" />
+                <span>
+                  <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a]">Remember this browser</span>
+                  Save details locally so tracking and repeat orders stay attached to this device.
                 </span>
-                <span className="text-stone">{formatPKR(item.price * item.quantity)}</span>
+              </label>
+
+              <div className="border border-[#e5e5e5] bg-white px-4 py-3 text-[13px] text-[#555]">
+                <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1a1a1a]">Saved measurements</div>
+                <div>{measurementSummary}</div>
+                <a href="/measurements" className="mt-2 inline-flex text-[10px] font-bold uppercase tracking-[0.18em] text-[#1a1a1a] underline underline-offset-4">Review measurements</a>
               </div>
-            ))}
-            <div className="flex items-center justify-between pt-4 text-sm text-stone">
-              <span>Subtotal</span>
-              <span>{formatPKR(subtotal)}</span>
             </div>
-            <div className="flex items-center justify-between text-sm text-stone">
-              <span>Shipping</span>
-              <span>{formatPKR(shipping)}</span>
-            </div>
-            <div className="flex items-center justify-between border-t border-border pt-4 text-base font-medium text-ink">
-              <span>Total</span>
-              <span>{formatPKR(total)}</span>
-            </div>
-            <button
-              type="submit"
-              disabled={disabled || submitting}
-              className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-ink px-6 py-4 text-[11px] uppercase tracking-[0.24em] text-ivory btn-press hover:bg-clay hover:text-ink disabled:opacity-50"
-            >
-              {submitting ? "Placing order..." : "Place order"}
-            </button>
-          </div>
-        </SectionCard>
-      </form>
+
+            <aside className="h-fit border border-[#e5e5e5] bg-[#fafafa] p-5 lg:sticky lg:top-24">
+              <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a]">Order summary</h2>
+              <div className="space-y-3">
+                {items.map((item) => (
+                  <div key={item.id} className="flex items-start gap-3 border-b border-[#ececec] pb-3">
+                    {item.image ? <img src={item.image} alt={item.name} className="size-16 object-cover" /> : null}
+                    <div className="flex-1 text-[13px] text-[#1a1a1a]">
+                      <div className="font-medium">{item.name}</div>
+                      <div className="text-[12px] text-[#888]">Qty {item.quantity}{item.size ? ` · ${item.size}` : ""}{item.color ? ` · ${item.color}` : ""}</div>
+                    </div>
+                    <div className="text-[13px] font-medium text-[#1a1a1a]">{formatPKR(item.price * item.quantity)}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 space-y-2 text-[13px] text-[#555]">
+                <div className="flex justify-between"><span>Subtotal</span><span>{formatPKR(subtotal)}</span></div>
+                <div className="flex justify-between"><span>Shipping</span><span>{formatPKR(shipping)}</span></div>
+              </div>
+              <div className="mt-3 flex items-baseline justify-between border-t border-[#d8d8d8] pt-3 text-[15px] font-semibold text-[#1a1a1a]">
+                <span>Total</span><span>{formatPKR(total)}</span>
+              </div>
+              <button
+                type="submit"
+                disabled={disabled || submitting}
+                className="mt-5 w-full bg-[#1a1a1a] py-4 text-[11px] font-bold uppercase tracking-[0.24em] text-white transition hover:bg-[#000] disabled:opacity-50"
+              >
+                {submitting ? "Placing order..." : "Place order"}
+              </button>
+              <p className="mt-3 text-center text-[11px] text-[#888]">Cash on delivery and bank transfer supported.</p>
+            </aside>
+          </form>
+        </div>
+      </section>
     </PageShell>
   );
 }
+
+const inputCls = "w-full border border-[#d9d9d9] bg-white px-4 py-3 text-[14px] text-[#1a1a1a] outline-none transition focus:border-[#1a1a1a]";
 
 function Field({
   label,
@@ -257,8 +250,9 @@ function Field({
 }) {
   return (
     <label className={className}>
-      <span className="mb-2 block text-[11px] uppercase tracking-[0.22em] text-stone">{label}</span>
+      <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#888]">{label}</span>
       {children}
     </label>
   );
 }
+
