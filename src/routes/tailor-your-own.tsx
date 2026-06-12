@@ -284,16 +284,29 @@ function TailorYourOwnPage() {
                     className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
                   />
                 </Field>
+                <Field label="Shipping address" className="md:col-span-2">
+                  <input
+                    value={form.shippingAddress}
+                    onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })}
+                    placeholder="House / street / area"
+                    className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
+                  />
+                </Field>
                 <Field label="City">
-                  <select
+                  <input
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
+                    placeholder="Any city — e.g. Lahore, Dubai, London"
                     className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
-                  >
-                    {CITIES.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
+                  />
+                </Field>
+                <Field label="Country">
+                  <input
+                    value={form.country}
+                    onChange={(e) => setForm({ ...form, country: e.target.value })}
+                    placeholder="Pakistan or overseas"
+                    className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
+                  />
                 </Field>
                 <Field label="Appointment date *" className="md:col-span-2">
                   <input
