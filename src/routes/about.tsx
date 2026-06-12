@@ -77,11 +77,12 @@ function AboutPage() {
 
       <section className="mx-auto max-w-[1200px] px-4 pb-8 md:px-5">
         <div className="grid gap-0 overflow-hidden border border-border bg-white lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative min-h-[420px] bg-[#f4eee3] lg:min-h-[560px]">
+          <div className="relative flex items-center justify-center bg-[#f4eee3] p-6 lg:p-8">
             <img
               src={fiazCeoAsset.url}
               alt="Fiaz Janjua, Chief Executive Officer of Janjua Tailors"
-              className="absolute inset-0 h-full w-full object-cover object-top"
+              loading="eager"
+              className="block h-auto max-h-[640px] w-full max-w-[460px] object-contain"
             />
           </div>
           <div className="flex flex-col justify-center px-6 py-10 md:px-10 md:py-14">

@@ -153,10 +153,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaddar",
     "price": 6500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0881.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0836.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -185,10 +186,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cotton Lawn",
     "price": 6500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0969.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0841.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -217,10 +219,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 7500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1019.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -249,11 +252,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Premium Linen",
     "price": 7500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0860.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0861.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0855.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -281,11 +284,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaadi Cotton",
     "price": 5500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0860.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0855.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0860.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0861.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -313,11 +316,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 6500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0865.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0979.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0982.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0865.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0866.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -346,11 +349,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Premium Linen",
     "price": 6500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0996.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0997.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0874.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0877.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -378,11 +381,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 8500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0874.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0877.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0881.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -411,11 +414,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 7500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0891.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0965.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0967.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0891.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0894.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -443,11 +446,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaadi Cotton",
     "price": 7500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0899.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0934.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0935.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0899.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0907.jpg"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -475,11 +478,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wash & Wear",
     "price": 7500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0911.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0926.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0929.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0911.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0918.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -507,10 +510,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 5500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0921.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0991.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0921.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0926.jpg"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -538,11 +542,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 5500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0929.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1014.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1015.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0929.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0934.jpg"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -570,11 +574,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wash & Wear",
     "price": 8500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0935.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0907.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0911.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0935.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -602,11 +606,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 6500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0950.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0891.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0894.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0950.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0953.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -635,9 +639,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaadi Cotton",
     "price": 5500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0956.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0956.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0958.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -665,11 +671,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 8500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0965.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0918.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0921.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0965.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0967.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -697,9 +703,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 6500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0969.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0969.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0979.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -727,11 +735,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaadi Cotton",
     "price": 8500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0982.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1043.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1044.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0982.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0986.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -759,9 +767,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 5500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0988.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0988.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0991.jpg"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -790,11 +800,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Brocade",
     "price": 62500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0956.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0958.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0996.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0997.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -823,11 +833,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Brocade",
     "price": 42500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0986.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0988.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0999.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1000.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -856,11 +866,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Raw Silk",
     "price": 62500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1030.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1032.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1006.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1007.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -889,9 +899,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Velvet",
     "price": 62500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1014.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1015.jpg"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -920,10 +932,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Brocade",
     "price": 62500.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0899.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1019.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -952,9 +965,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Jamawar",
     "price": 85000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1030.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1030.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1032.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -983,11 +998,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Jamawar",
     "price": 35000.0,
-    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg",
     "gallery": [
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0865.jpg",
-      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0866.jpg"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1043.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1044.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -1017,11 +1032,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Italian Wool",
     "price": 48000.0,
-    "image": "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1049.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1050.jpg"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -1052,11 +1067,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cashmere Blend",
     "price": 58000.0,
-    "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg"
     ],
     "description": "Built around the wearer with the Janjua signature for fit, fall and finish.",
     "sizes": [
@@ -1086,11 +1101,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cashmere Blend",
     "price": 78000.0,
-    "image": "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0836.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1553267751-1c148a7280a1?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0836.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg"
     ],
     "description": "Tailored on demand by the house cutters with attention to shoulder line and rise.",
     "sizes": [
@@ -1120,11 +1135,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Super 120s",
     "price": 48000.0,
-    "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0841.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0841.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg"
     ],
     "description": "A house-cut silhouette refined for ceremonies, mehfils and considered occasions.",
     "sizes": [
@@ -1154,11 +1169,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Tropical Wool",
     "price": 48000.0,
-    "image": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0855.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -1189,11 +1204,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Tropical Wool",
     "price": 28000.0,
-    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0860.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0861.jpg"
     ],
     "description": "Hand-finished in the Janjua atelier with measured proportions and a clean drape.",
     "sizes": [
@@ -1223,11 +1238,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Raw Silk",
     "price": 75000,
-    "image": "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg",
     "gallery": [
-      "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0865.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0866.jpg"
     ],
     "description": "Hand-finished maharaj ivory sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1258,11 +1273,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Velvet",
     "price": 85000,
-    "image": "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0874.jpg"
     ],
     "description": "Hand-finished shahzada maroon sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1292,11 +1307,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Brocade",
     "price": 95000,
-    "image": "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0877.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0877.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0881.jpg"
     ],
     "description": "Hand-finished nawab onyx sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1326,11 +1341,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Raw Silk",
     "price": 65000,
-    "image": "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0891.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0894.jpg"
     ],
     "description": "Hand-finished daawat champagne sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1361,11 +1376,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Velvet",
     "price": 78000,
-    "image": "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0899.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg"
     ],
     "description": "Hand-finished mehfil burgundy sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1395,11 +1410,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Jamawar",
     "price": 55000,
-    "image": "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0907.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0907.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0911.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg"
     ],
     "description": "Hand-finished riwayat pearl sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1429,11 +1444,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Brocade",
     "price": 82000,
-    "image": "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0918.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0918.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0921.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg"
     ],
     "description": "Hand-finished shaadi royal blue sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1464,11 +1479,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Silk Brocade",
     "price": 90000,
-    "image": "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0926.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1617551307578-7f5160d6615e?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0926.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0929.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg"
     ],
     "description": "Hand-finished jashan emerald sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1498,11 +1513,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Tissue Silk",
     "price": 100000,
-    "image": "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0934.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0934.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0935.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg"
     ],
     "description": "Hand-finished khaas antique gold sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1532,11 +1547,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wool Blend",
     "price": 58000,
-    "image": "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0950.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0953.jpg"
     ],
     "description": "Hand-finished daulat coal sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1567,11 +1582,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Raw Silk",
     "price": 65000,
-    "image": "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1610047229713-3d22d57a3f0d?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0956.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0958.jpg"
     ],
     "description": "Hand-finished imtiyaz bone sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1601,11 +1616,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Velvet",
     "price": 72000,
-    "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0965.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0967.jpg"
     ],
     "description": "Hand-finished saaya smoke sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1635,11 +1650,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Jamawar",
     "price": 68000,
-    "image": "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1612462766564-895ea3388d0d?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/premium_photo-1682090778813-3938ba76ee57?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1607608426298-6691ac9cf5d3?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0969.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg"
     ],
     "description": "Hand-finished hashmi walnut sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1670,11 +1685,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Brocade",
     "price": 78000,
-    "image": "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0979.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1593030089474-22f0844cdb71?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1605664041721-466cdf1f2c3a?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1606293459339-aa5d34a7b0e1?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0979.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0982.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg"
     ],
     "description": "Hand-finished awal cream sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1704,11 +1719,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Raw Silk",
     "price": 62000,
-    "image": "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0986.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1620912189865-1f4c8c5e8b0c?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1604644401890-0bd678c83788?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0986.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0988.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg"
     ],
     "description": "Hand-finished mirza pewter sherwani from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1738,11 +1753,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cotton Lawn",
     "price": 4500,
-    "image": "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0991.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0991.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0996.jpg"
     ],
     "description": "Hand-finished aashiyana white kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1773,11 +1788,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaddar",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0997.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0997.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0999.jpg"
     ],
     "description": "Hand-finished behaal sage kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1807,11 +1822,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 6500,
-    "image": "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1000.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1000.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1006.jpg"
     ],
     "description": "Hand-finished chaaht indigo kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1841,11 +1856,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1007.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1007.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1014.jpg"
     ],
     "description": "Hand-finished daawat bone kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1875,11 +1890,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wash & Wear",
     "price": 4500,
-    "image": "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1015.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1015.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1019.jpg"
     ],
     "description": "Hand-finished eitbar smoke kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1910,11 +1925,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Premium Linen",
     "price": 7500,
-    "image": "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1606830733744-0ad778449672?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1030.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1032.jpg"
     ],
     "description": "Hand-finished falak cream kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1944,11 +1959,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaddar",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1610847499832-918a1c3c6811?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1043.jpg"
     ],
     "description": "Hand-finished gulzar dune kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -1978,11 +1993,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 6500,
-    "image": "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1044.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1044.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1049.jpg"
     ],
     "description": "Hand-finished hashr coal kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2012,11 +2027,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cotton Lawn",
     "price": 3500,
-    "image": "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1050.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1591047139756-eaa1ad7ad1d8?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1050.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg"
     ],
     "description": "Hand-finished iqbal pearl kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2047,11 +2062,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Linen Blend",
     "price": 6500,
-    "image": "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495894929-31f63cb1fde7?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0836.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg"
     ],
     "description": "Hand-finished jameel olive kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2081,11 +2096,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 7500,
-    "image": "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0841.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg"
     ],
     "description": "Hand-finished kohinoor walnut kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2115,11 +2130,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Premium Linen",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622495966849-bf26284de2da?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1605908502724-9093a79a1b39?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg"
     ],
     "description": "Hand-finished lehza slate kurta from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2150,11 +2165,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Italian Wool",
     "price": 95000,
-    "image": "https://images.unsplash.com/photo-1553267751-1c148a7280a1?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0855.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1553267751-1c148a7280a1?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0855.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0860.jpg"
     ],
     "description": "Hand-finished vintage charcoal three-piece suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2187,11 +2202,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Super 150s",
     "price": 100000,
-    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0861.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0861.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0863.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0865.jpg"
     ],
     "description": "Hand-finished royal navy tuxedo from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2223,11 +2238,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cashmere Blend",
     "price": 85000,
-    "image": "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0866.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0866.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0869.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0873.jpg"
     ],
     "description": "Hand-finished midnight black formal suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2259,11 +2274,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Super 120s",
     "price": 55000,
-    "image": "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0874.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0874.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0877.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0879.jpg"
     ],
     "description": "Hand-finished slate grey business suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2296,11 +2311,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Italian Linen",
     "price": 48000,
-    "image": "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0881.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0881.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0889.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0891.jpg"
     ],
     "description": "Hand-finished bone linen summer suit from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2332,11 +2347,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Velvet",
     "price": 78000,
-    "image": "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0894.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0894.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0897.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0899.jpg"
     ],
     "description": "Hand-finished bordeaux velvet dinner jacket from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2366,10 +2381,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 4500,
-    "image": "https://images.unsplash.com/photo-1601056639638-c53c50e13ead?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1601056639638-c53c50e13ead?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0903.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0907.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0911.jpg"
     ],
     "description": "Hand-finished egyptian cotton unstitched 3.5m from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2397,10 +2413,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Boski",
     "price": 6500,
-    "image": "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0915.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0918.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0921.jpg"
     ],
     "description": "Hand-finished boski premium unstitched fabric from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2428,10 +2445,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wash & Wear",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0923.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0926.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0929.jpg"
     ],
     "description": "Hand-finished wash & wear charcoal unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2459,10 +2477,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Khaadi Cotton",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0932.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0934.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0935.jpg"
     ],
     "description": "Hand-finished khaadi cotton ivory unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2490,10 +2509,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Linen Blend",
     "price": 7500,
-    "image": "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab12?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0943.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0948.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0950.jpg"
     ],
     "description": "Hand-finished linen blend olive unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2521,10 +2541,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wool Blend",
     "price": 12500,
-    "image": "https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0953.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0953.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0954.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0956.jpg"
     ],
     "description": "Hand-finished premium wool walnut unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2552,10 +2573,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cotton",
     "price": 3500,
-    "image": "https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0958.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1582719188393-bb71ca45dbb9?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1601056639638-c53c50e13ead?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0958.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0963.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0965.jpg"
     ],
     "description": "Hand-finished pure cotton white unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2583,10 +2605,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Silk Blend",
     "price": 9500,
-    "image": "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0967.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0967.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0968.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0969.jpg"
     ],
     "description": "Hand-finished silk touch pearl unstitched from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2615,10 +2638,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Italian Wool",
     "price": 8500,
-    "image": "https://images.unsplash.com/photo-1611937669166-be4e0503b115?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1611937669166-be4e0503b115?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0976.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0979.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0982.jpg"
     ],
     "description": "Hand-finished classic charcoal dress pants from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2650,10 +2674,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Super 120s",
     "price": 9500,
-    "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0984.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0986.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0988.jpg"
     ],
     "description": "Hand-finished navy tailored trousers from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2685,10 +2710,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wool Blend",
     "price": 7500,
-    "image": "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0990.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0991.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0995.jpg"
     ],
     "description": "Hand-finished black formal pants from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2720,10 +2746,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Italian Linen",
     "price": 6500,
-    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0996.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0996.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0997.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0998.jpg"
     ],
     "description": "Hand-finished bone linen trousers from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2755,10 +2782,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Tropical Wool",
     "price": 7500,
-    "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0999.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1611937669166-be4e0503b115?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0999.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1000.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1004.jpg"
     ],
     "description": "Hand-finished slate grey office pants from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2790,10 +2818,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cashmere Blend",
     "price": 11500,
-    "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1006.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1006.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1007.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1012.jpg"
     ],
     "description": "Hand-finished walnut pleated trousers from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2825,10 +2854,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Silk",
     "price": 8500,
-    "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1014.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1014.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1015.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1018.jpg"
     ],
     "description": "Hand-finished black silk waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2858,10 +2888,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Wool",
     "price": 9500,
-    "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1019.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1019.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1028.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1030.jpg"
     ],
     "description": "Hand-finished charcoal wool waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2891,10 +2922,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Linen",
     "price": 7500,
-    "image": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1032.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1032.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1036.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1041.jpg"
     ],
     "description": "Hand-finished bone linen waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2924,10 +2956,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Brocade",
     "price": 11500,
-    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1043.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1043.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1044.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1046.jpg"
     ],
     "description": "Hand-finished navy brocade waistcoat from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2956,10 +2989,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 4500,
-    "image": "https://images.unsplash.com/photo-1622020920816-cd528763211a?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1049.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1622020920816-cd528763211a?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1701365676249-9d7ab5022dec?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1049.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1050.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_1056.jpg"
     ],
     "description": "Hand-finished crisp white oxford shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -2988,10 +3022,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Two-Ply Cotton",
     "price": 4500,
-    "image": "https://images.unsplash.com/photo-1701365676249-9d7ab5022dec?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1701365676249-9d7ab5022dec?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1711044871601-301f9b0ecf91?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0825.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0834.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0836.jpg"
     ],
     "description": "Hand-finished sky blue business shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -3020,10 +3055,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Premium Cotton",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1711044871601-301f9b0ecf91?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1711044871601-301f9b0ecf91?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0839.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0840.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0841.jpg"
     ],
     "description": "Hand-finished charcoal formal shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -3052,10 +3088,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Cotton Twill",
     "price": 5500,
-    "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0843.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0846.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0852.jpg"
     ],
     "description": "Hand-finished pinpoint bone dress shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [
@@ -3084,10 +3121,11 @@ export const products: SiteProduct[] = [
     ],
     "fabric": "Egyptian Cotton",
     "price": 6500,
-    "image": "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=1200&h=1600&q=80",
+    "image": "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg",
     "gallery": [
-      "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=1200&h=1600&q=80",
-      "https://images.unsplash.com/photo-1622020920816-cd528763211a?auto=format&fit=crop&w=1200&h=1600&q=80"
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0854.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0855.jpg",
+      "https://ulpxxdksmxytakvrvuwj.supabase.co/storage/v1/object/public/product-images/catalog2/DSC_0858.jpg"
     ],
     "description": "Hand-finished navy french cuff shirt from Janjua Tailors \u2014 measured cut, balanced drape, and considered detailing.",
     "sizes": [

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { useAuth } from "@/contexts/AuthContext";
-import { CITIES } from "@/lib/constants";
+
 import {
   createEmptyMeasurementProfile,
   MEASUREMENT_FIELDS,
@@ -71,7 +71,9 @@ function TailorYourOwnPage() {
     customerName: "",
     customerEmail: user?.email ?? "",
     customerPhone: "",
-    city: CITIES[0],
+    shippingAddress: "",
+    city: "",
+    country: "Pakistan",
     appointmentDate: "",
     notes: "",
   });
@@ -114,8 +116,8 @@ function TailorYourOwnPage() {
       customerName: form.customerName,
       customerEmail: form.customerEmail,
       customerPhone: form.customerPhone,
-      shippingAddress: "",
-      city: form.city,
+      shippingAddress: form.shippingAddress,
+      city: [form.city, form.country].filter(Boolean).join(", "),
     });
 
     appendStoredOrder({
@@ -124,8 +126,8 @@ function TailorYourOwnPage() {
       customerName: form.customerName,
       customerEmail: form.customerEmail,
       customerPhone: form.customerPhone,
-      shippingAddress: "",
-      city: form.city,
+      shippingAddress: form.shippingAddress,
+      city: [form.city, form.country].filter(Boolean).join(", "),
       notes: form.notes,
       subtotal: 0,
       shipping: 0,
@@ -282,16 +284,29 @@ function TailorYourOwnPage() {
                     className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
                   />
                 </Field>
+                <Field label="Shipping address" className="md:col-span-2">
+                  <input
+                    value={form.shippingAddress}
+                    onChange={(e) => setForm({ ...form, shippingAddress: e.target.value })}
+                    placeholder="House / street / area"
+                    className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
+                  />
+                </Field>
                 <Field label="City">
-                  <select
+                  <input
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
+                    placeholder="Any city — e.g. Lahore, Dubai, London"
                     className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
-                  >
-                    {CITIES.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
+                  />
+                </Field>
+                <Field label="Country">
+                  <input
+                    value={form.country}
+                    onChange={(e) => setForm({ ...form, country: e.target.value })}
+                    placeholder="Pakistan or overseas"
+                    className="w-full border-b border-[#e5e5e5] bg-transparent py-3 text-[15px] outline-none focus:border-[#1a1a1a]"
+                  />
                 </Field>
                 <Field label="Appointment date *" className="md:col-span-2">
                   <input
