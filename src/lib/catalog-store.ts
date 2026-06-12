@@ -11,8 +11,8 @@ import {
   type SiteTopBarSettings,
 } from "@/lib/site-data";
 
-const PRODUCTS_KEY = "jt_catalog_products_v11";
-const COLLECTIONS_KEY = "jt_catalog_collections_v11";
+const PRODUCTS_KEY = "jt_catalog_products_v12";
+const COLLECTIONS_KEY = "jt_catalog_collections_v12";
 const SALES_KEY = "jt_catalog_sales_v4";
 const ARTICLES_KEY = "jt_catalog_articles_v2";
 const TOP_BAR_KEY = "jt_site_top_bar_v1";
