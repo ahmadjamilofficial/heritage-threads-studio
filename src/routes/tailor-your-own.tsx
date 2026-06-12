@@ -116,8 +116,8 @@ function TailorYourOwnPage() {
       customerName: form.customerName,
       customerEmail: form.customerEmail,
       customerPhone: form.customerPhone,
-      shippingAddress: "",
-      city: form.city,
+      shippingAddress: form.shippingAddress,
+      city: [form.city, form.country].filter(Boolean).join(", "),
     });
 
     appendStoredOrder({
@@ -126,8 +126,8 @@ function TailorYourOwnPage() {
       customerName: form.customerName,
       customerEmail: form.customerEmail,
       customerPhone: form.customerPhone,
-      shippingAddress: "",
-      city: form.city,
+      shippingAddress: form.shippingAddress,
+      city: [form.city, form.country].filter(Boolean).join(", "),
       notes: form.notes,
       subtotal: 0,
       shipping: 0,
