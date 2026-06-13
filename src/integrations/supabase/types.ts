@@ -80,6 +80,60 @@ export type Database = {
         }
         Relationships: []
       }
+      collections: {
+        Row: {
+          active: boolean
+          created_at: string
+          description: string | null
+          hero_copy: string | null
+          hero_eyebrow: string | null
+          hero_title: string | null
+          id: string
+          image: string | null
+          name: string
+          nav_label: string | null
+          product_slugs: string[]
+          show_in_navbar: boolean
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          hero_copy?: string | null
+          hero_eyebrow?: string | null
+          hero_title?: string | null
+          id?: string
+          image?: string | null
+          name: string
+          nav_label?: string | null
+          product_slugs?: string[]
+          show_in_navbar?: boolean
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          hero_copy?: string | null
+          hero_eyebrow?: string | null
+          hero_title?: string | null
+          id?: string
+          image?: string | null
+          name?: string
+          nav_label?: string | null
+          product_slugs?: string[]
+          show_in_navbar?: boolean
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           color: string | null
@@ -261,8 +315,12 @@ export type Database = {
       products: {
         Row: {
           active: boolean
+          badge: string | null
           category_id: string | null
+          collection_slugs: string[]
+          colors: string[]
           created_at: string
+          customization_label: string | null
           description: string | null
           fabric: string | null
           featured: boolean
@@ -272,13 +330,19 @@ export type Database = {
           name: string
           price: number
           sale_price: number | null
+          sizes: string[]
           slug: string
+          status: string
           updated_at: string
         }
         Insert: {
           active?: boolean
+          badge?: string | null
           category_id?: string | null
+          collection_slugs?: string[]
+          colors?: string[]
           created_at?: string
+          customization_label?: string | null
           description?: string | null
           fabric?: string | null
           featured?: boolean
@@ -288,13 +352,19 @@ export type Database = {
           name: string
           price: number
           sale_price?: number | null
+          sizes?: string[]
           slug: string
+          status?: string
           updated_at?: string
         }
         Update: {
           active?: boolean
+          badge?: string | null
           category_id?: string | null
+          collection_slugs?: string[]
+          colors?: string[]
           created_at?: string
+          customization_label?: string | null
           description?: string | null
           fabric?: string | null
           featured?: boolean
@@ -304,7 +374,9 @@ export type Database = {
           name?: string
           price?: number
           sale_price?: number | null
+          sizes?: string[]
           slug?: string
+          status?: string
           updated_at?: string
         }
         Relationships: [
