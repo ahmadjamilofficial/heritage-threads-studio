@@ -11,8 +11,6 @@ export function HeroVideoBackground() {
     const video = videoRef.current;
     if (!video) return;
 
-    video.muted = true;
-    video.defaultMuted = true;
     video.playsInline = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
@@ -80,7 +78,6 @@ export function HeroVideoBackground() {
         className="hero-video-media"
         src={HERO_VIDEO_SRC}
         autoPlay
-        muted
         loop
         playsInline
         preload="auto"

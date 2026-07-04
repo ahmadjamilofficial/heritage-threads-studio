@@ -287,11 +287,11 @@
     top: 50%;
     left: 50%;
     z-index: 1;
-    width: max(200vw, 340vh);
-    height: max(112vw, 200vh);
+    width: max(100vw, 178vh);
+    height: max(56vw, 100vh);
     min-width: 100%;
     min-height: 100%;
-    transform: translate3d(-50%, calc(-50% + var(--hero-parallax-offset)), 0) scale(1.2);
+    transform: translate3d(-50%, calc(-50% + var(--hero-parallax-offset)), 0);
     border: 0;
     object-fit: cover;
     pointer-events: none;
