@@ -23,9 +23,11 @@ export const Route = createFileRoute("/admin/crm")({
 });
 
 const PHASES: { key: StoredOrder["phase"]; label: string; tone: "info" | "warning" | "success" | "muted" }[] = [
-  { key: "confirmed", label: "New / Confirmed", tone: "info" },
-  { key: "in_production", label: "In Production", tone: "warning" },
-  { key: "ready_for_dispatch", label: "Ready", tone: "warning" },
+  { key: "placed", label: "Placed", tone: "info" },
+  { key: "fabric_cutting", label: "Fabric Cutting", tone: "warning" },
+  { key: "sewing", label: "Sewing", tone: "warning" },
+  { key: "washing", label: "Washing", tone: "warning" },
+  { key: "quality_check", label: "Quality Check", tone: "info" },
   { key: "out_for_delivery", label: "Out for Delivery", tone: "info" },
   { key: "delivered", label: "Delivered", tone: "success" },
 ];
