@@ -34,11 +34,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as OrderOrderNumberRouteImport } from './routes/order.$orderNumber'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
+import { Route as AdminTeamRouteImport } from './routes/admin.team'
 import { Route as AdminScannerRouteImport } from './routes/admin.scanner'
 import { Route as AdminSalesRouteImport } from './routes/admin.sales'
 import { Route as AdminRegisterRouteImport } from './routes/admin.register'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminKhataRouteImport } from './routes/admin.khata'
+import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
+import { Route as AdminCrmRouteImport } from './routes/admin.crm'
 import { Route as AdminCollectionsRouteImport } from './routes/admin.collections'
 import { Route as AdminBulkUploadRouteImport } from './routes/admin.bulk-upload'
 
@@ -167,6 +171,11 @@ const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
   path: '/collections/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminTeamRoute = AdminTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminScannerRoute = AdminScannerRouteImport.update({
   id: '/scanner',
   path: '/scanner',
@@ -190,6 +199,21 @@ const AdminProductsRoute = AdminProductsRouteImport.update({
 const AdminOrdersRoute = AdminOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminKhataRoute = AdminKhataRouteImport.update({
+  id: '/khata',
+  path: '/khata',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCustomersRoute = AdminCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCrmRoute = AdminCrmRouteImport.update({
+  id: '/crm',
+  path: '/crm',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminCollectionsRoute = AdminCollectionsRouteImport.update({
@@ -228,11 +252,15 @@ export interface FileRoutesByFullPath {
   '/vision': typeof VisionRoute
   '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
+  '/admin/crm': typeof AdminCrmRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/khata': typeof AdminKhataRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/register': typeof AdminRegisterRoute
   '/admin/sales': typeof AdminSalesRoute
   '/admin/scanner': typeof AdminScannerRoute
+  '/admin/team': typeof AdminTeamRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -262,11 +290,15 @@ export interface FileRoutesByTo {
   '/vision': typeof VisionRoute
   '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
+  '/admin/crm': typeof AdminCrmRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/khata': typeof AdminKhataRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/register': typeof AdminRegisterRoute
   '/admin/sales': typeof AdminSalesRoute
   '/admin/scanner': typeof AdminScannerRoute
+  '/admin/team': typeof AdminTeamRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -297,11 +329,15 @@ export interface FileRoutesById {
   '/vision': typeof VisionRoute
   '/admin/bulk-upload': typeof AdminBulkUploadRoute
   '/admin/collections': typeof AdminCollectionsRoute
+  '/admin/crm': typeof AdminCrmRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/khata': typeof AdminKhataRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
   '/admin/register': typeof AdminRegisterRoute
   '/admin/sales': typeof AdminSalesRoute
   '/admin/scanner': typeof AdminScannerRoute
+  '/admin/team': typeof AdminTeamRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/order/$orderNumber': typeof OrderOrderNumberRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -333,11 +369,15 @@ export interface FileRouteTypes {
     | '/vision'
     | '/admin/bulk-upload'
     | '/admin/collections'
+    | '/admin/crm'
+    | '/admin/customers'
+    | '/admin/khata'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/register'
     | '/admin/sales'
     | '/admin/scanner'
+    | '/admin/team'
     | '/collections/$slug'
     | '/order/$orderNumber'
     | '/product/$slug'
@@ -367,11 +407,15 @@ export interface FileRouteTypes {
     | '/vision'
     | '/admin/bulk-upload'
     | '/admin/collections'
+    | '/admin/crm'
+    | '/admin/customers'
+    | '/admin/khata'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/register'
     | '/admin/sales'
     | '/admin/scanner'
+    | '/admin/team'
     | '/collections/$slug'
     | '/order/$orderNumber'
     | '/product/$slug'
@@ -401,11 +445,15 @@ export interface FileRouteTypes {
     | '/vision'
     | '/admin/bulk-upload'
     | '/admin/collections'
+    | '/admin/crm'
+    | '/admin/customers'
+    | '/admin/khata'
     | '/admin/orders'
     | '/admin/products'
     | '/admin/register'
     | '/admin/sales'
     | '/admin/scanner'
+    | '/admin/team'
     | '/collections/$slug'
     | '/order/$orderNumber'
     | '/product/$slug'
@@ -616,6 +664,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/team': {
+      id: '/admin/team'
+      path: '/team'
+      fullPath: '/admin/team'
+      preLoaderRoute: typeof AdminTeamRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/scanner': {
       id: '/admin/scanner'
       path: '/scanner'
@@ -651,6 +706,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/khata': {
+      id: '/admin/khata'
+      path: '/khata'
+      fullPath: '/admin/khata'
+      preLoaderRoute: typeof AdminKhataRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/customers': {
+      id: '/admin/customers'
+      path: '/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AdminCustomersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/crm': {
+      id: '/admin/crm'
+      path: '/crm'
+      fullPath: '/admin/crm'
+      preLoaderRoute: typeof AdminCrmRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/collections': {
       id: '/admin/collections'
       path: '/collections'
@@ -671,21 +747,29 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminBulkUploadRoute: typeof AdminBulkUploadRoute
   AdminCollectionsRoute: typeof AdminCollectionsRoute
+  AdminCrmRoute: typeof AdminCrmRoute
+  AdminCustomersRoute: typeof AdminCustomersRoute
+  AdminKhataRoute: typeof AdminKhataRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   AdminProductsRoute: typeof AdminProductsRoute
   AdminRegisterRoute: typeof AdminRegisterRoute
   AdminSalesRoute: typeof AdminSalesRoute
   AdminScannerRoute: typeof AdminScannerRoute
+  AdminTeamRoute: typeof AdminTeamRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminBulkUploadRoute: AdminBulkUploadRoute,
   AdminCollectionsRoute: AdminCollectionsRoute,
+  AdminCrmRoute: AdminCrmRoute,
+  AdminCustomersRoute: AdminCustomersRoute,
+  AdminKhataRoute: AdminKhataRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   AdminProductsRoute: AdminProductsRoute,
   AdminRegisterRoute: AdminRegisterRoute,
   AdminSalesRoute: AdminSalesRoute,
   AdminScannerRoute: AdminScannerRoute,
+  AdminTeamRoute: AdminTeamRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)

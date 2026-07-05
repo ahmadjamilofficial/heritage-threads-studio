@@ -134,6 +134,51 @@ export type Database = {
         }
         Relationships: []
       }
+      khata_entries: {
+        Row: {
+          amount: number
+          balance: number
+          created_at: string
+          created_by: string | null
+          description: string | null
+          entry_date: string
+          entry_type: string
+          id: string
+          notes: string | null
+          party_name: string
+          party_phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount?: number
+          balance?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          entry_date?: string
+          entry_type: string
+          id?: string
+          notes?: string | null
+          party_name: string
+          party_phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          balance?: number
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          entry_date?: string
+          entry_type?: string
+          id?: string
+          notes?: string | null
+          party_name?: string
+          party_phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           color: string | null
@@ -514,6 +559,23 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_demote_user: { Args: { _user_id: string }; Returns: boolean }
+      admin_list_admins: {
+        Args: never
+        Returns: {
+          email: string
+          granted_at: string
+          user_id: string
+        }[]
+      }
+      admin_promote_user_by_email: {
+        Args: { _email: string }
+        Returns: {
+          email: string
+          promoted: boolean
+          user_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
