@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
+import { WhatsAppChat } from "@/components/site/WhatsAppChat";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { CartProvider } from "@/contexts/CartContext";
 import {
