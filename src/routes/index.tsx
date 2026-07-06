@@ -69,9 +69,9 @@ function Home() {
 
         <section className="hero-fullscreen relative w-full overflow-hidden">
           <HeroVideoBackground />
-          <div className="absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0)_55%,rgba(0,0,0,0.45)_100%)]" />
-          <div className="absolute inset-0 z-10 flex items-end px-4 pb-12 md:px-10 md:pb-16">
-            <div className="max-w-[480px] text-white">
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0)_55%,rgba(0,0,0,0.45)_100%)]" />
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-end px-4 pb-12 md:px-10 md:pb-16">
+            <div className="pointer-events-auto max-w-[480px] text-white">
               <h1 className="text-[28px] font-medium leading-[1.08] tracking-tight text-white md:text-[40px]">Festive Edit</h1>
               <p className="mt-3 max-w-[48ch] text-[12px] font-normal leading-[1.7] text-white md:text-[13px]">
                 Ceremonial tailoring and event-led pieces arranged as a dedicated editorial page, not just a filter.
