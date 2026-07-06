@@ -261,11 +261,10 @@
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 0.78) 0%,
-      rgba(0, 0, 0, 0.28) 12%,
-      rgba(0, 0, 0, 0.08) 45%,
-      rgba(0, 0, 0, 0.2) 82%,
-      rgba(0, 0, 0, 0.5) 100%
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0) 14%,
+      rgba(0, 0, 0, 0) 78%,
+      rgba(0, 0, 0, 0.28) 100%
     );
   }
 
@@ -300,17 +299,6 @@
     height: 1.1rem;
   }
 
-  .hero-video-chrome-mask {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse 85% 55% at 50% 45%,
-      rgba(0, 0, 0, 0.35) 0%,
-      transparent 72%
-    );
-  }
 
   .hero-video-media {
     position: absolute;

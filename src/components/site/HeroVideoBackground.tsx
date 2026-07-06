@@ -27,21 +27,32 @@ export function HeroVideoBackground() {
     };
   }, []);
 
-  // Toggle sound — button click is a user gesture, so unmute + explicit play works
-  const handleToggleSound = async () => {
+  // Keep button state in sync with the actual video element
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const next = !muted;
-    setMuted(next);
-    video.muted = next;
+    const sync = () => setMuted(video.muted);
+    video.addEventListener("volumechange", sync);
+    return () => video.removeEventListener("volumechange", sync);
+  }, []);
+
+  // Toggle sound — button click is a user gesture, so unmute + explicit play works
+  const handleToggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
     video.volume = 1;
-    try {
-      // Re-invoke play() so browsers reliably resume audio after unmute
-      await video.play();
-    } catch {
-      // If browser blocks unmuted playback, fall back to muted
-      video.muted = true;
-      setMuted(true);
+    setMuted(nextMuted);
+    // Only need to (re)start playback when unmuting
+    if (!nextMuted && video.paused) {
+      video.play().catch((err: unknown) => {
+        // Only fall back to muted if the browser explicitly blocked unmuted playback
+        if (err instanceof DOMException && err.name === "NotAllowedError") {
+          video.muted = true;
+          setMuted(true);
+        }
+      });
     }
   };
 
@@ -95,7 +106,6 @@ export function HeroVideoBackground() {
         controlsList="nodownload noplaybackrate noremoteplayback"
         aria-hidden="true"
       />
-      <div className="hero-video-chrome-mask" />
 
       <button
         type="button"
