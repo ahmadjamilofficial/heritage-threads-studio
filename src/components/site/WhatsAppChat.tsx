@@ -147,11 +147,12 @@ export function WhatsAppChat() {
       )}
 
       <button
+        type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close WhatsApp chat" : "Open WhatsApp chat"}
-        className="fixed bottom-5 left-5 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform duration-200 hover:scale-110"
+        className="fixed bottom-5 left-5 z-[100] flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[#25D366] shadow-[0_4px_14px_rgba(0,0,0,0.3)] transition-transform duration-200 hover:scale-110"
       >
-        {open ? <X size={26} color="#fff" /> : <WhatsAppIcon size={30} />}
+        {open ? <X size={28} color="#fff" /> : <WhatsAppIcon size={44} />}
       </button>
     </>
   );
