@@ -79,7 +79,7 @@ function RootComponent() {
           <SeoJsonLd data={buildWebsiteSchema()} />
           <Outlet />
           <Toaster />
-          
+          <WhatsAppButton />
         </CartProvider>
       </AuthProvider>
     </QueryClientProvider>
