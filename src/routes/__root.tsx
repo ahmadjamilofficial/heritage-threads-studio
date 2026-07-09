@@ -46,7 +46,22 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/favicon-white-button.svg" },
       ...(buildCanonicalLink("/") ? [buildCanonicalLink("/")!] : []),
     ],
+    scripts: [
+      {
+        children: `(function(w, d) {
+  w.PushEngage = w.PushEngage || [];
+  w._peq = w._peq || [];
+  PushEngage.push(['init', { appId: '623e412f-6aed-4f8e-94aa-632b1099f42c' }]);
+  var e = d.createElement('script');
+  e.src = 'https://clientcdn.pushengage.com/sdks/pushengage-web-sdk.js';
+  e.async = true;
+  e.type = 'text/javascript';
+  d.head.appendChild(e);
+})(window, document);`,
+      },
+    ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFound,
