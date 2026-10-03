@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 type PromoBannerProps = {
   href: string;
   image: string;
@@ -22,7 +23,7 @@ export function PromoBanner({
   return (
     <a href={href} className={`group relative block w-full overflow-hidden ${heightClass}`}>
       <img
-        src={image}
+        src={img(image, 1600)}
         alt={imageAlt}
         className="absolute inset-0 h-full w-full object-cover brightness-[0.88] transition duration-500 group-hover:scale-[1.03] group-hover:brightness-100"
       />

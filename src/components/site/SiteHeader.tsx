@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { Link } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -276,7 +277,7 @@ export function SiteHeader() {
                     {activeMegaConfig.featured.map((featured) => (
                       <a key={featured.label} href={featured.href} className="group block overflow-hidden">
                         <img
-                          src={featured.image}
+                          src={img(featured.image, 500)}
                           alt={featured.label}
                           className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.05]"
                         />
@@ -354,7 +355,7 @@ export function SiteHeader() {
                 <div className="space-y-5">
                   {items.map((item) => (
                     <article key={item.id} className="grid grid-cols-[88px_1fr] gap-4 border-b border-[#e5e5e5] pb-5">
-                      <img src={item.image} alt={item.name} className="aspect-[3/4] h-full w-full object-cover" />
+                      <img src={img(item.image, 400)} loading="lazy" alt={item.name} className="aspect-[3/4] h-full w-full object-cover" />
                       <div>
                         <h3 className="text-[13px] font-semibold text-[#111111]">{item.name}</h3>
                         <p className="mt-1 text-[11px] text-[#999999]">{[item.size, item.color, item.shade].filter(Boolean).join(" / ")}</p>

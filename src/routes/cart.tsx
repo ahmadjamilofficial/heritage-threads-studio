@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { PageHero, PageShell, SectionCard } from "@/components/site/PageShell";
@@ -36,7 +37,7 @@ function CartPage() {
             <div className="space-y-4">
               {items.map((item) => (
                 <article key={item.id} className="grid gap-4 rounded-[1.4rem] border border-border/80 bg-card p-4 md:grid-cols-[136px_1fr]">
-                  <img src={item.image} alt={item.name} className="aspect-[4/5] w-full rounded-[1rem] object-cover" />
+                  <img src={img(item.image, 400)} alt={item.name} className="aspect-[4/5] w-full rounded-[1rem] object-cover" />
                   <div className="flex flex-col justify-between gap-5">
                     <div>
                       <p className="text-[11px] uppercase tracking-[0.22em] text-clay">{item.size} · {item.color}{item.shade ? ` · ${item.shade}` : ""}</p>
