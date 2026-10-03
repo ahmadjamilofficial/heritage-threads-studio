@@ -232,6 +232,17 @@ function ProductDetailPage() {
                 Add to bag <ArrowRight size={14} strokeWidth={1.5} />
               </button>
               <a
+                href={`https://wa.me/923223213800?text=${encodeURIComponent(
+                  `Hello, I want this ${product.name}.\n${typeof window !== "undefined" ? window.location.href : `https://janjuatailors.com/product/${product.slug}`}`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:opacity-90"
+                style={{ backgroundColor: "#25D366" }}
+              >
+                Order via WhatsApp
+              </a>
+              <a
                 href={`/tailor-your-own?garment=${encodeURIComponent(product.name)}`}
                 className="btn-store-outline py-3.5"
               >
