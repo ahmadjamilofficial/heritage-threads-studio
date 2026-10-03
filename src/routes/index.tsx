@@ -77,7 +77,8 @@ function Home() {
                 Ceremonial tailoring and event-led pieces arranged as a dedicated editorial page, not just a filter.
               </p>
               <Link
-                to="/collections/festive-edit"
+                to="/collections/$slug"
+                params={{ slug: "festive-edit" }}
                 className="mt-6 inline-block text-[10px] font-normal uppercase tracking-[0.2em] text-white underline underline-offset-[5px] transition hover:opacity-80"
               >
                 Shop Now
