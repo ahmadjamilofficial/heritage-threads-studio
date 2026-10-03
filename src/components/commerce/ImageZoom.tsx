@@ -34,7 +34,7 @@ export function ImageZoom({ src, alt }: { src: string; alt: string }) {
             height: LENS,
             left: pos.x - LENS / 2,
             top: pos.y - LENS / 2,
-            backgroundImage: `url(${src})`,
+            backgroundImage: `url(${img(src, 2000, 80)})`,
             backgroundRepeat: "no-repeat",
             backgroundSize: `${size.w * ZOOM}px ${size.h * ZOOM}px`,
             backgroundPosition: `-${pos.x * ZOOM - LENS / 2}px -${pos.y * ZOOM - LENS / 2}px`,
