@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { Link } from "@tanstack/react-router";
 import { formatPKR } from "@/lib/constants";
 import type { SiteProduct } from "@/lib/site-data";
@@ -34,7 +35,7 @@ export function HomeProductRail({ products }: { products: SiteProduct[] }) {
                 </span>
               ) : null}
               <img
-                src={product.image}
+                src={img(product.image, 700)}
                 alt={product.name}
                 loading="lazy"
                 className="h-full w-full object-cover transition duration-300 ease-out group-hover:scale-[1.02]"

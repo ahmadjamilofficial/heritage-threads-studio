@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { useRef, useState, type MouseEvent } from "react";
 
 /** Liquid-glass magnifier lens — appears on hover, follows cursor */
@@ -23,7 +24,7 @@ export function ImageZoom({ src, alt }: { src: string; alt: string }) {
       onMouseLeave={() => setPos(null)}
       className="relative overflow-hidden bg-[#f2f0ee] cursor-zoom-in"
     >
-      <img src={src} alt={alt} className="aspect-[3/4] w-full object-cover" />
+      <img src={img(src, 1400, 80)} decoding="async" alt={alt} className="aspect-[3/4] w-full object-cover" />
       {pos ? (
         <div
           aria-hidden
@@ -33,7 +34,7 @@ export function ImageZoom({ src, alt }: { src: string; alt: string }) {
             height: LENS,
             left: pos.x - LENS / 2,
             top: pos.y - LENS / 2,
-            backgroundImage: `url(${src})`,
+            backgroundImage: `url(${img(src, 2000, 80)})`,
             backgroundRepeat: "no-repeat",
             backgroundSize: `${size.w * ZOOM}px ${size.h * ZOOM}px`,
             backgroundPosition: `-${pos.x * ZOOM - LENS / 2}px -${pos.y * ZOOM - LENS / 2}px`,

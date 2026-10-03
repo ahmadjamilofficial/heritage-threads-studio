@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { useEffect, useMemo, useState } from "react";
 import type { SiteSale } from "@/lib/site-data";
 
@@ -75,7 +76,7 @@ export function HomeSalesSlider({
               aria-hidden={!isActive}
             >
               <img
-                src={sale.bannerImage || fallbackImage}
+                src={img(sale.bannerImage || fallbackImage, 1600)}
                 alt={sale.title}
                 loading={index === 0 ? "eager" : "lazy"}
                 className="absolute inset-0 h-full w-full object-cover"

@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ProductTile } from "@/components/commerce/ProductTile";
@@ -95,7 +96,7 @@ function Home() {
                 <a key={category.slug} href={`/shop?cat=${category.slug}`} className="group block">
                   <div className="aspect-[3/4] overflow-hidden bg-[#ece8e3]">
                     <img
-                      src={category.image}
+                      src={img(category.image, 900)}
                       alt={category.name}
                       className="h-full w-full object-cover transition duration-500 ease-[cubic-bezier(.23,.1,.32,1)] group-hover:scale-[1.06]"
                     />

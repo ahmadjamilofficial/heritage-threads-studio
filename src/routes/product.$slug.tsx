@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Truck } from "lucide-react";
@@ -85,7 +86,7 @@ function ProductDetailPage() {
                   onClick={() => setSelectedImage(image)}
                   className={`overflow-hidden border-2 bg-white transition ${selectedImage === image ? "border-[#1a1a1a]" : "border-transparent"}`}
                 >
-                  <img src={image} alt={`${product.name} ${index + 1}`} className="aspect-square w-full object-cover" />
+                  <img src={img(image, 300)} loading="lazy" alt={`${product.name} ${index + 1}`} className="aspect-square w-full object-cover" />
                 </button>
               ))}
             </div>

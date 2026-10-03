@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -205,7 +206,7 @@ function CheckoutPage() {
               <div className="space-y-3">
                 {items.map((item) => (
                   <div key={item.id} className="flex items-start gap-3 border-b border-[#ececec] pb-3">
-                    {item.image ? <img src={item.image} alt={item.name} className="size-16 object-cover" /> : null}
+                    {item.image ? <img src={img(item.image, 200)} alt={item.name} className="size-16 object-cover" /> : null}
                     <div className="flex-1 text-[13px] text-[#1a1a1a]">
                       <div className="font-medium">{item.name}</div>
                       <div className="text-[12px] text-[#888]">Qty {item.quantity}{item.size ? ` · ${item.size}` : ""}{item.color ? ` · ${item.color}` : ""}</div>

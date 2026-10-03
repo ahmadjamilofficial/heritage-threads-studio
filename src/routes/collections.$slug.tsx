@@ -1,3 +1,4 @@
+import { img } from "@/lib/img";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ProductTile } from "@/components/commerce/ProductTile";
@@ -59,7 +60,7 @@ function CollectionPage() {
       <div className="bg-white">
         <section className="relative w-full overflow-hidden" style={{ height: "min(100vh, 720px)" }}>
           <img
-            src={collection.image}
+            src={img(collection.image, 1600)}
             alt={collection.name}
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
