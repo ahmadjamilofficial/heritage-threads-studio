@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import heroPoster from "@/assets/hero-sherwani.jpg";
 
 /** Local hero loop — trimmed from https://www.youtube.com/watch?v=jMlhEAuP10Y (last 5s removed). */
 export const HERO_VIDEO_SRC = "/videos/hero.mp4";
@@ -7,6 +8,19 @@ export function HeroVideoBackground() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const [videoEnabled, setVideoEnabled] = useState(false);
+
+  // Keep the large background video off mobile, reduced-motion, and data-saver sessions.
+  // On desktop, wait briefly so the page can render its critical content first.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const smallScreen = window.matchMedia("(max-width: 767px)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reducedMotion || smallScreen || saveData) return;
+    const timer = window.setTimeout(() => setVideoEnabled(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Initial autoplay — must be muted per browser policy
   useEffect(() => {
@@ -101,7 +115,7 @@ export function HeroVideoBackground() {
         autoPlay
         loop
         playsInline
-        preload="auto"
+        preload="none"
         disablePictureInPicture
         controlsList="nodownload noplaybackrate noremoteplayback"
         aria-hidden="true"
