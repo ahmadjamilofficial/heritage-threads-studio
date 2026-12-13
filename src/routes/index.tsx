@@ -98,6 +98,8 @@ function Home() {
                     <img
                       src={img(category.image, 900)}
                       alt={category.name}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-500 ease-[cubic-bezier(.23,.1,.32,1)] group-hover:scale-[1.06]"
                     />
                   </div>
@@ -187,8 +189,10 @@ function Home() {
 
         <section className="hero-fullscreen relative w-full overflow-hidden">
           <img
-            src={stockImages.suitBlueStanding}
+            src={img(stockImages.suitBlueStanding, 1400)}
             alt=""
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover brightness-[0.55] saturate-[0.85]"
           />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.65)_100%)]" />
