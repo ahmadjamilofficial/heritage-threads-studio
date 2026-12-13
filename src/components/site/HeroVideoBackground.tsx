@@ -25,7 +25,7 @@ export function HeroVideoBackground() {
   // Initial autoplay — must be muted per browser policy
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!videoEnabled || !video) return;
     video.muted = true;
     video.volume = 1;
     video.playsInline = true;
@@ -39,7 +39,7 @@ export function HeroVideoBackground() {
       video.removeEventListener("loadeddata", kick);
       video.removeEventListener("canplay", kick);
     };
-  }, []);
+  }, [videoEnabled]);
 
   // Keep button state in sync with the actual video element
   useEffect(() => {
@@ -111,8 +111,9 @@ export function HeroVideoBackground() {
       <video
         ref={videoRef}
         className="hero-video-media"
-        src={HERO_VIDEO_SRC}
-        autoPlay
+        src={videoEnabled ? HERO_VIDEO_SRC : undefined}
+        poster={heroPoster}
+        autoPlay={videoEnabled}
         loop
         playsInline
         preload="none"
