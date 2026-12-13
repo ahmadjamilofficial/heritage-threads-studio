@@ -29,7 +29,7 @@ export function ProductTile({ product }: { product: SiteProduct }) {
   return (
     <Link to="/product/$slug" params={{ slug: product.slug }} className="product-tile group">
       <div className="product-tile__image-wrap">
-        <img src={img(product.image, 700)} decoding="async" alt={product.name} loading="lazy" className="product-tile__image product-tile__image--primary" />
+        <img src={img(product.image, 700)} srcSet={`${img(product.image, 360)} 360w, ${img(product.image, 700)} 700w, ${img(product.image, 1000)} 1000w`} sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 16vw" decoding="async" alt={product.name} loading="lazy" className="product-tile__image product-tile__image--primary" />
         {hoverImage !== product.image ? (
           <img src={img(hoverImage, 700)} decoding="async" alt="" loading="lazy" aria-hidden className="product-tile__image product-tile__image--alt" />
         ) : null}
