@@ -24,7 +24,7 @@ export function ImageZoom({ src, alt }: { src: string; alt: string }) {
       onMouseLeave={() => setPos(null)}
       className="relative overflow-hidden bg-[#f2f0ee] cursor-zoom-in"
     >
-      <img src={img(src, 1400, 80)} decoding="async" alt={alt} className="aspect-[3/4] w-full object-cover" />
+      <img src={img(src, 1400, 76)} decoding="async" loading="eager" fetchPriority="high" alt={alt} className="aspect-[3/4] w-full object-cover" />
       {pos ? (
         <div
           aria-hidden

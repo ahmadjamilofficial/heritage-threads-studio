@@ -23,8 +23,10 @@ export function PromoBanner({
   return (
     <a href={href} className={`group relative block w-full overflow-hidden ${heightClass}`}>
       <img
-        src={img(image, 1600)}
+        src={img(image, 1400)}
         alt={imageAlt}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover brightness-[0.88] transition duration-500 group-hover:scale-[1.03] group-hover:brightness-100"
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.15)_0%,rgba(0,0,0,0.65)_100%)]" />
