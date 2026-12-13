@@ -101,9 +101,9 @@ function ProductDetailPage() {
       "Delivery address: " + address,
       "",
       "Please confirm availability, final price, and delivery details."
-    ].join("\\n");
+    ].join("\n");
 
-    const phone = STORE_CONTACT.phone.replace(/\\D/g, "");
+    const phone = STORE_CONTACT.phone.replace(/\D/g, "");
     window.location.assign("https://wa.me/" + phone + "?text=" + encodeURIComponent(message));
   };
 
