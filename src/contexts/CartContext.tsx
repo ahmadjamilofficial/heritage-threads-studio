@@ -32,13 +32,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = typeof window !== "undefined" ? localStorage.getItem(KEY) : null;
-      if (raw) setItems(JSON.parse(raw));
-    } catch {}
-    setHydrated(true);
+      const raw = typeof window !== "undefined" ? window.localStorage.getItem(KEY) : null;
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          const validItems = parsed.filter((item): item is CartItem =>
+            Boolean(item) &&
+            typeof item.id === "string" &&
+            typeof item.productId === "string" &&
+            typeof item.name === "string" &&
+            Number.isFinite(item.price) &&
+            Number.isFinite(item.quantity) &&
+            item.quantity > 0,
+          );
+          setItems(validItems);
+        }
+      }
+    } catch {
+      // Ignore inaccessible or malformed browser storage and keep an empty cart.
+    } finally {
+      setHydrated(true);
+    }
   }, []);
   useEffect(() => {
-    if (hydrated && typeof window !== "undefined") localStorage.setItem(KEY, JSON.stringify(items));
+    if (!hydrated || typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(items));
+    } catch {
+      // The cart remains usable for this session if storage is unavailable.
+    }
   }, [items, hydrated]);
 
   const add: CartCtx["add"] = (it) => {
@@ -54,7 +76,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (existing) {
         return prev.map(p => p === existing ? { ...p, quantity: p.quantity + (it.quantity ?? 1) } : p);
       }
-      return [...prev, { ...it, id: crypto.randomUUID(), quantity: it.quantity ?? 1 }];
+      return [...prev, { ...it, id: typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2), quantity: it.quantity ?? 1 }];
     });
   };
   const remove = (id: string) => setItems(prev => prev.filter(p => p.id !== id));
