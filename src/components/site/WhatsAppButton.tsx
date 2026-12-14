@@ -48,17 +48,17 @@ export function WhatsAppButton({
       className={[
         "fixed bottom-4 sm:bottom-6 z-[100] flex items-center gap-2.5",
         "rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20",
-        "pl-2 pr-4 py-2 transition-all duration-300 ease-out",
+        "pl-1.5 pr-3 py-1.5 transition-all duration-300 ease-out",
         "hover:scale-105 hover:bg-[#1ebe57] hover:shadow-xl hover:shadow-black/25",
         "focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2",
         positionClasses,
         visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
       ].join(" ")}
     >
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
-        <WhatsAppIcon className="h-6 w-6 text-white" />
+      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
+        <WhatsAppIcon className="h-[18px] w-[18px] text-white" />
       </span>
-      <span className="max-w-[140px] text-[11px] font-semibold leading-tight sm:max-w-[160px] sm:text-xs">
+      <span className="max-w-[128px] text-[10px] font-semibold leading-tight sm:max-w-[144px] sm:text-[11px]">
         {label}
       </span>
     </a>
