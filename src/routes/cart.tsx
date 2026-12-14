@@ -20,7 +20,7 @@ function CartPage() {
       <PageHero
         eyebrow="Bag"
         title="Review the current order"
-        copy="Your cart feeds the checkout form and the local order-tracking flow. Adjust quantities here before placing the order."
+        copy="Review your selected garments and options here. Continue to checkout to send the complete order enquiry through WhatsApp."
         actions={(
           <a
             href="/tailor-your-own"
@@ -67,11 +67,11 @@ function CartPage() {
               ))}
             </div>
           ) : (
-            <SectionCard title="Your bag is empty" copy="Add a product from the shop and it will appear here with quantity controls and a checkout handoff." />
+            <SectionCard title="Your bag is empty" copy="Add a garment from the shop and it will appear here with its selected size, colour, and customisation." />
           )}
         </div>
 
-        <SectionCard title="Order summary" copy="Standard shipping is applied as a flat local rate. You can change the delivery details during checkout.">
+        <SectionCard title="Order summary" copy="Your estimated total is shown below. Confirm delivery details with our team on WhatsApp before the order is accepted.">
           <div className="space-y-4 text-sm text-stone">
             <div className="flex items-center justify-between">
               <span>Subtotal</span>
