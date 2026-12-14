@@ -7,14 +7,10 @@ import { useCart } from "@/contexts/CartContext";
 import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { formatPKR } from "@/lib/constants";
 import { formatMeasurementSummary, readStoredMeasurements } from "@/lib/measurements";
+import { readCatalogProducts } from "@/lib/catalog-store";
+import { STORE_CONTACT } from "@/lib/store-contact";
 import { buildRobotsContent } from "@/lib/seo";
-import {
-  appendStoredOrder,
-  buildOrderNumber,
-  clearRememberedCustomer,
-  readStoredCustomerProfile,
-  rememberCustomerInBrowser,
-} from "@/lib/order-store";
+import { readStoredCustomerProfile } from "@/lib/order-store";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -27,14 +23,13 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function CheckoutPage() {
-  const { items, subtotal, clear } = useCart();
+  const { items, subtotal } = useCart();
   const { user, isAdmin, loading: authLoading } = useAuth();
   const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
   const nav = useNavigate();
   const shipping = items.length ? 450 : 0;
   const total = subtotal + shipping;
   const [submitting, setSubmitting] = useState(false);
-  const [rememberInBrowser, setRememberInBrowser] = useState(true);
   const [measurementSummary, setMeasurementSummary] = useState("No saved measurements yet.");
   const [form, setForm] = useState({
     customerName: "",
@@ -43,6 +38,7 @@ function CheckoutPage() {
     shippingAddress: "",
     city: "",
     notes: "",
+    country: "Pakistan",
   });
 
   useEffect(() => {
@@ -59,16 +55,17 @@ function CheckoutPage() {
       shippingAddress: current.shippingAddress || profile?.shippingAddress || "",
       city: profile?.city || current.city || "",
       notes: current.notes,
+      country: current.country || "Pakistan",
     }));
     setMeasurementSummary(formatMeasurementSummary(savedMeasurements));
   }, [user?.email]);
 
   const disabled = useMemo(
-    () => !items.length || !form.customerName || !form.customerEmail || !form.customerPhone || !form.shippingAddress,
+    () => !items.length || !form.customerName.trim() || !form.customerPhone.trim() || !form.shippingAddress.trim(),
     [form, items.length],
   );
 
-  const placeOrder = async (event: React.FormEvent) => {
+  const placeOrder = (event: React.FormEvent) => {
     event.preventDefault();
     if (effectiveAdmin) {
       toast.error("Admin accounts cannot place storefront orders.");
@@ -81,59 +78,50 @@ function CheckoutPage() {
     }
 
     setSubmitting(true);
-    const orderNumber = buildOrderNumber();
-    const browserAccessKey = rememberInBrowser
-      ? rememberCustomerInBrowser({
-          customerName: form.customerName,
-          customerEmail: form.customerEmail,
-          customerPhone: form.customerPhone,
-          shippingAddress: form.shippingAddress,
-          city: form.city,
-        })
-      : "";
 
-    if (!rememberInBrowser) {
-      clearRememberedCustomer();
-    }
-
-    appendStoredOrder({
-      id: crypto.randomUUID(),
-      orderNumber,
-      customerName: form.customerName,
-      customerEmail: form.customerEmail,
-      customerPhone: form.customerPhone,
-      shippingAddress: form.shippingAddress,
-      city: form.city,
-      notes: form.notes,
-      subtotal,
-      shipping,
-      total,
-      browserAccessKey: browserAccessKey || undefined,
-      orderType: "standard",
-      measurementProfile: readStoredMeasurements() ?? undefined,
-      phase: "placed",
-      createdAt: new Date().toISOString(),
-      items: items.map((item) => ({
-        id: item.id,
-        productId: item.productId,
-        productName: item.name,
-        quantity: item.quantity,
-        unitPrice: item.price,
-        size: item.size,
-        color: item.color,
-        shade: item.shade,
-        image: item.image,
-        customization: item.customization,
-      })),
+    const catalog = readCatalogProducts();
+    const lines = items.map((item, index) => {
+      const product = catalog.find((entry) => entry.id === item.productId);
+      const productUrl = product?.slug
+        ? window.location.origin + "/product/" + encodeURIComponent(product.slug)
+        : window.location.origin + "/shop";
+      return [
+        (index + 1) + ". " + item.name,
+        "Product link: " + productUrl,
+        "Unit price: " + formatPKR(item.price),
+        "Quantity: " + item.quantity,
+        "Dress / selected options: Size " + (item.size || "Not specified") + "; Colour " + (item.color || "Not specified") + "; Shade " + (item.shade || "Not specified"),
+        "Custom stitching / notes: " + (item.customization?.trim() || "None"),
+        "Line total: " + formatPKR(item.price * item.quantity),
+      ].join("\n");
     });
 
-    clear();
-    setSubmitting(false);
-    setForm((current) => ({ ...current, notes: "" }));
-    toast.success(`Order ${orderNumber} placed`);
-    window.location.assign(
-      `/order/${encodeURIComponent(orderNumber)}${browserAccessKey ? `?key=${encodeURIComponent(browserAccessKey)}` : ""}`,
-    );
+    const message = [
+      "Assalam-o-Alaikum Janjua Tailors. I would like to enquire about placing this order.",
+      "",
+      "CUSTOMER DETAILS",
+      "Name: " + form.customerName.trim(),
+      "Phone: " + form.customerPhone.trim(),
+      "Email: " + (form.customerEmail.trim() || "Not provided"),
+      "",
+      "ORDER ITEMS",
+      ...lines,
+      "",
+      "DELIVERY DETAILS",
+      "Address: " + form.shippingAddress.trim(),
+      "City: " + (form.city.trim() || "Not provided"),
+      "Country: " + (form.country.trim() || "Pakistan"),
+      "Order notes: " + (form.notes.trim() || "None"),
+      "",
+      "Subtotal: " + formatPKR(subtotal),
+      "Estimated shipping: " + formatPKR(shipping),
+      "Estimated total: " + formatPKR(total),
+      "",
+      "Please confirm availability, final pricing, measurements, and delivery arrangements.",
+    ].join("\n");
+
+    const phone = STORE_CONTACT.phone.replace(/\D/g, "");
+    window.location.assign("https://wa.me/" + phone + "?text=" + encodeURIComponent(message));
   };
 
   if (!authLoading && effectiveAdmin) return null;
@@ -149,7 +137,7 @@ function CheckoutPage() {
           </nav>
 
           <h1 className="text-[26px] font-semibold tracking-tight text-[#1a1a1a] md:text-[32px]">Checkout</h1>
-          <p className="mt-1 text-[13px] text-[#666]">Delivery anywhere in Pakistan and overseas. Your details stay private.</p>
+          <p className="mt-1 text-[13px] text-[#666]">Review your selected garments and delivery details, then continue to WhatsApp to send your enquiry.</p>
 
           <form onSubmit={placeOrder} className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="space-y-8">
@@ -178,7 +166,7 @@ function CheckoutPage() {
                     <input value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Lahore, Karachi, Gujranwala, Dubai…" className={inputCls} />
                   </Field>
                   <Field label="Country">
-                    <input defaultValue="Pakistan" className={inputCls} />
+                    <input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className={inputCls} />
                   </Field>
                   <Field label="Order notes (optional)" className="md:col-span-2">
                     <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Fit, finish, monogram or delivery instructions" className={`${inputCls} min-h-20`} />
@@ -186,13 +174,7 @@ function CheckoutPage() {
                 </div>
               </section>
 
-              <label className="flex items-start gap-3 border border-[#e5e5e5] bg-[#fafafa] px-4 py-3 text-[13px] text-[#555]">
-                <input type="checkbox" checked={rememberInBrowser} onChange={(e) => setRememberInBrowser(e.target.checked)} className="mt-1 size-4 accent-[#1a1a1a]" />
-                <span>
-                  <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a]">Remember this browser</span>
-                  Save details locally so tracking and repeat orders stay attached to this device.
-                </span>
-              </label>
+              <div className="border border-[#e5e5e5] bg-[#fafafa] px-4 py-3 text-[13px] text-[#555]">Your order details will be pre-filled in WhatsApp. Review the message and press Send to contact Janjua Tailors.</div>
 
               <div className="border border-[#e5e5e5] bg-white px-4 py-3 text-[13px] text-[#555]">
                 <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1a1a1a]">Saved measurements</div>
@@ -227,9 +209,9 @@ function CheckoutPage() {
                 disabled={disabled || submitting}
                 className="mt-5 w-full bg-[#1a1a1a] py-4 text-[11px] font-bold uppercase tracking-[0.24em] text-white transition hover:bg-[#000] disabled:opacity-50"
               >
-                {submitting ? "Placing order..." : "Place order"}
+                {submitting ? "Opening WhatsApp..." : "Continue to WhatsApp"}
               </button>
-              <p className="mt-3 text-center text-[11px] text-[#888]">Cash on delivery and bank transfer supported.</p>
+              <p className="mt-3 text-center text-[11px] text-[#888]">WhatsApp opens with your selected products, dress details, and delivery address pre-filled.</p>
             </aside>
           </form>
         </div>
