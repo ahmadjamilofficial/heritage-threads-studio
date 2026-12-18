@@ -1,4 +1,5 @@
 import { img } from "@/lib/img";
+import collectionFallback from "@/assets/heritage-craft.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ProductTile } from "@/components/commerce/ProductTile";
@@ -62,6 +63,7 @@ function CollectionPage() {
           <img
             src={img(collection.image, 1600)}
             alt={collection.name}
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = collectionFallback; }}
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.2)_55%,rgba(0,0,0,0)_100%)]" />
