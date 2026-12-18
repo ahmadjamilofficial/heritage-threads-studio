@@ -1,4 +1,5 @@
 import { img } from "@/lib/img";
+import productFallback from "@/assets/hero-sherwani.jpg";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Truck } from "lucide-react";
@@ -90,7 +91,7 @@ function ProductDetailPage() {
                   onClick={() => setSelectedImage(image)}
                   className={`overflow-hidden border-2 bg-white transition ${selectedImage === image ? "border-[#1a1a1a]" : "border-transparent"}`}
                 >
-                  <img src={img(image, 300)} loading="lazy" alt={`${product.name} ${index + 1}`} className="aspect-square w-full object-cover" />
+                  <img src={img(image, 300)} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = productFallback; }} loading="lazy" alt={`${product.name} ${index + 1}`} className="aspect-square w-full object-cover" />
                 </button>
               ))}
             </div>
