@@ -1,134 +1,126 @@
-import { ArrowRight } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { ContactDetails } from "@/components/site/ContactDetails";
 
-const companyLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Stores", href: "/stores" },
-  { label: "Experience", href: "/experience" },
-  { label: "Vision", href: "/vision" },
-];
-
-const supportLinks = [
-  { label: "Contact Us", href: "/contact" },
-  { label: "Size Guide", href: "/size-guide" },
-  { label: "Delivery & Orders", href: "/shipping" },
-  { label: "Returns & Exchanges", href: "/returns" },
-];
-
-const connectLinks = [
-  { label: "Instagram", href: "#" },
-  { label: "Facebook", href: "#" },
-  { label: "YouTube", href: "#" },
+const shopLinks = [
+  { label: "All Products", href: "/shop" },
+  { label: "Suits", href: "/shop?cat=suits" },
+  { label: "Sherwanis", href: "/shop?cat=sherwanis" },
+  { label: "Kurtas", href: "/shop?cat=kurta" },
+  { label: "Shalwar Kameez", href: "/shop?cat=shalwar-kameez" },
+  { label: "Unstitched Fabric", href: "/shop?cat=unstitched" },
 ];
 
 const collectionLinks = [
   { label: "Festive Edit", href: "/collections/festive-edit" },
   { label: "Summer Wear", href: "/collections/summer-light" },
-  { label: "Minimalism", href: "/collections/minimal-line" },
+  { label: "Minimal Line", href: "/collections/minimal-line" },
   { label: "Wedding House", href: "/collections/wedding-house" },
+  { label: "Office Core", href: "/collections/office-core" },
 ];
 
-export function SiteFooter() {
-  const [email, setEmail] = useState("");
+const serviceLinks = [
+  { label: "Bespoke Tailoring", href: "/bespoke" },
+  { label: "Tailor Your Own", href: "/tailor-your-own" },
+  { label: "Measurements", href: "/measurements" },
+  { label: "Size Guide", href: "/size-guide" },
+  { label: "Store Experience", href: "/experience" },
+];
 
+const supportLinks = [
+  { label: "Contact Us", href: "/contact" },
+  { label: "Store Locator", href: "/stores" },
+  { label: "Shipping & Delivery", href: "/shipping" },
+  { label: "Returns & Exchanges", href: "/returns" },
+  { label: "Frequently Asked Questions", href: "/contact" },
+];
+
+const companyLinks = [
+  { label: "Our Story", href: "/about" },
+  { label: "Our Vision", href: "/vision" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+];
+
+function FooterLinkGroup({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
-    <footer className="border-t border-[#e5e5e5] bg-white text-[#666666]">
-      <div className="store-container grid gap-8 py-10 md:grid-cols-2 md:gap-6 md:py-12 xl:grid-cols-[1fr_1fr_1fr_1fr_1.4fr]">
-        <FooterColumn title="Contact">
-          <ContactDetails variant="footer" />
-        </FooterColumn>
-
-        <FooterColumn title="Company" links={companyLinks} />
-        <FooterColumn title="Customer Support" links={supportLinks} />
-        <FooterColumn title="Connect" links={connectLinks} />
-
-        <div>
-          <div className="footer-heading">Sign Up For Our Newsletter</div>
-          <p className="mt-2 text-[10px] leading-[1.65] text-[#888888]">
-            Get updates on new arrivals, seasonal edits, and tailoring offers.
-          </p>
-          <div className="mt-3 flex h-9 max-w-[280px]">
-            <input
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="Email Address"
-              className="min-w-0 flex-1 border border-[#e5e5e5] border-r-0 bg-white px-3 text-[11px] text-[#1a1a1a] outline-none placeholder:text-[#aaaaaa] focus:border-[#1a1a1a]"
-            />
-            <button
-              type="button"
-              className="flex w-9 shrink-0 items-center justify-center bg-[#1a1a1a] text-white transition hover:bg-brand"
-              aria-label="Join newsletter"
-            >
-              <ArrowRight size={16} strokeWidth={1.7} />
-            </button>
-          </div>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            {[
-              { name: "Visa", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/visa.svg", dark: true },
-              { name: "Mastercard", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/mastercard.svg" },
-              { name: "American Express", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/americanexpress.svg" },
-              { name: "PayPal", src: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@latest/icons/paypal.svg" },
-              { name: "Easypaisa", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Easypaisa_logo.svg/240px-Easypaisa_logo.svg.png" },
-              { name: "JazzCash", src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Jazz_Cash.png/240px-Jazz_Cash.png" },
-            ].map((logo) => (
-              <span
-                key={logo.name}
-                className="inline-flex h-7 w-12 items-center justify-center rounded-[3px] border border-[#e5e5e5] bg-white px-1.5"
-                title={logo.name}
-              >
-                <img src={logo.src} alt={logo.name} loading="lazy" className="max-h-4 max-w-full object-contain" />
-              </span>
-            ))}
-          </div>
-          <div className="mt-6">
-            <div className="footer-heading">Collections</div>
-            {collectionLinks.map((item) => (
-              <a key={item.label} href={item.href} className="footer-link">
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-[#e5e5e5]">
-        <div className="store-container flex min-h-[40px] flex-wrap items-center justify-between gap-3 py-3 text-[9px] text-[#999999]">
-          <div className="flex flex-wrap gap-4">
-            <a href="/terms" className="font-semibold uppercase tracking-[0.08em] text-[#666666] transition hover:text-[#1a1a1a]">
-              Terms & Conditions
-            </a>
-            <a href="/privacy" className="font-semibold uppercase tracking-[0.08em] text-[#666666] transition hover:text-[#1a1a1a]">
-              Privacy Policy
-            </a>
-          </div>
-          <div>© {new Date().getFullYear()} Janjua Tailors. All rights reserved.</div>
-        </div>
-      </div>
-    </footer>
+    <div>
+      <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1a1a1a]">{title}</h2>
+      <ul className="space-y-2.5">
+        {links.map((item) => (
+          <li key={item.label}>
+            <Link to={item.href} className="text-[12px] leading-5 text-[#666666] transition-colors hover:text-[#1a1a1a]">
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-function FooterColumn({
-  title,
-  links,
-  children,
-}: {
-  title: string;
-  links?: { label: string; href: string }[];
-  children?: ReactNode;
-}) {
+export function SiteFooter() {
   return (
-    <div>
-      <div className="footer-heading">{title}</div>
-      {links
-        ? links.map((item) => (
-            <a key={item.label} href={item.href} className="footer-link">
-              {item.label}
-            </a>
-          ))
-        : children}
-    </div>
+    <footer className="border-t border-[#e7e4e0] bg-[#faf9f7] text-[#666666]">
+      <div className="store-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_repeat(5,minmax(0,1fr))] lg:gap-7 lg:py-16">
+        <div className="max-w-[260px]">
+          <BrandLogo className="inline-flex" />
+          <p className="mt-5 max-w-[30ch] text-[12px] leading-6 text-[#77736f]">
+            Thoughtful tailoring, considered fabrics and personal service from Gujranwala, Pakistan.
+          </p>
+          <div className="mt-5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#24211f]">
+            Made with care. Worn with confidence.
+          </div>
+        </div>
+
+        <FooterLinkGroup title="Shop" links={shopLinks} />
+        <FooterLinkGroup title="Collections" links={collectionLinks} />
+        <FooterLinkGroup title="Our Services" links={serviceLinks} />
+        <FooterLinkGroup title="Client Care" links={supportLinks} />
+        <FooterLinkGroup title="The House" links={companyLinks} />
+      </div>
+
+      <div className="border-t border-[#e7e4e0]">
+        <div className="store-container grid gap-8 py-8 md:grid-cols-[1fr_1fr] lg:grid-cols-[1.1fr_1fr_1fr]">
+          <div>
+            <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1a1a1a]">Visit or Contact</h2>
+            <ContactDetails variant="footer" className="space-y-2" />
+          </div>
+          <div>
+            <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1a1a1a]">A Personal Service</h2>
+            <p className="max-w-[42ch] text-[12px] leading-6 text-[#77736f]">
+              For appointments, custom orders and assistance with an existing purchase, our team is available during store hours.
+            </p>
+            <Link to="/contact" className="mt-3 inline-flex text-[10px] font-semibold uppercase tracking-[0.14em] text-[#24211f] underline underline-offset-4">
+              Contact the House
+            </Link>
+          </div>
+          <div>
+            <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1a1a1a]">Shopping Information</h2>
+            <p className="text-[12px] leading-6 text-[#77736f]">
+              Secure checkout · Pakistan-wide delivery · Made-to-measure services
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2" aria-label="Accepted payment methods">
+              {["Cash on Delivery", "Bank Transfer", "Digital Wallet"].map((method) => (
+                <span key={method} className="border border-[#e2ded9] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.08em] text-[#69645f]">
+                  {method}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-[#e7e4e0]">
+        <div className="store-container flex flex-col gap-3 py-5 text-[10px] text-[#89847e] sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Janjua Tailors. All rights reserved.</p>
+          <p className="uppercase tracking-[0.12em]">Gujranwala · Pakistan</p>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/terms" className="transition hover:text-[#1a1a1a]">Terms</Link>
+            <Link to="/privacy" className="transition hover:text-[#1a1a1a]">Privacy</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
