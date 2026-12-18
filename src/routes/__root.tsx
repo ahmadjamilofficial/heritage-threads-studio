@@ -5,6 +5,7 @@ import appCss from "../styles.css?url";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 
+import { AuthProvider } from "@/contexts/AuthContext";
 import { CartProvider } from "@/contexts/CartContext";
 import {
   buildCanonicalLink,
@@ -72,13 +73,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={qc}>
-      <CartProvider>
+      <AuthProvider>
+        <CartProvider>
           <SeoJsonLd data={buildOrganizationSchema()} />
           <SeoJsonLd data={buildWebsiteSchema()} />
           <Outlet />
           <Toaster />
           <WhatsAppButton />
-      </CartProvider>
+        </CartProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
