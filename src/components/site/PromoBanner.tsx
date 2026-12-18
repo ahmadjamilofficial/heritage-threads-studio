@@ -1,4 +1,5 @@
 import { img } from "@/lib/img";
+import bannerFallback from "@/assets/heritage-craft.jpg";
 type PromoBannerProps = {
   href: string;
   image: string;
@@ -25,6 +26,10 @@ export function PromoBanner({
       <img
         src={img(image, 1400)}
         alt={imageAlt}
+        onError={(event) => {
+          event.currentTarget.onerror = null;
+          event.currentTarget.src = bannerFallback;
+        }}
         loading="lazy"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover brightness-[0.88] transition duration-500 group-hover:scale-[1.03] group-hover:brightness-100"
