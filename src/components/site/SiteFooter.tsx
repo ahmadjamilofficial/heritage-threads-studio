@@ -49,9 +49,9 @@ function FooterLinkGroup({ title, links }: { title: string; links: { label: stri
       <ul className="space-y-2.5">
         {links.map((item) => (
           <li key={item.label}>
-            <Link to={item.href} className="text-[12px] leading-5 text-[#666666] transition-colors hover:text-[#1a1a1a]">
+            <a href={item.href} className="text-[12px] leading-5 text-[#666666] transition-colors hover:text-[#1a1a1a]">
               {item.label}
-            </Link>
+            </a>
           </li>
         ))}
       </ul>
