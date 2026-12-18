@@ -1,4 +1,5 @@
 import { img } from "@/lib/img";
+import saleFallback from "@/assets/heritage-craft.jpg";
 import { useEffect, useMemo, useState } from "react";
 import type { SiteSale } from "@/lib/site-data";
 
@@ -78,6 +79,7 @@ export function HomeSalesSlider({
               <img
                 src={img(sale.bannerImage || fallbackImage, 1600)}
                 alt={sale.title}
+                onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = saleFallback; }}
                 loading={index === 0 ? "eager" : "lazy"}
                 className="absolute inset-0 h-full w-full object-cover"
               />
