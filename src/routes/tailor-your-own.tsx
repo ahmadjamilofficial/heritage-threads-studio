@@ -116,7 +116,7 @@ function TailorYourOwnPage() {
       `Country: ${form.country}`,
       `Additional notes: ${form.notes.trim() || "None"}`,
     ].join("\\n");
-    const number = STORE_CONTACT.phone.replace(/\\D/g, "");
+    const number = STORE_CONTACT.phone.replace(/\D/g, "");
     window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
   };
 

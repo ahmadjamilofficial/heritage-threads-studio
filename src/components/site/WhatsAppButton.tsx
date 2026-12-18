@@ -13,7 +13,7 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 export function WhatsAppButton({ phone = STORE_CONTACT.phone, message = "Assalam-o-Alaikum Janjua Tailors.", position = "bottom-left" }: WhatsAppButtonProps) {
-  const number = phone.replace(/\\D/g, "");
+  const number = phone.replace(/\D/g, "");
   const href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"

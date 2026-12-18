@@ -62,7 +62,7 @@ function CheckoutPage() {
       "",
       "Please confirm availability, final price and delivery details. Thank you.",
     ].join("\\n");
-    const number = STORE_CONTACT.phone.replace(/\\D/g, "");
+    const number = STORE_CONTACT.phone.replace(/\D/g, "");
     window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
   };
 
