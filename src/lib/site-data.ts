@@ -1501,14 +1501,6 @@ export const accountHighlights = [
   "Repeat-order shortcuts for core garments",
 ];
 
-export const adminModules = [
-  { label: "Products", href: "/admin/products", note: "Catalog, pricing, variants, imagery" },
-  { label: "Bulk Upload", href: "/admin/bulk-upload", note: "High-volume product image ingestion and catalog creation" },
-  { label: "Pages", href: "/admin/collections", note: "Navbar entries, landing pages, product grouping, page imagery" },
-  { label: "Orders", href: "/admin/orders", note: "Phase management, packing, delivery readiness" },
-  { label: "Sales", href: "/admin/sales", note: "Campaign windows, banner messaging, discount discipline" },
-];
-
 export const policyBlocs = {
   shipping: [
     "All over Pakistan delivery is available, including Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, AJK, and Gilgit-Baltistan.",
