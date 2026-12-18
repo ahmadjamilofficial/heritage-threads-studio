@@ -1,11 +1,17 @@
 import { img } from "@/lib/img";
-import { useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import imageFallback from "@/assets/hero-sherwani.jpg";
 
 /** Liquid-glass magnifier lens — appears on hover, follows cursor */
 export function ImageZoom({ src, alt }: { src: string; alt: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
+  const [imageSrc, setImageSrc] = useState(img(src, 1400, 76));
+
+  useEffect(() => {
+    setImageSrc(img(src, 1400, 76));
+  }, [src]);
   const ZOOM = 2.4;
   const LENS = 180;
 
@@ -24,7 +30,7 @@ export function ImageZoom({ src, alt }: { src: string; alt: string }) {
       onMouseLeave={() => setPos(null)}
       className="relative overflow-hidden bg-[#f2f0ee] cursor-zoom-in"
     >
-      <img src={img(src, 1400, 76)} decoding="async" loading="eager" fetchPriority="high" alt={alt} className="aspect-[3/4] w-full object-cover" />
+      <img src={imageSrc} onError={() => setImageSrc(imageFallback)} decoding="async" loading="eager" fetchPriority="high" alt={alt} className="aspect-[3/4] w-full object-cover" />
       {pos ? (
         <div
           aria-hidden
@@ -34,7 +40,7 @@ export function ImageZoom({ src, alt }: { src: string; alt: string }) {
             height: LENS,
             left: pos.x - LENS / 2,
             top: pos.y - LENS / 2,
-            backgroundImage: `url(${img(src, 2000, 80)})`,
+            backgroundImage: `url(${imageSrc})`,
             backgroundRepeat: "no-repeat",
             backgroundSize: `${size.w * ZOOM}px ${size.h * ZOOM}px`,
             backgroundPosition: `-${pos.x * ZOOM - LENS / 2}px -${pos.y * ZOOM - LENS / 2}px`,
