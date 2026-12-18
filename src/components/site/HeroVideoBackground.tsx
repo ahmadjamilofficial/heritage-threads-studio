@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 /** Local hero loop — trimmed from https://www.youtube.com/watch?v=jMlhEAuP10Y (last 5s removed). */
 export const HERO_VIDEO_SRC = "/videos/hero.mp4";
 
 export function HeroVideoBackground() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(true);
   // Start the actual hero video on desktop and mobile. Muted inline playback is
   // required for reliable autoplay in modern browsers, especially on phones.
   useEffect(() => {
@@ -34,35 +33,6 @@ export function HeroVideoBackground() {
       document.removeEventListener("visibilitychange", attemptPlayback);
     };
   }, []);
-
-  // Keep button state in sync with the actual video element
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const sync = () => setMuted(video.muted);
-    video.addEventListener("volumechange", sync);
-    return () => video.removeEventListener("volumechange", sync);
-  }, []);
-
-  // Toggle sound — button click is a user gesture, so unmute + explicit play works
-  const handleToggleSound = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !video.muted;
-    video.muted = nextMuted;
-    video.volume = 1;
-    setMuted(nextMuted);
-    // Only need to (re)start playback when unmuting
-    if (!nextMuted && video.paused) {
-      video.play().catch((err: unknown) => {
-        // Only fall back to muted if the browser explicitly blocked unmuted playback
-        if (err instanceof DOMException && err.name === "NotAllowedError") {
-          video.muted = true;
-          setMuted(true);
-        }
-      });
-    }
-  };
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -116,28 +86,6 @@ export function HeroVideoBackground() {
         aria-hidden="true"
       />
 
-      <button
-        type="button"
-        onClick={handleToggleSound}
-        className="hero-sound-toggle"
-        aria-label={muted ? "Unmute video" : "Mute video"}
-        aria-pressed={!muted}
-        title={muted ? "Unmute" : "Mute"}
-      >
-        {muted ? (
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <line x1="23" y1="9" x2="17" y2="15" />
-            <line x1="17" y1="9" x2="23" y2="15" />
-          </svg>
-        ) : (
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-          </svg>
-        )}
-      </button>
     </div>
   );
 }
