@@ -68,24 +68,11 @@ function Home() {
         />
         <SeoJsonLd data={buildBreadcrumbSchema([{ name: "Home", path: "/" }])} />
 
-        <section className="hero-fullscreen relative w-full overflow-hidden">
+        <section
+          className="hero-fullscreen relative w-full overflow-hidden"
+          aria-label="Janjua Tailors seasonal campaign film"
+        >
           <HeroVideoBackground />
-          <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0)_55%,rgba(0,0,0,0.45)_100%)]" />
-          <div className="pointer-events-none absolute inset-0 z-10 flex items-end px-4 pb-12 md:px-10 md:pb-16">
-            <div className="pointer-events-auto max-w-[480px] text-white">
-              <h1 className="text-[28px] font-medium leading-[1.08] tracking-tight text-white md:text-[40px]">Festive Edit</h1>
-              <p className="mt-3 max-w-[48ch] text-[12px] font-normal leading-[1.7] text-white md:text-[13px]">
-                Ceremonial tailoring and event-led pieces arranged as a dedicated editorial page, not just a filter.
-              </p>
-              <Link
-                to="/collections/$slug"
-                params={{ slug: "festive-edit" }}
-                className="mt-6 inline-block text-[10px] font-normal uppercase tracking-[0.2em] text-white underline underline-offset-[5px] transition hover:opacity-80"
-              >
-                Shop Now
-              </Link>
-            </div>
-          </div>
         </section>
 
         <section className="border-t border-[#e5e5e5] bg-white">
@@ -98,6 +85,10 @@ function Home() {
                     <img
                       src={img(category.image, 900)}
                       alt={category.name}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = "/assets/heritage-craft.jpg";
+                      }}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover transition duration-500 ease-[cubic-bezier(.23,.1,.32,1)] group-hover:scale-[1.06]"
@@ -191,6 +182,10 @@ function Home() {
           <img
             src={img(stockImages.suitBlueStanding, 1400)}
             alt=""
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = "/assets/hero-sherwani.jpg";
+            }}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover brightness-[0.55] saturate-[0.85]"
