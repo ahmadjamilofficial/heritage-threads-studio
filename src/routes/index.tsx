@@ -1,4 +1,6 @@
 import { img } from "@/lib/img";
+import heritageCraftFallback from "@/assets/heritage-craft.jpg";
+import heroFallback from "@/assets/hero-sherwani.jpg";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ProductTile } from "@/components/commerce/ProductTile";
@@ -87,7 +89,7 @@ function Home() {
                       alt={category.name}
                       onError={(event) => {
                         event.currentTarget.onerror = null;
-                        event.currentTarget.src = "/assets/heritage-craft.jpg";
+                        event.currentTarget.src = heritageCraftFallback;
                       }}
                       loading="lazy"
                       decoding="async"
@@ -184,7 +186,7 @@ function Home() {
             alt=""
             onError={(event) => {
               event.currentTarget.onerror = null;
-              event.currentTarget.src = "/assets/hero-sherwani.jpg";
+              event.currentTarget.src = heroFallback;
             }}
             loading="lazy"
             decoding="async"
