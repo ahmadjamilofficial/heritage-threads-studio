@@ -1,5 +1,5 @@
 import { img } from "@/lib/img";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Truck } from "lucide-react";
 import { SizeChart } from "@/components/commerce/SizeChart";
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/product/$slug")({
 function ProductDetailPage() {
   const { slug } = Route.useParams();
   const { add } = useCart();
+  const navigate = useNavigate();
   const [products, setProducts] = useState<SiteProduct[]>([]);
   const [selectedImage, setSelectedImage] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
@@ -37,8 +38,6 @@ function ProductDetailPage() {
   const [shade, setShade] = useState("");
   const [customization, setCustomization] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const [deliveryAddress, setDeliveryAddress] = useState("");
-  const [orderError, setOrderError] = useState("");
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   useEffect(() => {
@@ -57,8 +56,6 @@ function ProductDetailPage() {
     setShade("");
     setCustomization("");
     setQuantity(1);
-    setDeliveryAddress("");
-    setOrderError("");
   }, [product]);
 
   if (!product) {
@@ -76,36 +73,7 @@ function ProductDetailPage() {
   const finalSize = customSize.trim() || selectedSize;
   const finalColor = customColor.trim() || selectedColor;
 
-  const handleWhatsAppOrder = () => {
-    const address = deliveryAddress.trim();
-    if (!address) {
-      setOrderError("Please enter your complete delivery address before continuing.");
-      return;
-    }
 
-    const productUrl = typeof window !== "undefined" ? window.location.href : "https://janjuatailors.com/product/" + product.slug;
-    const message = [
-      "Assalam-o-Alaikum Janjua Tailors, I would like to place an order.",
-      "",
-      "Product: " + product.name,
-      "Description: " + product.description,
-      "Price shown: " + formatPKR(displayPrice),
-      "Product link: " + productUrl,
-      "",
-      "Size: " + (finalSize || "Not specified"),
-      "Colour: " + (finalColor || "Not specified"),
-      "Shade / tone: " + (shade.trim() || "Not specified"),
-      "Quantity: " + quantity,
-      "Specifications / notes: " + (customization.trim() || "None"),
-      "",
-      "Delivery address: " + address,
-      "",
-      "Please confirm availability, final price, and delivery details."
-    ].join("\n");
-
-    const phone = STORE_CONTACT.phone.replace(/\D/g, "");
-    window.location.assign("https://wa.me/" + phone + "?text=" + encodeURIComponent(message));
-  };
 
   return (
     <PageShell>
@@ -227,25 +195,6 @@ function ProductDetailPage() {
             </div>
 
             <div>
-              <label htmlFor="delivery-address" className="mb-3 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#5d594f]">
-                Complete delivery address *
-              </label>
-              <textarea
-                id="delivery-address"
-                required
-                value={deliveryAddress}
-                onChange={(e) => {
-                  setDeliveryAddress(e.target.value);
-                  if (orderError) setOrderError("");
-                }}
-                aria-invalid={Boolean(orderError)}
-                placeholder="House / street, area, city, and any delivery instructions"
-                className="min-h-24 w-full border border-[#d9d9d9] bg-white px-4 py-3 text-sm outline-none focus:border-brand"
-              />
-              {orderError ? <p role="alert" className="mt-2 text-xs text-red-700">{orderError}</p> : null}
-            </div>
-
-            <div>
               <label className="mb-3 block text-[10px] font-bold uppercase tracking-[0.18em] text-[#5d594f]">
                 {product.customizationLabel ?? "Customization notes"}
               </label>
@@ -263,7 +212,7 @@ function ProductDetailPage() {
                 <span className="text-sm font-semibold uppercase tracking-[0.08em]">All over Pakistan delivery available</span>
               </div>
               <p className="mt-2 text-sm leading-7 text-[#5b5853]">
-                Add your delivery address below. Your selected size, colour, specifications, product description, and address will be included in a ready-to-send WhatsApp order.
+                Choose your options here, then continue to checkout to add delivery details and prepare your WhatsApp order.
               </p>
             </div>
 
@@ -289,11 +238,23 @@ function ProductDetailPage() {
               </button>
               <button
                 type="button"
-                onClick={handleWhatsAppOrder}
-                className="inline-flex items-center justify-center gap-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:opacity-90"
-                style={{ backgroundColor: "#25D366" }}
+                onClick={() => {
+                  add({
+                    productId: product.id,
+                    name: product.name,
+                    price: displayPrice,
+                    image: product.image,
+                    size: finalSize,
+                    color: finalColor,
+                    shade: shade.trim(),
+                    customization,
+                    quantity,
+                  });
+                  navigate({ to: "/checkout" });
+                }}
+                className="inline-flex items-center justify-center gap-2 border border-[#1a1a1a] bg-white py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a] transition hover:bg-[#1a1a1a] hover:text-white"
               >
-                Order via WhatsApp
+                Buy now
               </button>
               <a
                 href={`/tailor-your-own?garment=${encodeURIComponent(product.name)}`}
