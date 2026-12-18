@@ -1,4 +1,5 @@
 import { img } from "@/lib/img";
+import productFallback from "@/assets/hero-sherwani.jpg";
 import { Link } from "@tanstack/react-router";
 import { formatPKR } from "@/lib/constants";
 import type { SiteProduct } from "@/lib/site-data";
@@ -37,6 +38,7 @@ export function HomeProductRail({ products }: { products: SiteProduct[] }) {
               <img
                 src={img(product.image, 700)}
                 alt={product.name}
+                onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = productFallback; }}
                 loading="lazy"
                 className="h-full w-full object-cover transition duration-300 ease-out group-hover:scale-[1.02]"
               />
