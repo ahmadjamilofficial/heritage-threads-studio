@@ -42,7 +42,7 @@ function CheckoutPage() {
         `Colour: ${item.color || "Not specified"}`,
         `Shade: ${item.shade || "Not specified"}`,
         `Measurements: ${item.customization || "See saved measurements below"}`,
-      ].join("\\n");
+      ].join("\n");
     });
     const message = [
       "*JANJUA TAILORS*",
