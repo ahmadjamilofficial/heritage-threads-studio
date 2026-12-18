@@ -98,15 +98,11 @@ export function SiteFooter() {
           <div>
             <h2 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1a1a1a]">Shopping Information</h2>
             <p className="text-[12px] leading-6 text-[#77736f]">
-              Secure checkout · Pakistan-wide delivery · Made-to-measure services
+              Pakistan-wide delivery · Made-to-measure services · In-store assistance
             </p>
-            <div className="mt-3 flex flex-wrap gap-2" aria-label="Accepted payment methods">
-              {["Cash on Delivery", "Bank Transfer", "Digital Wallet"].map((method) => (
-                <span key={method} className="border border-[#e2ded9] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.08em] text-[#69645f]">
-                  {method}
-                </span>
-              ))}
-            </div>
+            <p className="mt-3 text-[11px] leading-5 text-[#89847e]">
+              Payment and order arrangements are confirmed with our team before an order is processed.
+            </p>
           </div>
         </div>
       </div>
