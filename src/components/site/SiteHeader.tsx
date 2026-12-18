@@ -1,9 +1,10 @@
 import { img } from "@/lib/img";
 import { Link } from "@tanstack/react-router";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCart } from "@/contexts/CartContext";
+import { isPrivilegedAdminEmail, useAuth } from "@/contexts/AuthContext";
 import { formatPKR } from "@/lib/constants";
 import { readCatalogCollections, readCatalogSales, readCatalogTopBarSettings } from "@/lib/catalog-store";
 import { buildMegaMenus } from "@/lib/nav-mega-menu";
@@ -14,11 +15,18 @@ type MobileSectionKey = "categories" | "collections" | "support";
 const ANNOUNCEMENT_STORAGE_KEY = "jt_announcement_dismissed";
 
 const utilityLinks = [
+  { label: "Sign In", href: "/auth" },
+  { label: "Tracking Info", href: "/track" },
   { label: "Stores", href: "/stores" },
 ];
 
 export function SiteHeader() {
   const { count, items, remove, setQty, subtotal } = useCart();
+  const { isAdmin, user } = useAuth();
+  const effectiveAdmin = isAdmin || isPrivilegedAdminEmail(user?.email);
+  const accountHref = effectiveAdmin ? "/admin" : user ? "/account" : "/auth";
+  const accountLabel = user ? "Account" : "Sign In";
+  const showAccountAccess = true;
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [announcementVisible, setAnnouncementVisible] = useState(true);
@@ -194,6 +202,17 @@ export function SiteHeader() {
                 <Search size={18} strokeWidth={1.5} />
               </IconLink>
               <span className="hidden text-[10px] font-medium uppercase tracking-[0.12em] text-[#2a2a2a] md:inline">Search</span>
+              <IconLink href="/account" label="Wishlist" className="hidden sm:inline-flex">
+                <Heart size={18} strokeWidth={1.5} />
+              </IconLink>
+              <span className="hidden text-[10px] font-medium uppercase tracking-[0.12em] text-[#2a2a2a] sm:inline">
+                Wishlist <span className="font-normal">0</span>
+              </span>
+              {showAccountAccess ? (
+                <IconLink href={accountHref} label={accountLabel} className="hidden lg:inline-flex">
+                  <User size={18} strokeWidth={1.5} />
+                </IconLink>
+              ) : null}
               <button
                 type="button"
                 onClick={() => setCartOpen(true)}
@@ -308,6 +327,8 @@ export function SiteHeader() {
               {[
                 { label: "Shop", href: "/shop" },
                 { label: "Stores", href: "/stores" },
+                { label: "Track Order", href: "/track" },
+                { label: accountLabel, href: accountHref },
               ].map((item) => (
                 <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="block border-b border-[#e5e5e5] py-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[#111111]">
                   {item.label}

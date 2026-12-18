@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { SeoJsonLd } from "@/components/site/SeoJsonLd";
-import { useAuth } from "@/contexts/AuthContext";
 
 import {
   createEmptyMeasurementProfile,
@@ -18,13 +17,8 @@ import {
   TAILORING_SLEEVE_OPTIONS,
   type MeasurementProfile,
 } from "@/lib/measurements";
-import {
-  appendStoredOrder,
-  buildOrderNumber,
-  readStoredCustomerProfile,
-  rememberCustomerInBrowser,
-} from "@/lib/order-store";
 import { buildCanonicalLink, buildSeoMeta, buildServiceSchema } from "@/lib/seo";
+import { STORE_CONTACT } from "@/lib/store-contact";
 
 export const Route = createFileRoute("/tailor-your-own")({
   head: () => ({
@@ -55,7 +49,6 @@ const STEPS: Step[] = [
 
 function TailorYourOwnPage() {
   const navigate = useNavigate();
-  const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
 
@@ -69,7 +62,6 @@ function TailorYourOwnPage() {
   const [measurementProfile, setMeasurementProfile] = useState<MeasurementProfile>(createEmptyMeasurementProfile());
   const [form, setForm] = useState({
     customerName: "",
-    customerEmail: user?.email ?? "",
     customerPhone: "",
     shippingAddress: "",
     city: "",
@@ -79,7 +71,6 @@ function TailorYourOwnPage() {
   });
 
   useEffect(() => {
-    const profile = readStoredCustomerProfile();
     const saved = readStoredMeasurements();
     const garmentFromQuery =
       typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("garment") ?? "";
@@ -87,12 +78,8 @@ function TailorYourOwnPage() {
     setMeasurementProfile(saved ?? createEmptyMeasurementProfile());
     setForm((c) => ({
       ...c,
-      customerName: profile?.customerName ?? c.customerName,
-      customerEmail: user?.email ?? profile?.customerEmail ?? c.customerEmail,
-      customerPhone: profile?.customerPhone ?? c.customerPhone,
-      city: profile?.city ?? c.city,
     }));
-  }, [user?.email]);
+  }, []);
 
   const finalColor = customColor.trim() || selectedColor;
   const isLast = step === STEPS.length - 1;
@@ -106,65 +93,31 @@ function TailorYourOwnPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) {
-      toast.error("Please fill in your name, phone, and appointment date.");
+    if (!canSubmit || !form.shippingAddress.trim() || !form.city.trim()) {
+      toast.error("Please fill in your name, phone, appointment date and delivery address.");
       return;
     }
-    setSubmitting(true);
-    const orderNumber = buildOrderNumber();
-    const browserAccessKey = rememberCustomerInBrowser({
-      customerName: form.customerName,
-      customerEmail: form.customerEmail,
-      customerPhone: form.customerPhone,
-      shippingAddress: form.shippingAddress,
-      city: [form.city, form.country].filter(Boolean).join(", "),
-    });
-
-    appendStoredOrder({
-      id: crypto.randomUUID(),
-      orderNumber,
-      customerName: form.customerName,
-      customerEmail: form.customerEmail,
-      customerPhone: form.customerPhone,
-      shippingAddress: form.shippingAddress,
-      city: [form.city, form.country].filter(Boolean).join(", "),
-      notes: form.notes,
-      subtotal: 0,
-      shipping: 0,
-      total: 0,
-      browserAccessKey,
-      orderType: "custom-tailoring",
-      garmentType,
-      measurementProfile,
-      tailoringSelections: {
-        garmentType,
-        color: finalColor,
-        pockets,
-        collar,
-        sleeves,
-        buttons,
-        appointmentDate: form.appointmentDate,
-      },
-      phase: "placed",
-      createdAt: new Date().toISOString(),
-      items: [
-        {
-          id: crypto.randomUUID(),
-          productId: `custom-${garmentType.toLowerCase().replaceAll(" ", "-")}`,
-          productName: `${garmentType} - Tailor Your Own`,
-          quantity: 1,
-          unitPrice: 0,
-          size: measurementProfileHasValues(measurementProfile) ? "Custom measurements attached" : "Measurements at appointment",
-          color: finalColor,
-          customization: [pockets, collar, sleeves, buttons, form.notes].filter(Boolean).join(" / "),
-          kind: "custom-tailoring",
-        },
-      ],
-    });
-
-    setSubmitting(false);
-    toast.success(`Tailoring request ${orderNumber} created`);
-    window.location.assign(`/order/${encodeURIComponent(orderNumber)}?key=${encodeURIComponent(browserAccessKey)}`);
+    const message = [
+      "Assalam-o-Alaikum Janjua Tailors. I would like to request a custom tailoring booking.",
+      "",
+      `Garment: ${garmentType}`,
+      `Colour: ${finalColor}`,
+      `Pockets: ${pockets}`,
+      `Collar: ${collar}`,
+      `Sleeves: ${sleeves}`,
+      `Buttons: ${buttons}`,
+      `Appointment date preference: ${form.appointmentDate}`,
+      `Measurements: ${measurementProfileHasValues(measurementProfile) ? JSON.stringify(measurementProfile) : "Please take measurements at appointment"}`,
+      "",
+      `Name: ${form.customerName.trim()}`,
+      `Phone: ${form.customerPhone.trim()}`,
+      `Delivery address: ${form.shippingAddress.trim()}`,
+      `City: ${form.city.trim()}`,
+      `Country: ${form.country}`,
+      `Additional notes: ${form.notes.trim() || "None"}`,
+    ].join("\\n");
+    const number = STORE_CONTACT.phone.replace(/\\D/g, "");
+    window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
   };
 
   return (

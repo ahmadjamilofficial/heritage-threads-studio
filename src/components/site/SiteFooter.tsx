@@ -14,6 +14,7 @@ const supportLinks = [
   { label: "Size Guide", href: "/size-guide" },
   { label: "Delivery & Orders", href: "/shipping" },
   { label: "Returns & Exchanges", href: "/returns" },
+  { label: "Track My Order", href: "/track" },
 ];
 
 const connectLinks = [
