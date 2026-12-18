@@ -97,24 +97,45 @@ function TailorYourOwnPage() {
       toast.error("Please fill in your name, phone, appointment date and delivery address.");
       return;
     }
+    const measurementLines = MEASUREMENT_FIELDS
+      .filter((field) => measurementProfile[field.key].trim())
+      .map((field) => `• ${field.label}: ${measurementProfile[field.key]} in`);
+    if (measurementProfile.notes.trim()) measurementLines.push(`• Notes: ${measurementProfile.notes.trim()}`);
+
     const message = [
-      "Assalam-o-Alaikum Janjua Tailors. I would like to request a custom tailoring booking.",
+      "*JANJUA TAILORS*",
+      "_Bespoke tailoring consultation_",
+      "━━━━━━━━━━━━━━━━━━━━",
       "",
-      `Garment: ${garmentType}`,
-      `Colour: ${finalColor}`,
-      `Pockets: ${pockets}`,
-      `Collar: ${collar}`,
-      `Sleeves: ${sleeves}`,
-      `Buttons: ${buttons}`,
-      `Appointment date preference: ${form.appointmentDate}`,
-      `Measurements: ${measurementProfileHasValues(measurementProfile) ? JSON.stringify(measurementProfile) : "Please take measurements at appointment"}`,
+      "*01  GARMENT & DESIGN*",
+      `Garment       : ${garmentType}`,
+      `Base colour   : ${finalColor}`,
+      `Pocket style  : ${pockets}`,
+      `Collar        : ${collar}`,
+      `Sleeve        : ${sleeves}`,
+      `Buttons       : ${buttons}`,
       "",
-      `Name: ${form.customerName.trim()}`,
-      `Phone: ${form.customerPhone.trim()}`,
-      `Delivery address: ${form.shippingAddress.trim()}`,
-      `City: ${form.city.trim()}`,
-      `Country: ${form.country}`,
-      `Additional notes: ${form.notes.trim() || "None"}`,
+      "━━━━━━━━━━━━━━━━━━━━",
+      "*02  MEASUREMENT PROFILE*",
+      ...(measurementLines.length ? measurementLines : ["Measurements to be taken during the appointment."]),
+      "",
+      "━━━━━━━━━━━━━━━━━━━━",
+      "*03  APPOINTMENT & CONTACT*",
+      `Preferred date : ${form.appointmentDate}`,
+      `Name           : ${form.customerName.trim()}`,
+      `Phone          : ${form.customerPhone.trim()}`,
+      "",
+      "*04  DELIVERY DETAILS*",
+      `Address : ${form.shippingAddress.trim()}`,
+      `City    : ${form.city.trim()}`,
+      `Country : ${form.country.trim() || "Not specified"}`,
+      `Notes   : ${form.notes.trim() || "None"}`,
+      "",
+      "━━━━━━━━━━━━━━━━━━━━",
+      "Kindly review these specifications and confirm the appointment, measurements and quotation.",
+      "",
+      "Thank you.",
+      "*Janjua Tailors*",
     ].join("\\n");
     const number = STORE_CONTACT.phone.replace(/\D/g, "");
     window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
