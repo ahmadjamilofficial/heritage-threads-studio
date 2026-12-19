@@ -90,7 +90,7 @@ function CheckoutPage() {
       "",
       "Kind regards,",
       "*Janjua Tailors*",
-    ].join("\\n");
+    ].join("\n");
     const number = STORE_CONTACT.phone.replace(/\D/g, "");
     window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
   };
