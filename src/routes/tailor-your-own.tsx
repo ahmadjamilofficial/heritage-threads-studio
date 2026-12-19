@@ -63,6 +63,7 @@ function TailorYourOwnPage() {
   const [form, setForm] = useState({
     customerName: "",
     customerPhone: "",
+    customerEmail: "",
     shippingAddress: "",
     city: "",
     country: "Pakistan",
@@ -97,46 +98,52 @@ function TailorYourOwnPage() {
       toast.error("Please fill in your name, phone, appointment date and delivery address.");
       return;
     }
-    const measurementLines = MEASUREMENT_FIELDS
-      .filter((field) => measurementProfile[field.key].trim())
-      .map((field) => `• ${field.label}: ${measurementProfile[field.key]} in`);
-    if (measurementProfile.notes.trim()) measurementLines.push(`• Notes: ${measurementProfile.notes.trim()}`);
+    const hasMeasurements = measurementProfileHasValues(measurementProfile);
+    const measurementLines = hasMeasurements
+      ? MEASUREMENT_FIELDS
+          .filter((field) => measurementProfile[field.key].trim())
+          .map((field) => `• ${field.label}: ${measurementProfile[field.key]} in`)
+      : ["• No measurements provided. Please take measurements during the appointment before production."];
+    if (measurementProfile.notes.trim()) measurementLines.push(`• Measurement notes: ${measurementProfile.notes.trim()}`);
 
     const message = [
       "*JANJUA TAILORS*",
-      "_Bespoke tailoring consultation_",
-      "━━━━━━━━━━━━━━━━━━━━",
+      "*BESPOKE TAILORING REQUEST*",
       "",
-      "*01  GARMENT & DESIGN*",
-      `Garment       : ${garmentType}`,
-      `Base colour   : ${finalColor}`,
-      `Pocket style  : ${pockets}`,
-      `Collar        : ${collar}`,
-      `Sleeve        : ${sleeves}`,
-      `Buttons       : ${buttons}`,
+      "Thank you for choosing Janjua Tailors. Please find the requested garment and appointment details below.",
       "",
-      "━━━━━━━━━━━━━━━━━━━━",
-      "*02  MEASUREMENT PROFILE*",
-      ...(measurementLines.length ? measurementLines : ["Measurements to be taken during the appointment."]),
+      "*1. GARMENT & DESIGN SPECIFICATIONS*",
+      `• Garment: ${garmentType}`,
+      `• Base colour: ${finalColor}`,
+      `• Pocket style: ${pockets}`,
+      `• Collar: ${collar}`,
+      `• Sleeves: ${sleeves}`,
+      `• Buttons / fastening: ${buttons}`,
       "",
-      "━━━━━━━━━━━━━━━━━━━━",
-      "*03  APPOINTMENT & CONTACT*",
-      `Preferred date : ${form.appointmentDate}`,
-      `Name           : ${form.customerName.trim()}`,
-      `Phone          : ${form.customerPhone.trim()}`,
+      "*2. MEASUREMENTS*",
+      ...measurementLines,
       "",
-      "*04  DELIVERY DETAILS*",
-      `Address : ${form.shippingAddress.trim()}`,
-      `City    : ${form.city.trim()}`,
-      `Country : ${form.country.trim() || "Not specified"}`,
-      `Notes   : ${form.notes.trim() || "None"}`,
+      "*3. APPOINTMENT DETAILS*",
+      `• Preferred date: ${form.appointmentDate}`,
       "",
-      "━━━━━━━━━━━━━━━━━━━━",
-      "Kindly review these specifications and confirm the appointment, measurements and quotation.",
+      "*4. CUSTOMER DETAILS*",
+      `• Full name: ${form.customerName.trim()}`,
+      `• Phone number: ${form.customerPhone.trim()}`,
+      `• Email address: ${form.customerEmail.trim() || "Not provided"}`,
       "",
-      "Thank you.",
+      "*5. DELIVERY / CONTACT ADDRESS*",
+      `• Street address: ${form.shippingAddress.trim()}`,
+      `• City: ${form.city.trim()}`,
+      `• Country: ${form.country.trim() || "Not specified"}`,
+      "",
+      "*6. ADDITIONAL NOTES*",
+      `• ${form.notes.trim() || "No additional notes provided."}`,
+      "",
+      "Please confirm the appointment, review the design specifications and advise if any further measurements or details are required before tailoring begins.",
+      "",
+      "Kind regards,",
       "*Janjua Tailors*",
-    ].join("\n");
+    ].join("\\n");
     const number = STORE_CONTACT.phone.replace(/\D/g, "");
     window.location.assign(`https://wa.me/${number}?text=${encodeURIComponent(message)}`);
   };
