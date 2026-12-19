@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { PageShell } from "@/components/site/PageShell";
 import { useCart } from "@/contexts/CartContext";
 import { formatPKR } from "@/lib/constants";
-import { formatMeasurementSummary, readStoredMeasurements } from "@/lib/measurements";
+import { MEASUREMENT_FIELDS, measurementProfileHasValues, readStoredMeasurements } from "@/lib/measurements";
 import { readCatalogProducts } from "@/lib/catalog-store";
 import { STORE_CONTACT } from "@/lib/store-contact";
 
@@ -20,7 +20,13 @@ function CheckoutPage() {
   const [form, setForm] = useState({ name: "", phone: "", address: "", city: "", country: "Pakistan", notes: "" });
   const [error, setError] = useState("");
   const measurements = readStoredMeasurements();
-  const measurementSummary = formatMeasurementSummary(measurements);
+  const hasMeasurements = measurementProfileHasValues(measurements);
+  const measurementLines = hasMeasurements
+    ? MEASUREMENT_FIELDS
+        .filter((field) => measurements?.[field.key].trim())
+        .map((field) => `• ${field.label}: ${measurements?.[field.key]} in`)
+    : ["• No measurements have been provided. Please arrange a measurement appointment."];
+  if (measurements?.notes.trim()) measurementLines.push(`• Measurement notes: ${measurements.notes.trim()}`);
   const disabled = useMemo(() => !items.length || !form.name.trim() || !form.phone.trim() || !form.address.trim() || !form.city.trim(), [items.length, form]);
 
   const placeOrder = (event: React.FormEvent) => {
@@ -30,52 +36,59 @@ function CheckoutPage() {
       return;
     }
     const catalog = readCatalogProducts();
-    const lines = items.map((item, index) => {
+    const lines = items.flatMap((item, index) => {
       const product = catalog.find((entry) => entry.id === item.productId);
-      const productUrl = product?.slug ? `${window.location.origin}/product/${encodeURIComponent(product.slug)}` : "Product page link unavailable";
+      const productUrl = product?.slug ? `${window.location.origin}/product/${encodeURIComponent(product.slug)}` : "";
+      const measurementStatus = item.customization?.trim()
+        ? item.customization.trim()
+        : hasMeasurements
+          ? "Use the saved measurement profile listed below."
+          : "No measurements provided. Please confirm whether measurements should be taken before production.";
       return [
-        `${index + 1}. ${item.name}`,
-        `Product URL: ${productUrl}`,
-        `Quantity: ${item.quantity}`,
-        `Unit price: ${formatPKR(item.price)}`,
-        `Size: ${item.size || "Not specified"}`,
-        `Colour: ${item.color || "Not specified"}`,
-        `Shade: ${item.shade || "Not specified"}`,
-        `Measurements: ${item.customization || "See saved measurements below"}`,
-      ].join("\n");
+        `*Item ${index + 1} — ${item.name}*`,
+        `• Quantity: ${item.quantity}`,
+        `• Unit price: ${formatPKR(item.price)}`,
+        `• Line total: ${formatPKR(item.price * item.quantity)}`,
+        `• Size: ${item.size?.trim() || "Not selected"}`,
+        `• Colour: ${item.color?.trim() || "Not selected"}`,
+        `• Shade: ${item.shade?.trim() || "Not specified"}`,
+        `• Item measurements / customisation: ${measurementStatus}`,
+        ...(productUrl ? [`• Product link: ${productUrl}`] : []),
+        "",
+      ];
     });
     const message = [
       "*JANJUA TAILORS*",
-      "_Order enquiry & placement_",
-      "━━━━━━━━━━━━━━━━━━━━",
+      "*CUSTOMER ORDER ENQUIRY*",
       "",
-      "*01  ORDER DETAILS*",
+      "Thank you for choosing Janjua Tailors. Please review the order details below.",
       "",
-      ...lines.flatMap((line) => [line, ""]),
-      "━━━━━━━━━━━━━━━━━━━━",
-      "*02  CUSTOMER DETAILS*",
-      `Name       : ${form.name.trim()}`,
-      `Phone      : ${form.phone.trim()}`,
+      "*1. ORDER ITEMS*",
       "",
-      "*03  DELIVERY ADDRESS*",
-      `Address    : ${form.address.trim()}`,
-      `City       : ${form.city.trim()}`,
-      `Country    : ${form.country.trim() || "Not specified"}`,
+      ...lines,
+      "*2. CUSTOMER DETAILS*",
+      `• Full name: ${form.name.trim()}`,
+      `• Contact number: ${form.phone.trim()}`,
       "",
-      "*04  MEASUREMENTS & NOTES*",
-      `Saved measurements : ${measurementSummary || "Not provided"}`,
-      `Additional notes   : ${form.notes.trim() || "None"}`,
+      "*3. DELIVERY ADDRESS*",
+      `• Street address: ${form.address.trim()}`,
+      `• City: ${form.city.trim()}`,
+      `• Country: ${form.country.trim() || "Not specified"}`,
       "",
-      "━━━━━━━━━━━━━━━━━━━━",
-      "*05  PRICE SUMMARY*",
-      `Subtotal   : ${formatPKR(subtotal)}`,
-      `Shipping   : ${formatPKR(shipping)}`,
-      `*Estimated total : ${formatPKR(total)}*`,
+      "*4. MEASUREMENTS*",
+      ...measurementLines,
       "",
-      "━━━━━━━━━━━━━━━━━━━━",
-      "Kindly review this order and confirm product availability, final pricing and delivery arrangements.",
+      "*5. ADDITIONAL INSTRUCTIONS*",
+      `• ${form.notes.trim() || "No additional instructions provided."}`,
       "",
-      "Thank you.",
+      "*6. PRICE SUMMARY*",
+      `• Subtotal: ${formatPKR(subtotal)}`,
+      `• Delivery: ${formatPKR(shipping)}`,
+      `• *Estimated total: ${formatPKR(total)}*`,
+      "",
+      "Please confirm product availability, final measurements, delivery charges and the order total before proceeding.",
+      "",
+      "Kind regards,",
       "*Janjua Tailors*",
     ].join("\\n");
     const number = STORE_CONTACT.phone.replace(/\D/g, "");
@@ -116,7 +129,7 @@ function CheckoutPage() {
               </section>
               <section className="border border-[#e8e5e1] bg-[#faf9f7] p-5">
                 <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a]">Saved measurements</h2>
-                <p className="mt-2 text-[13px] leading-6 text-[#666]">{measurementSummary || "No saved measurements. You can include measurements in the additional instructions."}</p>
+                <p className="mt-2 text-[13px] leading-6 text-[#666]">{hasMeasurements ? measurementLines.join(" · ") : "No saved measurements. Measurements can be taken or confirmed before production."}</p>
                 <a href="/measurements" className="mt-3 inline-flex text-[10px] font-bold uppercase tracking-[0.16em] text-[#1a1a1a] underline underline-offset-4">Review measurements</a>
               </section>
               {error ? <p role="alert" className="text-sm text-red-700">{error}</p> : null}
